@@ -1994,6 +1994,214 @@
     {
       "original": "\"Claude’s Plan \"",
       "chinese": "\"Claude 的计划 \""
+    },
+    {
+      "original": "\"@@@2016-12-02 更新@@@\"",
+      "chinese": "\"\""
+    },
+    {
+      "original": "\"Filter commands…\"",
+      "chinese": "\"筛选命令…\""
+    },
+    {
+      "original": "\"Attach file\"",
+      "chinese": "\"附加文件\""
+    },
+    {
+      "original": "\"Upload a file to include in your message\"",
+      "chinese": "\"上传文件以添加到您的消息中\""
+    },
+    {
+      "original": "\"Attach files from your computer\"",
+      "chinese": "\"从您的电脑附加文件\""
+    },
+    {
+      "original": "\"Mention file from this project\"",
+      "chinese": "\"引用此项目中的文件\""
+    },
+    {
+      "original": "\"Clear session\"",
+      "chinese": "\"清空会话\""
+    },
+    {
+      "original": "\"Start a new session\"",
+      "chinese": "\"开始新会话\""
+    },
+    {
+      "original": "\"Bookmarks\"",
+      "chinese": "\"书签\""
+    },
+    {
+      "original": "\"Show your bookmarked responses beside the session\"",
+      "chinese": "\"在会话旁显示您收藏的回复\""
+    },
+    {
+      "original": "\"Resize bookmarks panel\"",
+      "chinese": "\"调整书签面板大小\""
+    },
+    {
+      "original": "\"Export session\"",
+      "chinese": "\"导出会话\""
+    },
+    {
+      "original": "\"Copy the session as plain text or save it to a file\"",
+      "chinese": "\"将会话复制为纯文本或保存为文件\""
+    },
+    {
+      "original": "\"Switch model\"",
+      "chinese": "\"切换模型\""
+    },
+    {
+      "original": "\"Ultracode\"",
+      "chinese": "\"极致编码（Ultracode）\""
+    },
+    {
+      "original": "\"Run dynamic workflows on every task (this session only)\"",
+      "chinese": "\"为每项任务运行动态工作流（仅限当前会话）\""
+    },
+    {
+      "original": "\"When safeguards flag a message, automatically switch to a different model to keep chatting. When off, your session will pause instead.\"",
+      "chinese": "\"当安全防护机制标记某条消息时，自动切换至其他模型以继续对话。关闭时，您的会话将会暂停。\""
+    },
+    {
+      "original": "\"Account & usage\"",
+      "chinese": "\"账户与用量\""
+    },
+    {
+      "original": "\"View account info and usage\"",
+      "chinese": "\"查看账户信息与用量\""
+    },
+    {
+      "original": "\"View and edit hooks\"",
+      "chinese": "\"查看和编辑钩子 (Hooks)\""
+    },
+    {
+      "original": "\"View and edit permission rules\"",
+      "chinese": "\"查看和编辑权限规则\""
+    },
+    {
+      "original": "\"Status\"",
+      "chinese": "\"状态\""
+    },
+    {
+      "original": "\"Version, session, account, model and server details\"",
+      "chinese": "\"版本、会话、账户、模型及服务端详情\""
+    },
+    {
+      "original": "\"Sandbox\"",
+      "chinese": "\"沙盒\""
+    },
+    {
+      "original": "\"View and change how commands are sandboxed\"",
+      "chinese": "\"查看和更改命令的沙盒隔离方式\""
+    },
+    {
+      "original": "\"Slash commands\"",
+      "chinese": "\"斜杠命令\""
+    },
+    {
+      "original": "\"Browse slash commands\"",
+      "chinese": "\"浏览斜杠命令\""
+    },
+    {
+      "original": "\"View and manage what Claude remembers about this project\"",
+      "chinese": "\"查看和管理 Claude 关于此项目的记忆内容\""
+    },
+    {
+      "original": "\"Instructions\"",
+      "chinese": "\"指令\""
+    },
+    {
+      "original": "\"Edit CLAUDE.md files\"",
+      "chinese": "\"编辑 CLAUDE.md 文件\""
+    },
+    {
+      "original": "\"Claude Design\"",
+      "chinese": "\"Claude 设计\""
+    },
+    {
+      "original": "\"Authorize design-system access with your claude.ai account\"",
+      "chinese": "\"使用您的 claude.ai 账户授权访问设计系统\""
+    },
+    {
+      "original": "\"Sign in to Claude with another account\"",
+      "chinese": "\"使用其他账户登录 Claude\""
+    },
+    {
+      "original": "\"Sign out\"",
+      "chinese": "\"退出登录\""
+    },
+    {
+      "original": "\"Sign out of Claude on this computer\"",
+      "chinese": "\"在此电脑上退出登录 Claude\""
+    },
+    {
+      "original": "\"Sign in to Cloud gateway\"",
+      "chinese": "\"登录云端网关\""
+    },
+    {
+      "original": "\"Sign in to the gateway in your settings\"",
+      "chinese": "\"在您的设置中登录网关\""
+    },
+    {
+      "original": "\"General config\"",
+      "chinese": "\"通用配置\""
+    },
+    {
+      "original": "\"Claude will ask before edits and most commands\"",
+      "chinese": "\"Claude 在执行编辑和大多数命令前会先请求确认\""
+    },
+    {
+      "original": "\"Claude will edit and delete project files without asking\"",
+      "chinese": "\"Claude 将直接编辑和删除项目文件，无需请求确认\""
+    },
+    {
+      "original": "\"Claude will run actions it judges lower-risk, block the rest, and rarely ask\"",
+      "chinese": "\"Claude 将运行其判定为低风险的操作，拦截其余操作，且极少请求确认\""
+    },
+    {
+      "original": "\"Ultracode\"",
+      "chinese": "\"Ultracode\""
+    },
+    {
+      "original": "\"Attach file\"",
+      "chinese": "\"附加文件\""
+    },
+    {
+      "original": "\"Mention file\"",
+      "chinese": "\"引用文件\""
+    },
+    {
+      "original": "\"Add files or folders to your message\"",
+      "chinese": "\"将文件或文件夹添加到您的消息中\""
+    },
+    {
+      "original": "\"Auto-memory\"",
+      "chinese": "\"自动记忆\""
+    },
+    {
+      "original": "\" to navigate\"",
+      "chinese": "\" 导航\""
+    },
+    {
+      "original": "\" to navigate · \"",
+      "chinese": "\" 导航 · \""
+    },
+    {
+      "original": "\" to select\"",
+      "chinese": "\" 选择\""
+    },
+    {
+      "original": "\" to select · \"",
+      "chinese": "\" 选择 · \""
+    },
+    {
+      "original": "\" to close\"",
+      "chinese": "\" 关闭\""
+    },
+    {
+      "original": "\"to close\"",
+      "chinese": "\"关闭\""
     }
   ]
 }
