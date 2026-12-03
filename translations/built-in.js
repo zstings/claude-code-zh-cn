@@ -960,11 +960,11 @@ module.exports = {
         // 待翻译 · prop:showNotification
         {"original":"\"View\"","chinese":"","context":"prop:showNotification"},
         // 待翻译 · prop:children
-        {"original":"\"Copy\"","chinese":"","context":"prop:children"},
+        {"original":"\"Copy\"","chinese":"\"复制\""},
         // 待翻译 · prop:children
         {"original":"\"span\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Link\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Link\"","chinese":"\"链接\""},
         // 待翻译 · prop:children
         {"original":"\"6.25\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -980,7 +980,7 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"none\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Note\"","chinese":"","context":"prop:label"},
+        {"original":"\"Note\"","chinese":"\"备注\""},
         // 待翻译 · prop:children
         {"original":"\"note\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -992,11 +992,11 @@ module.exports = {
         // 待翻译 · prop:label
         {"original":"\"bash\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
-        {"original":"\"Tool\"","chinese":"","context":"prop:label"},
+        {"original":"\"Tool\"","chinese":"\"工具\""},
         // 待翻译 · prop:children
         {"original":"\"text\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Name\"","chinese":"","context":"prop:label"},
+        {"original":"\"Name\"","chinese":"\"名称\""},
         // 待翻译 · prop:label
         {"original":"\"Fine\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
@@ -1004,9 +1004,9 @@ module.exports = {
         // 待翻译 · prop:title
         {"original":"\"idle\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
-        {"original":"\"Mode\"","chinese":"","context":"prop:label"},
+        {"original":"\"Mode\"","chinese":"\"模式\""},
         // 待翻译 · prop:title
-        {"original":"\"Stop\"","chinese":"","context":"prop:title"},
+        {"original":"\"Stop\"","chinese":"\"停止\""},
         // 待翻译 · prop:children
         {"original":"\"stay\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -1044,9 +1044,9 @@ module.exports = {
         // 待翻译 · prop:label
         {"original":"\"Shell\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:children
-        {"original":"\"(all)\"","chinese":"","context":"prop:children"},
+        {"original":"\"(all)\"","chinese":"\"（全部）\""},
         // 待翻译 · prop:label
-        {"original":"\"Close\"","chinese":"","context":"prop:label"},
+        {"original":"\"Close\"","chinese":"\"关闭\""},
         // 待翻译 · prop:children
         {"original":"\"input\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:showNotification
@@ -1064,31 +1064,31 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"dialog\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Report\"","chinese":"","context":"prop:label"},
+        {"original":"\"Report\"","chinese":"\"报告\""},
         // 待翻译 · prop:label
-        {"original":"\"Reason\"","chinese":"","context":"prop:label"},
+        {"original":"\"Reason\"","chinese":"\"原因\""},
         // 待翻译 · prop:label
-        {"original":"\"Prompt\"","chinese":"","context":"prop:label"},
+        {"original":"\"Prompt\"","chinese":"\"提示词\""},
         // 待翻译 · prop:children
         {"original":"\"status\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Remove\"","chinese":"","context":"prop:label"},
+        {"original":"\"Remove\"","chinese":"\"移除\""},
         // 待翻译 · prop:label
-        {"original":"\"Copied\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copied\"","chinese":"\"已复制\""},
         // 待翻译 · prop:header
         {"original":"\"header\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:children
         {"original":"\"evenodd\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Address\"","chinese":"","context":"prop:label"},
+        {"original":"\"Address\"","chinese":"\"地址\""},
         // 待翻译 · prop:label
-        {"original":"\"Command\"","chinese":"","context":"prop:label"},
+        {"original":"\"Command\"","chinese":"\"命令\""},
         // 待翻译 · prop:children
-        {"original":"\"[Image]\"","chinese":"","context":"prop:children"},
+        {"original":"\"[Image]\"","chinese":"\"[图片]\""},
         // 待翻译 · prop:children
         {"original":"\"blocked\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Warning\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Warning\"","chinese":"\"警告\""},
         // 待翻译 · prop:children
         {"original":"\"Advisor\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -1100,15 +1100,15 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"#D97757\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Project\"","chinese":"","context":"prop:label"},
+        {"original":"\"Project\"","chinese":"\"项目\""},
         // 待翻译 · prop:label
-        {"original":"\"Default\"","chinese":"","context":"prop:label"},
+        {"original":"\"Default\"","chinese":"\"默认\""},
         // 待翻译 · prop:label
-        {"original":"\"Restore\"","chinese":"","context":"prop:label"},
+        {"original":"\"Restore\"","chinese":"\"还原\""},
         // 待翻译 · prop:label
-        {"original":"\"Save to\"","chinese":"","context":"prop:label"},
+        {"original":"\"Save to\"","chinese":"\"保存至\""},
         // 待翻译 · prop:label
-        {"original":"\"Show it\"","chinese":"","context":"prop:label"},
+        {"original":"\"Show it\"","chinese":"\"显示内容\""},
         // 待翻译 · prop:aria-label
         {"original":"\"Diagram\"","chinese":"","context":"prop:aria-label"},
         // 待翻译 · prop:label
@@ -1124,39 +1124,39 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"AgentRow\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"MCP tool\"","chinese":"","context":"prop:label"},
+        {"original":"\"MCP tool\"","chinese":"\"MCP 工具\""},
         // 待翻译 · prop:children
-        {"original":"\"Add hook\"","chinese":"","context":"prop:children"},
+        {"original":"\"Add hook\"","chinese":"\"添加钩子\""},
         // 待翻译 · prop:children
         {"original":"\"anywhere\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Sessions\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Sessions\"","chinese":"\"会话\""},
         // 待翻译 · prop:header
         {"original":"\"closeRow\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:title
         {"original":"\"headline\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
-        {"original":"\"Exit code\"","chinese":"","context":"prop:label"},
+        {"original":"\"Exit code\"","chinese":"\"退出码\""},
         // 待翻译 · prop:children
-        {"original":"\"Open diff\"","chinese":"","context":"prop:children"},
+        {"original":"\"Open diff\"","chinese":"\"打开差异\""},
         // 待翻译 · prop:title
-        {"original":"\"Agent map\"","chinese":"","context":"prop:title"},
+        {"original":"\"Agent map\"","chinese":"\"Agent 映射\""},
         // 待翻译 · prop:children
-        {"original":"\"Canceled.\"","chinese":"","context":"prop:children"},
+        {"original":"\"Canceled.\"","chinese":"\"已取消。\""},
         // 待翻译 · prop:children
-        {"original":"\"Show logs\"","chinese":"","context":"prop:children"},
+        {"original":"\"Show logs\"","chinese":"\"显示日志\""},
         // 待翻译 · prop:children
-        {"original":"\"Clearing…\"","chinese":"","context":"prop:children"},
+        {"original":"\"Clearing…\"","chinese":"\"正在清理…\""},
         // 待翻译 · prop:children
         {"original":"\"0 0 14 14\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Don't ask\"","chinese":"","context":"prop:label"},
+        {"original":"\"Don't ask\"","chinese":"\"不再询问\""},
         // 待翻译 · prop:children
         {"original":"\"paragraph\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"\"mousedown\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Uninstall\"","chinese":"","context":"prop:label"},
+        {"original":"\"Uninstall\"","chinese":"\"卸载\""},
         // 待翻译 · prop:children
         {"original":"\"ArrowDown\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -1166,33 +1166,33 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"0 0 172 24\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
-        {"original":"\"Cancelled.\"","chinese":"","context":"prop:children"},
+        {"original":"\"Cancelled.\"","chinese":"\"已取消。\""},
         // 待翻译 · prop:children
         {"original":"\"crispEdges\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
         {"original":"\"PowerShell\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
-        {"original":"\"MCP server\"","chinese":"","context":"prop:label"},
+        {"original":"\"MCP server\"","chinese":"\"MCP 服务器\""},
         // 待翻译 · prop:label
-        {"original":"\"Copy error\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copy error\"","chinese":"\"复制错误\""},
         // 待翻译 · prop:label
         {"original":"\"Auto-dream\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
-        {"original":"\"No sandbox\"","chinese":"","context":"prop:label"},
+        {"original":"\"No sandbox\"","chinese":"\"无沙盒\""},
         // 待翻译 · prop:title
-        {"original":"\"Stop (Esc)\"","chinese":"","context":"prop:title"},
+        {"original":"\"Stop (Esc)\"","chinese":"\"停止 (Esc)\""},
         // 待翻译 · prop:title
-        {"original":"\"Rewind to…\"","chinese":"","context":"prop:title"},
+        {"original":"\"Rewind to…\"","chinese":"\"回退到…\""},
         // 待翻译 · prop:label
         {"original":"\"/workflows\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:text
         {"original":"\"surveyText\"","chinese":"","context":"prop:text"},
         // 待翻译 · prop:label
-        {"original":"\"Browser tab\"","chinese":"","context":"prop:label"},
+        {"original":"\"Browser tab\"","chinese":"\"浏览器标签页\""},
         // 待翻译 · prop:hint
         {"original":"\"hint_o3SSrg\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:children
-        {"original":"\"Needed auth\"","chinese":"","context":"prop:children"},
+        {"original":"\"Needed auth\"","chinese":"\"需要认证\""},
         // 待翻译 · prop:text
         {"original":"\"text_gLTllw\"","chinese":"","context":"prop:text"},
         // 待翻译 · prop:text
@@ -1214,7 +1214,7 @@ module.exports = {
         // 待翻译 · prop:hint
         {"original":"\"hint_v41KHw\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:label
-        {"original":"\"Description\"","chinese":"","context":"prop:label"},
+        {"original":"\"Description\"","chinese":"\"描述\""},
         // 待翻译 · prop:hint
         {"original":"\"hint_0Reg3g\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:text
@@ -1226,7 +1226,7 @@ module.exports = {
         // 待翻译 · prop:hint
         {"original":"\"hint_cO8y_Q\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:children
-        {"original":"\"Show source\"","chinese":"","context":"prop:children"},
+        {"original":"\"Show source\"","chinese":"\"显示源码\""},
         // 待翻译 · prop:title
         {"original":"\"needs_input\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:hint
@@ -1256,7 +1256,7 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"currentColor\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Error output\"","chinese":"","context":"prop:label"},
+        {"original":"\"Error output\"","chinese":"\"错误输出\""},
         // 待翻译 · prop:label
         {"original":"\"label_lcdCYQ\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:title
@@ -1278,9 +1278,9 @@ module.exports = {
         // 待翻译 · prop:title
         {"original":"\"title_TgmhTA\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
-        {"original":"\"Copy message\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copy message\"","chinese":"\"复制消息\""},
         // 待翻译 · prop:aria-label
-        {"original":"\"Plugin panes\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Plugin panes\"","chinese":"\"插件面板\""},
         // 待翻译 · prop:title
         {"original":"\"title_MnaZrQ\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:title
@@ -1288,9 +1288,9 @@ module.exports = {
         // 待翻译 · prop:title
         {"original":"\"title_b5gRKg\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
-        {"original":"\"Save to file\"","chinese":"","context":"prop:label"},
+        {"original":"\"Save to file\"","chinese":"\"保存到文件\""},
         // 待翻译 · prop:label
-        {"original":"\"Restore code\"","chinese":"","context":"prop:label"},
+        {"original":"\"Restore code\"","chinese":"\"还原代码\""},
         // 待翻译 · prop:label
         {"original":"\"label_6c6QYQ\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
@@ -1300,23 +1300,23 @@ module.exports = {
         // 待翻译 · prop:title
         {"original":"\"title_yumWmQ\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
-        {"original":"\"Refresh list\"","chinese":"","context":"prop:label"},
+        {"original":"\"Refresh list\"","chinese":"\"刷新列表\""},
         // 待翻译 · prop:label
-        {"original":"\"Turn both on\"","chinese":"","context":"prop:label"},
+        {"original":"\"Turn both on\"","chinese":"\"两者都开启\""},
         // 待翻译 · prop:label
         {"original":"\"label_DyZjWw\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
         {"original":"\"label_VBlAgQ\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:children
-        {"original":"\"Show diagram\"","chinese":"","context":"prop:children"},
+        {"original":"\"Show diagram\"","chinese":"\"显示图表\""},
         // 待翻译 · prop:label
-        {"original":"\"Add to group\"","chinese":"","context":"prop:label"},
+        {"original":"\"Add to group\"","chinese":"\"添加到分组\""},
         // 待翻译 · prop:label
-        {"original":"\"Mark as read\"","chinese":"","context":"prop:label"},
+        {"original":"\"Mark as read\"","chinese":"\"标为已读\""},
         // 待翻译 · prop:label
-        {"original":"\"Rename group\"","chinese":"","context":"prop:label"},
+        {"original":"\"Rename group\"","chinese":"\"重命名分组\""},
         // 待翻译 · prop:label
-        {"original":"\"Delete group\"","chinese":"","context":"prop:label"},
+        {"original":"\"Delete group\"","chinese":"\"删除分组\""},
         // 待翻译 · prop:title
         {"original":"\"title_5FHdxw\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:label
@@ -1346,7 +1346,7 @@ module.exports = {
         // 待翻译 · prop:title
         {"original":"\"title_z_iY8g\"","chinese":"","context":"prop:title"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Image blocked\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Image blocked\"","chinese":"\"图片已屏蔽\""},
         // 待翻译 · prop:header
         {"original":"\"header_aqhumA\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:children
@@ -1366,9 +1366,9 @@ module.exports = {
         // 待翻译 · prop:header
         {"original":"\"header_TgmhTA\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:label
-        {"original":"\"Copy response\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copy response\"","chinese":"\"复制回复\""},
         // 待翻译 · prop:title
-        {"original":"\"Side question\"","chinese":"","context":"prop:title"},
+        {"original":"\"Side question\"","chinese":"\"侧边提问\""},
         // 待翻译 · prop:header
         {"original":"\"header_BrnsCQ\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:header
@@ -1382,17 +1382,17 @@ module.exports = {
         // 待翻译 · prop:detail
         {"original":"\"detail_iGpD1w\"","chinese":"","context":"prop:detail"},
         // 待翻译 · prop:title
-        {"original":"\"Enable plugin\"","chinese":"","context":"prop:title"},
+        {"original":"\"Enable plugin\"","chinese":"\"启用插件\""},
         // 待翻译 · prop:header
         {"original":"\"header_yumWmQ\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:label
-        {"original":"\"Turn both off\"","chinese":"","context":"prop:label"},
+        {"original":"\"Turn both off\"","chinese":"\"两者都关闭\""},
         // 待翻译 · prop:aria-label
-        {"original":"\"Selected text\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Selected text\"","chinese":"\"选中的文本\""},
         // 待翻译 · prop:label
         {"original":"\"/design-login\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Switch branch\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Switch branch\"","chinese":"\"切换分支\""},
         // 待翻译 · prop:header
         {"original":"\"header_AsP4Bg\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:header
@@ -1420,7 +1420,7 @@ module.exports = {
         // 待翻译 · prop:header
         {"original":"\"header_z_iY8g\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:children
-        {"original":"\"Open in editor\"","chinese":"","context":"prop:children"},
+        {"original":"\"Open in editor\"","chinese":"\"在编辑器中打开\""},
         // 待翻译 · prop:message
         {"original":"\"message_29maBA\"","chinese":"","context":"prop:message"},
         // 待翻译 · prop:message
@@ -1444,25 +1444,25 @@ module.exports = {
         // 待翻译 · prop:placeholder
         {"original":"\"Diagrams first\"","chinese":"","context":"prop:placeholder"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Remote Control\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Remote Control\"","chinese":"\"远程控制\""},
         // 待翻译 · prop:message
         {"original":"\"message_iGpD1w\"","chinese":"","context":"prop:message"},
         // 待翻译 · prop:label
-        {"original":"\"Disable for me\"","chinese":"","context":"prop:label"},
+        {"original":"\"Disable for me\"","chinese":"\"仅对我停用\""},
         // 待翻译 · prop:message
         {"original":"\"message_DyZjWw\"","chinese":"","context":"prop:message"},
         // 待翻译 · prop:title
-        {"original":"\"Jump to bottom\"","chinese":"","context":"prop:title"},
+        {"original":"\"Jump to bottom\"","chinese":"\"跳到底部\""},
         // 待翻译 · prop:children
         {"original":"\"ArrowOutSquare\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:showNotification
-        {"original":"\"Restart Claude\"","chinese":"","context":"prop:showNotification"},
+        {"original":"\"Restart Claude\"","chinese":"\"重启 Claude\""},
         // 待翻译 · prop:aria-label
-        {"original":"\"Command output\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Command output\"","chinese":"\"命令输出\""},
         // 待翻译 · prop:label
-        {"original":"\"Resume session\"","chinese":"","context":"prop:label"},
+        {"original":"\"Resume session\"","chinese":"\"恢复会话\""},
         // 待翻译 · prop:label
-        {"original":"\"Mark as unread\"","chinese":"","context":"prop:label"},
+        {"original":"\"Mark as unread\"","chinese":"\"标为未读\""},
         // 待翻译 · prop:tooltip
         {"original":"\"tooltip_nZQ2Vw\"","chinese":"","context":"prop:tooltip"},
         // 待翻译 · prop:message
@@ -1490,7 +1490,7 @@ module.exports = {
         // 待翻译 · prop:message
         {"original":"\"message_aL1B9w\"","chinese":"","context":"prop:message"},
         // 待翻译 · prop:label
-        {"original":"\"Command message\"","chinese":"","context":"prop:label"},
+        {"original":"\"Command message\"","chinese":"\"命令消息\""},
         // 待翻译 · prop:showNotification
         {"original":"\"another session\"","chinese":"","context":"prop:showNotification"},
         // 待翻译 · prop:text
@@ -1500,7 +1500,7 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"children_iHnHpw\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Open transcript\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Open transcript\"","chinese":"\"打开会话记录\""},
         // 待翻译 · prop:children
         {"original":"\"Open transcript\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -1508,15 +1508,15 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"'[role=\"dialog\"]'","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Unattended runs\"","chinese":"","context":"prop:label"},
+        {"original":"\"Unattended runs\"","chinese":"\"无人值守运行\""},
         // 待翻译 · prop:label
-        {"original":"\"Sandboxed setup\"","chinese":"","context":"prop:label"},
+        {"original":"\"Sandboxed setup\"","chinese":"\"沙盒设置\""},
         // 待翻译 · prop:label
         {"original":"\"/remote-control\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
-        {"original":"\"Archive session\"","chinese":"","context":"prop:label"},
+        {"original":"\"Archive session\"","chinese":"\"归档会话\""},
         // 待翻译 · prop:label
-        {"original":"\"Copy session ID\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copy session ID\"","chinese":"\"复制会话 ID\""},
         // 待翻译 · prop:subtitle
         {"original":"\"subtitle_sTLocg\"","chinese":"","context":"prop:subtitle"},
         // 待翻译 · prop:children
@@ -1524,31 +1524,31 @@ module.exports = {
         // 待翻译 · prop:header
         {"original":"\"meta.diff.header\"","chinese":"","context":"prop:header"},
         // 待翻译 · prop:label
-        {"original":"\"Command contents\"","chinese":"","context":"prop:label"},
+        {"original":"\"Command contents\"","chinese":"\"命令内容\""},
         // 待翻译 · prop:label
-        {"original":"\"Review each step\"","chinese":"","context":"prop:label"},
+        {"original":"\"Review each step\"","chinese":"\"逐步审查\""},
         // 待翻译 · prop:label
-        {"original":"\"Model (optional)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Model (optional)\"","chinese":"\"模型（可选）\""},
         // 待翻译 · prop:title
-        {"original":"\"Claude in Chrome\"","chinese":"","context":"prop:title"},
+        {"original":"\"Claude in Chrome\"","chinese":"\"Chrome 中的 Claude\""},
         // 待翻译 · prop:title
-        {"original":"\"Permission rules\"","chinese":"","context":"prop:title"},
+        {"original":"\"Permission rules\"","chinese":"\"权限规则\""},
         // 待翻译 · prop:label
-        {"original":"\"Sandbox commands\"","chinese":"","context":"prop:label"},
+        {"original":"\"Sandbox commands\"","chinese":"\"沙盒命令\""},
         // 待翻译 · prop:aria-label
-        {"original":"\"Learn Claude Code\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Learn Claude Code\"","chinese":"\"了解 Claude Code\""},
         // 待翻译 · prop:children
-        {"original":"\"Claude is working\"","chinese":"","context":"prop:children"},
+        {"original":"\"Claude is working\"","chinese":"\"Claude 正在工作\""},
         // 待翻译 · prop:label
-        {"original":"\"Copy to clipboard\"","chinese":"","context":"prop:label"},
+        {"original":"\"Copy to clipboard\"","chinese":"\"复制到剪贴板\""},
         // 待翻译 · prop:title
-        {"original":"\"Account and usage\"","chinese":"","context":"prop:title"},
+        {"original":"\"Account and usage\"","chinese":"\"账户与用量\""},
         // 待翻译 · prop:label
-        {"original":"\"Switch to session\"","chinese":"","context":"prop:label"},
+        {"original":"\"Switch to session\"","chinese":"\"切换到会话\""},
         // 待翻译 · prop:label
-        {"original":"\"Remove from group\"","chinese":"","context":"prop:label"},
+        {"original":"\"Remove from group\"","chinese":"\"从分组中移除\""},
         // 待翻译 · prop:label
-        {"original":"\"Unarchive session\"","chinese":"","context":"prop:label"},
+        {"original":"\"Unarchive session\"","chinese":"\"取消归档会话\""},
         // 待翻译 · prop:placeholder
         {"original":"\"placeholder_q4zSJA\"","chinese":"","context":"prop:placeholder"},
         // 待翻译 · prop:description
@@ -1556,15 +1556,15 @@ module.exports = {
         // 待翻译 · prop:description
         {"original":"\"description_W2z5EA\"","chinese":"","context":"prop:description"},
         // 待翻译 · prop:children
-        {"original":"\"Claude is thinking\"","chinese":"","context":"prop:children"},
+        {"original":"\"Claude is thinking\"","chinese":"\"Claude 正在思考\""},
         // 待翻译 · prop:description
         {"original":"\"description_BrnsCQ\"","chinese":"","context":"prop:description"},
         // 待翻译 · prop:label
-        {"original":"\"Open settings file\"","chinese":"","context":"prop:label"},
+        {"original":"\"Open settings file\"","chinese":"\"打开设置文件\""},
         // 待翻译 · prop:label
-        {"original":"\"Turn on and update\"","chinese":"","context":"prop:label"},
+        {"original":"\"Turn on and update\"","chinese":"\"开启并更新\""},
         // 待翻译 · prop:label
-        {"original":"\"Turn off new look…\"","chinese":"","context":"prop:label"},
+        {"original":"\"Turn off new look…\"","chinese":"\"关闭新外观…\""},
         // 待翻译 · prop:description
         {"original":"\"description_5FHdxw\"","chinese":"","context":"prop:description"},
         // 待翻译 · prop:description
@@ -1572,63 +1572,63 @@ module.exports = {
         // 待翻译 · prop:description
         {"original":"\"description_UitjNA\"","chinese":"","context":"prop:description"},
         // 待翻译 · prop:aria-label
-        {"original":"\"Where this is saved\"","chinese":"","context":"prop:aria-label"},
+        {"original":"\"Where this is saved\"","chinese":"\"保存位置\""},
         // 待翻译 · prop:children
         {"original":"\"BookmarkFilledLarge\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Run auto mode setup\"","chinese":"","context":"prop:label"},
+        {"original":"\"Run auto mode setup\"","chinese":"\"运行自动模式设置\""},
         // 待翻译 · prop:label
-        {"original":"\"Switch to auto mode\"","chinese":"","context":"prop:label"},
+        {"original":"\"Switch to auto mode\"","chinese":"\"切换到自动模式\""},
         // 待翻译 · prop:label
-        {"original":"\"Switch to plan mode\"","chinese":"","context":"prop:label"},
+        {"original":"\"Switch to plan mode\"","chinese":"\"切换到规划模式\""},
         // 待翻译 · prop:description
-        {"original":"\"Runs a shell command\"","chinese":"","context":"prop:description"},
+        {"original":"\"Runs a shell command\"","chinese":"\"运行 shell 命令\""},
         // 待翻译 · prop:label
-        {"original":"\"SSE (remote, legacy)\"","chinese":"","context":"prop:label"},
+        {"original":"\"SSE (remote, legacy)\"","chinese":"\"SSE（远程，旧版）\""},
         // 待翻译 · prop:label
-        {"original":"\"Restore conversation\"","chinese":"","context":"prop:label"},
+        {"original":"\"Restore conversation\"","chinese":"\"恢复对话\""},
         // 待翻译 · prop:title
-        {"original":"\"Build a custom style\"","chinese":"","context":"prop:title"},
+        {"original":"\"Build a custom style\"","chinese":"\"构建自定义样式\""},
         // 待翻译 · prop:children
         {"original":"\"M1 1L13 13M1 13L13 1\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Disable for everyone\"","chinese":"","context":"prop:label"},
+        {"original":"\"Disable for everyone\"","chinese":"\"对所有人停用\""},
         // 待翻译 · prop:children
-        {"original":"\"No questions provided\"","chinese":"","context":"prop:children"},
+        {"original":"\"No questions provided\"","chinese":"\"未提供问题\""},
         // 待翻译 · prop:description
-        {"original":"\"List available skills\"","chinese":"","context":"prop:description"},
+        {"original":"\"List available skills\"","chinese":"\"列出可用技能\""},
         // 待翻译 · prop:label
-        {"original":"\"Local command (stdio)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Local command (stdio)\"","chinese":"\"本地命令（stdio）\""},
         // 待翻译 · prop:placeholder
-        {"original":"\"Add a note (optional)\"","chinese":"","context":"prop:placeholder"},
+        {"original":"\"Add a note (optional)\"","chinese":"\"添加备注（可选）\""},
         // 待翻译 · prop:label
-        {"original":"\"Auto mode is too slow\"","chinese":"","context":"prop:label"},
+        {"original":"\"Auto mode is too slow\"","chinese":"\"自动模式太慢\""},
         // 待翻译 · prop:label
-        {"original":"\"Switch to manual mode\"","chinese":"","context":"prop:label"},
+        {"original":"\"Switch to manual mode\"","chinese":"\"切换到手动模式\""},
         // 待翻译 · prop:text
-        {"original":"\"This is the new look.\"","chinese":"","context":"prop:text"},
+        {"original":"\"This is the new look.\"","chinese":"\"这就是新外观。\""},
         // 待翻译 · prop:label
-        {"original":"\"Refresh and try again\"","chinese":"","context":"prop:label"},
+        {"original":"\"Refresh and try again\"","chinese":"\"刷新后重试\""},
         // 待翻译 · prop:label
-        {"original":"\"Add marketplace again\"","chinese":"","context":"prop:label"},
+        {"original":"\"Add marketplace again\"","chinese":"\"重新添加市场\""},
         // 待翻译 · prop:label
-        {"original":"\"Run command and update\"","chinese":"","context":"prop:label"},
+        {"original":"\"Run command and update\"","chinese":"\"运行命令并更新\""},
         // 待翻译 · prop:label
-        {"original":"\"Uninstall for everyone\"","chinese":"","context":"prop:label"},
+        {"original":"\"Uninstall for everyone\"","chinese":"\"为所有人卸载\""},
         // 待翻译 · prop:title
-        {"original":"\"Open diagram in editor\"","chinese":"","context":"prop:title"},
+        {"original":"\"Open diagram in editor\"","chinese":"\"在编辑器中打开图表\""},
         // 待翻译 · prop:description
-        {"original":"\"View running workflows\"","chinese":"","context":"prop:description"},
+        {"original":"\"View running workflows\"","chinese":"\"查看运行中的工作流\""},
         // 待翻译 · prop:label
-        {"original":"\"New group from session\"","chinese":"","context":"prop:label"},
+        {"original":"\"New group from session\"","chinese":"\"从会话新建分组\""},
         // 待翻译 · prop:description
-        {"original":"\"Open MCP server details\"","chinese":"","context":"prop:description"},
+        {"original":"\"Open MCP server details\"","chinese":"\"打开 MCP 服务器详情\""},
         // 待翻译 · prop:label
-        {"original":"\"Run command and install\"","chinese":"","context":"prop:label"},
+        {"original":"\"Run command and install\"","chinese":"\"运行命令并安装\""},
         // 待翻译 · prop:message
-        {"original":"\"It may have saved data.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It may have saved data.\"","chinese":"\"它可能已保存数据。\""},
         // 待翻译 · prop:label
-        {"original":"\"Uninstall and keep data\"","chinese":"","context":"prop:label"},
+        {"original":"\"Uninstall and keep data\"","chinese":"\"卸载并保留数据\""},
         // 待翻译 · prop:text
         {"original":"\"gfmPotentialFootnoteCall\"","chinese":"","context":"prop:text"},
         // 待翻译 · prop:placeholder
@@ -1636,321 +1636,321 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"new_look_offer_dismissed\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:title
-        {"original":"\"Remove this marketplace?\"","chinese":"","context":"prop:title"},
+        {"original":"\"Remove this marketplace?\"","chinese":"\"移除此市场？\""},
         // 待翻译 · prop:children
-        {"original":"\"Troubleshooting resources\"","chinese":"","context":"prop:children"},
+        {"original":"\"Troubleshooting resources\"","chinese":"\"故障排查资源\""},
         // 待翻译 · prop:message
-        {"original":"\"The list was out of date.\"","chinese":"","context":"prop:message"},
+        {"original":"\"The list was out of date.\"","chinese":"\"列表已过期。\""},
         // 待翻译 · prop:label
-        {"original":"\"Uninstall and delete data\"","chinese":"","context":"prop:label"},
+        {"original":"\"Uninstall and delete data\"","chinese":"\"卸载并删除数据\""},
         // 待翻译 · prop:children
-        {"original":"\"Older steps are not shown\"","chinese":"","context":"prop:children"},
+        {"original":"\"Older steps are not shown\"","chinese":"\"较早的步骤未显示\""},
         // 待翻译 · prop:children
         {"original":"\"http://www.w3.org/2000/svg\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:label
-        {"original":"\"Let Claude work on its own\"","chinese":"","context":"prop:label"},
+        {"original":"\"Let Claude work on its own\"","chinese":"\"让 Claude 自主工作\""},
         // 待翻译 · prop:label
-        {"original":"\"Check in on bigger changes\"","chinese":"","context":"prop:label"},
+        {"original":"\"Check in on bigger changes\"","chinese":"\"审查较大的更改\""},
         // 待翻译 · prop:label
-        {"original":"\"Auto mode blocks safe work\"","chinese":"","context":"prop:label"},
+        {"original":"\"Auto mode blocks safe work\"","chinese":"\"自动模式阻碍了安全工作\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin is turned off.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin is turned off.\"","chinese":"\"此插件已关闭。\""},
         // 待翻译 · prop:title
-        {"original":"\"Prompt Claude to write code\"","chinese":"","context":"prop:title"},
+        {"original":"\"Prompt Claude to write code\"","chinese":"\"让 Claude 编写代码\""},
         // 待翻译 · prop:title
-        {"original":"\"Choose how much Claude asks\"","chinese":"","context":"prop:title"},
+        {"original":"\"Choose how much Claude asks\"","chinese":"\"选择 Claude 的询问频率\""},
         // 待翻译 · prop:title
-        {"original":"\"Answer first, then compact.\"","chinese":"","context":"prop:title"},
+        {"original":"\"Answer first, then compact.\"","chinese":"\"先回答，再压缩。\""},
         // 待翻译 · prop:description
-        {"original":"\"Connects to a server by URL\"","chinese":"","context":"prop:description"},
+        {"original":"\"Connects to a server by URL\"","chinese":"\"通过 URL 连接服务器\""},
         // 待翻译 · prop:description
-        {"original":"\"The session will be forked.\"","chinese":"","context":"prop:description"},
+        {"original":"\"The session will be forked.\"","chinese":"\"会话将被复刻。\""},
         // 待翻译 · prop:text
-        {"original":"\"Claude Code has a new look.\"","chinese":"","context":"prop:text"},
+        {"original":"\"Claude Code has a new look.\"","chinese":"\"Claude Code 换新外观了。\""},
         // 待翻译 · prop:description
-        {"original":"\"Open the “New Look” setting\"","chinese":"","context":"prop:description"},
+        {"original":"\"Open the “New Look” setting\"","chinese":"\"打开“新外观”设置\""},
         // 待翻译 · prop:description
-        {"original":"\"Continue a previous session\"","chinese":"","context":"prop:description"},
+        {"original":"\"Continue a previous session\"","chinese":"\"继续上一次的会话\""},
         // 待翻译 · prop:label
-        {"original":"\"Sign in to your organization\"","chinese":"","context":"prop:label"},
+        {"original":"\"Sign in to your organization\"","chinese":"\"登录你的组织\""},
         // 待翻译 · prop:message
-        {"original":"\"It's in your Installed list.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It's in your Installed list.\"","chinese":"\"它已在你的已安装列表中。\""},
         // 待翻译 · prop:children
-        {"original":"\"No messages to rewind to yet\"","chinese":"","context":"prop:children"},
+        {"original":"\"No messages to rewind to yet\"","chinese":"\"还没有可回退的消息\""},
         // 待翻译 · prop:title
-        {"original":"\"Jump to bottom: new messages\"","chinese":"","context":"prop:title"},
+        {"original":"\"Jump to bottom: new messages\"","chinese":"\"跳到底部：有新消息\""},
         // 待翻译 · prop:children
-        {"original":"\"Older messages are not shown\"","chinese":"","context":"prop:children"},
+        {"original":"\"Older messages are not shown\"","chinese":"\"较早的消息未显示\""},
         // 待翻译 · prop:description
-        {"original":"\"Press Enter to open the diff.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Press Enter to open the diff.\"","chinese":"\"按 Enter 打开差异。\""},
         // 待翻译 · prop:title
-        {"original":"\"Give Claude rules to remember\"","chinese":"","context":"prop:title"},
+        {"original":"\"Give Claude rules to remember\"","chinese":"\"给 Claude 留下需要记住的规则\""},
         // 待翻译 · prop:text
         {"original":"\"var(--app-primary-foreground)\"","chinese":"","context":"prop:text"},
         // 待翻译 · prop:description
-        {"original":"\"Posts the hook input to a URL\"","chinese":"","context":"prop:description"},
+        {"original":"\"Posts the hook input to a URL\"","chinese":"\"将钩子输入提交到 URL\""},
         // 待翻译 · prop:label
-        {"original":"\"Input (JSON object, optional)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Input (JSON object, optional)\"","chinese":"\"输入（JSON 对象，可选）\""},
         // 待翻译 · prop:label
-        {"original":"\"Timeout in seconds (optional)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Timeout in seconds (optional)\"","chinese":"\"超时秒数（可选）\""},
         // 待翻译 · prop:label
-        {"original":"\"Restore code and conversation\"","chinese":"","context":"prop:label"},
+        {"original":"\"Restore code and conversation\"","chinese":"\"还原代码和对话\""},
         // 待翻译 · prop:title
-        {"original":"\"Switch to bypass permissions?\"","chinese":"","context":"prop:title"},
+        {"original":"\"Switch to bypass permissions?\"","chinese":"\"切换到绕过权限？\""},
         // 待翻译 · prop:description
-        {"original":"\"Runs a command on your machine\"","chinese":"","context":"prop:description"},
+        {"original":"\"Runs a command on your machine\"","chinese":"\"在你的机器上运行命令\""},
         // 待翻译 · prop:description
-        {"original":"\"Private to you in this project\"","chinese":"","context":"prop:description"},
+        {"original":"\"Private to you in this project\"","chinese":"\"仅你本人、仅此项目可见\""},
         // 待翻译 · prop:description
-        {"original":"\"A description can't contain ---\"","chinese":"","context":"prop:description"},
+        {"original":"\"A description can't contain ---\"","chinese":"\"描述中不能包含 ---\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin wasn't uninstalled.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin wasn't uninstalled.\"","chinese":"\"此插件未被卸载。\""},
         // 待翻译 · prop:label
-        {"original":"\"Start new session in this group\"","chinese":"","context":"prop:label"},
+        {"original":"\"Start new session in this group\"","chinese":"\"在此分组中开始新会话\""},
         // 待翻译 · prop:children
-        {"original":"\"The path has unusual characters.\"","chinese":"","context":"prop:children"},
+        {"original":"\"The path has unusual characters.\"","chinese":"\"路径含有异常字符。\""},
         // 待翻译 · prop:title
-        {"original":"\"Highlight code and ask for edits\"","chinese":"","context":"prop:title"},
+        {"original":"\"Highlight code and ask for edits\"","chinese":"\"选中代码并请求修改\""},
         // 待翻译 · prop:description
-        {"original":"\"Commands run outside the sandbox\"","chinese":"","context":"prop:description"},
+        {"original":"\"Commands run outside the sandbox\"","chinese":"\"命令在沙盒外运行\""},
         // 待翻译 · prop:title
-        {"original":"\"Add browser tabs to your message\"","chinese":"","context":"prop:title"},
+        {"original":"\"Add browser tabs to your message\"","chinese":"\"将浏览器标签页添加到你的消息\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin is still on for you.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin is still on for you.\"","chinese":"\"此插件对你而言仍处于开启状态。\""},
         // 待翻译 · prop:title
-        {"original":"\"Use Plan mode for complex changes\"","chinese":"","context":"prop:title"},
+        {"original":"\"Use Plan mode for complex changes\"","chinese":"\"复杂更改请使用规划模式\""},
         // 待翻译 · prop:description
-        {"original":"\"Asks a model to evaluate a prompt\"","chinese":"","context":"prop:description"},
+        {"original":"\"Asks a model to evaluate a prompt\"","chinese":"\"让模型评估一条提示词\""},
         // 待翻译 · prop:description
-        {"original":"\"Runs an agent to verify something\"","chinese":"","context":"prop:description"},
+        {"original":"\"Runs an agent to verify something\"","chinese":"\"运行 agent 进行验证\""},
         // 待翻译 · prop:label
-        {"original":"\"Sandbox commands, with auto-allow\"","chinese":"","context":"prop:label"},
+        {"original":"\"Sandbox commands, with auto-allow\"","chinese":"\"沙盒命令（自动允许）\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin is already installed.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin is already installed.\"","chinese":"\"此插件已安装。\""},
         // 待翻译 · prop:children
         {"original":"\"* { cursor: progress !important; }\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"'a[target=\"_blank\"], [data-unfolds]'","chinese":"","context":"prop:children"},
         // 待翻译 · prop:description
-        {"original":"\"Turn on plan mode or view the plan\"","chinese":"","context":"prop:description"},
+        {"original":"\"Turn on plan mode or view the plan\"","chinese":"\"开启规划模式或查看计划\""},
         // 待翻译 · prop:title
-        {"original":"\"Fix refunds that can pay out twice\"","chinese":"","context":"prop:title"},
+        {"original":"\"Fix refunds that can pay out twice\"","chinese":"\"修复可能重复退款的问题\""},
         // 待翻译 · prop:description
-        {"original":"\"Older remote protocol; prefer HTTP\"","chinese":"","context":"prop:description"},
+        {"original":"\"Older remote protocol; prefer HTTP\"","chinese":"\"旧版远程协议；建议使用 HTTP\""},
         // 待翻译 · prop:title
-        {"original":"\"You already have this marketplace.\"","chinese":"","context":"prop:title"},
+        {"original":"\"You already have this marketplace.\"","chinese":"\"你已添加此市场。\""},
         // 待翻译 · prop:text
-        {"original":"\"The command has unusual characters.\"","chinese":"","context":"prop:text"},
+        {"original":"\"The command has unusual characters.\"","chinese":"\"命令含有异常字符。\""},
         // 待翻译 · prop:description
-        {"original":"\"The conversation will be unchanged.\"","chinese":"","context":"prop:description"},
+        {"original":"\"The conversation will be unchanged.\"","chinese":"\"对话将保持不变。\""},
         // 待翻译 · prop:children
-        {"original":"\"No built-in plugins in this session\"","chinese":"","context":"prop:children"},
+        {"original":"\"No built-in plugins in this session\"","chinese":"\"本会话中没有内置插件\""},
         // 待翻译 · prop:description
-        {"original":"\"Startup settings (--settings option)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Startup settings (--settings option)\"","chinese":"\"启动设置（--settings 选项）\""},
         // 待翻译 · prop:description
-        {"original":"\"Shared via .mcp.json in this project\"","chinese":"","context":"prop:description"},
+        {"original":"\"Shared via .mcp.json in this project\"","chinese":"\"通过本项目的 .mcp.json 共享\""},
         // 待翻译 · prop:title
-        {"original":"\"This marketplace is no longer added.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This marketplace is no longer added.\"","chinese":"\"此市场已不再添加。\""},
         // 待翻译 · prop:placeholder
-        {"original":"\"Lead every explanation with a diagram\"","chinese":"","context":"prop:placeholder"},
+        {"original":"\"Lead every explanation with a diagram\"","chinese":"\"每段解释先给图表\""},
         // 待翻译 · prop:label
-        {"original":"\"Switch to auto mode and run its setup\"","chinese":"","context":"prop:label"},
+        {"original":"\"Switch to auto mode and run its setup\"","chinese":"\"切换到自动模式并运行其设置\""},
         // 待翻译 · prop:label
-        {"original":"\"Set up auto mode for your environment\"","chinese":"","context":"prop:label"},
+        {"original":"\"Set up auto mode for your environment\"","chinese":"\"为你的环境设置自动模式\""},
         // 待翻译 · prop:title
-        {"original":"\"This link's marketplace wasn't added.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This link's marketplace wasn't added.\"","chinese":"\"此链接的市场未被添加。\""},
         // 待翻译 · prop:description
-        {"original":"\"Continue this session in a copy of it\"","chinese":"","context":"prop:description"},
+        {"original":"\"Continue this session in a copy of it\"","chinese":"\"在本会话的副本中继续\""},
         // 待翻译 · prop:description
-        {"original":"\"Toggle fast mode for faster responses\"","chinese":"","context":"prop:description"},
+        {"original":"\"Toggle fast mode for faster responses\"","chinese":"\"切换快速模式以加快响应\""},
         // 待翻译 · prop:children
-        {"original":"\"The plugin’s content will appear here.\"","chinese":"","context":"prop:children"},
+        {"original":"\"The plugin’s content will appear here.\"","chinese":"\"插件内容将显示在这里。\""},
         // 待翻译 · prop:children
-        {"original":"\"Waiting for settings from Claude Code…\"","chinese":"","context":"prop:children"},
+        {"original":"\"Waiting for settings from Claude Code…\"","chinese":"\"正在等待 Claude Code 的设置…\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin can't be uninstalled here.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin can't be uninstalled here.\"","chinese":"\"无法在此处卸载此插件。\""},
         // 待翻译 · prop:children
-        {"original":"\"Older messages and steps are not shown\"","chinese":"","context":"prop:children"},
+        {"original":"\"Older messages and steps are not shown\"","chinese":"\"较早的消息和步骤未显示\""},
         // 待翻译 · prop:description
-        {"original":"\"Calls a tool on a configured MCP server\"","chinese":"","context":"prop:description"},
+        {"original":"\"Calls a tool on a configured MCP server\"","chinese":"\"调用已配置 MCP 服务器上的工具\""},
         // 待翻译 · prop:label
-        {"original":"\"Status message while running (optional)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Status message while running (optional)\"","chinese":"\"运行时的状态消息（可选）\""},
         // 待翻译 · prop:description
-        {"original":"\"User settings (~/.claude/settings.json)\"","chinese":"","context":"prop:description"},
+        {"original":"\"User settings (~/.claude/settings.json)\"","chinese":"\"用户设置（~/.claude/settings.json）\""},
         // 待翻译 · prop:text
-        {"original":"\"Type /mcp to add and manage MCP servers.\"","chinese":"","context":"prop:text"},
+        {"original":"\"Type /mcp to add and manage MCP servers.\"","chinese":"\"输入 /mcp 添加和管理 MCP 服务器。\""},
         // 待翻译 · prop:description
-        {"original":"\"Project settings (.claude/settings.json)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Project settings (.claude/settings.json)\"","chinese":"\"项目设置（.claude/settings.json）\""},
         // 待翻译 · prop:description
-        {"original":"\"The mode shows when Claude Code is ready\"","chinese":"","context":"prop:description"},
+        {"original":"\"The mode shows when Claude Code is ready\"","chinese":"\"Claude Code 就绪后显示该模式\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin is no longer installed here.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin is no longer installed here.\"","chinese":"\"此插件已不在此处安装。\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin's options couldn't be loaded.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin's options couldn't be loaded.\"","chinese":"\"无法加载此插件的选项。\""},
         // 待翻译 · prop:description
-        {"original":"\"Export this session to a file or clipboard\"","chinese":"","context":"prop:description"},
+        {"original":"\"Export this session to a file or clipboard\"","chinese":"\"将此会话导出到文件或剪贴板\""},
         // 待翻译 · prop:children
-        {"original":"\"a background task's output (the Agent map)\"","chinese":"","context":"prop:children"},
+        {"original":"\"a background task's output (the Agent map)\"","chinese":"\"后台任务的输出（Agent 映射）\""},
         // 待翻译 · prop:label
-        {"original":"\"Only when the tool call matches (optional)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Only when the tool call matches (optional)\"","chinese":"\"仅当工具调用匹配时（可选）\""},
         // 待翻译 · prop:label
-        {"original":"\"Sandbox commands, with regular permissions\"","chinese":"","context":"prop:label"},
+        {"original":"\"Sandbox commands, with regular permissions\"","chinese":"\"沙盒命令（常规权限）\""},
         // 待翻译 · prop:description
-        {"original":"\"Send feedback to Anthropic or report a bug\"","chinese":"","context":"prop:description"},
+        {"original":"\"Send feedback to Anthropic or report a bug\"","chinese":"\"向 Anthropic 发送反馈或报告 bug\""},
         // 待翻译 · prop:placeholder
-        {"original":"\"Describe something to build, change, or fix\"","chinese":"","context":"prop:placeholder"},
+        {"original":"\"Describe something to build, change, or fix\"","chinese":"\"描述要构建、修改或修复的内容\""},
         // 待翻译 · prop:description
-        {"original":"\"Managed settings (set by your organization)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Managed settings (set by your organization)\"","chinese":"\"受管设置（由你的组织设置）\""},
         // 待翻译 · prop:description
-        {"original":"\"Local settings (.claude/settings.local.json)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Local settings (.claude/settings.local.json)\"","chinese":"\"本地设置（.claude/settings.local.json）\""},
         // 待翻译 · prop:description
-        {"original":"\"Optional. One line about what the style does\"","chinese":"","context":"prop:description"},
+        {"original":"\"Optional. One line about what the style does\"","chinese":"\"可选。用一句话描述该样式的用途\""},
         // 待翻译 · prop:showNotification
-        {"original":"\"Couldn’t fork the session: Unknown session id\"","chinese":"","context":"prop:showNotification"},
+        {"original":"\"Couldn’t fork the session: Unknown session id\"","chinese":"\"无法派生会话：未知会话 ID\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin is turned on for your whole team.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin is turned on for your whole team.\"","chinese":"\"此插件已对你的整个团队开启。\""},
         // 待翻译 · prop:description
-        {"original":"\"View and manage this session's background work\"","chinese":"","context":"prop:description"},
+        {"original":"\"View and manage this session's background work\"","chinese":"\"查看和管理此会话的后台任务\""},
         // 待翻译 · prop:children
-        {"original":"\"Disabled: this hook will not run this session.\"","chinese":"","context":"prop:children"},
+        {"original":"\"Disabled: this hook will not run this session.\"","chinese":"\"已停用：此钩子在本会话不会运行。\""},
         // 待翻译 · prop:text
-        {"original":"\"Opened in the editor. Choose where to save it.\"","chinese":"","context":"prop:text"},
+        {"original":"\"Opened in the editor. Choose where to save it.\"","chinese":"\"已在编辑器中打开。请选择保存位置。\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin needs a plugin that is turned off.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin needs a plugin that is turned off.\"","chinese":"\"此插件依赖的一个插件处于关闭状态。\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin needs plugins that are turned off.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin needs plugins that are turned off.\"","chinese":"\"此插件依赖的多个插件处于关闭状态。\""},
         // 待翻译 · prop:title
-        {"original":"\"You already have a marketplace with this name.\"","chinese":"","context":"prop:title"},
+        {"original":"\"You already have a marketplace with this name.\"","chinese":"\"你已有一个同名市场。\""},
         // 待翻译 · prop:description
-        {"original":"\"Open a new session in a new tab or the sidebar\"","chinese":"","context":"prop:description"},
+        {"original":"\"Open a new session in a new tab or the sidebar\"","chinese":"\"在新标签页或侧边栏中打开新会话\""},
         // 待翻译 · prop:description
-        {"original":"\"Shared via .claude/settings.json in this project\"","chinese":"","context":"prop:description"},
+        {"original":"\"Shared via .claude/settings.json in this project\"","chinese":"\"通过本项目的 .claude/settings.json 共享\""},
         // 待翻译 · prop:title
-        {"original":"\"Auto mode can learn your environment: set it up?\"","chinese":"","context":"prop:title"},
+        {"original":"\"Auto mode can learn your environment: set it up?\"","chinese":"\"自动模式可以学习你的环境：要进行设置吗？\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin needs a plugin that isn't installed.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin needs a plugin that isn't installed.\"","chinese":"\"此插件依赖的一个插件未安装。\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin needs plugins that aren't installed.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin needs plugins that aren't installed.\"","chinese":"\"此插件依赖的多个插件未安装。\""},
         // 待翻译 · prop:description
-        {"original":"\"View and control this session from claude.ai/code\"","chinese":"","context":"prop:description"},
+        {"original":"\"View and control this session from claude.ai/code\"","chinese":"\"从 claude.ai/code 查看并控制此会话\""},
         // 待翻译 · prop:label
-        {"original":"\"Arguments (JSON array, optional; no shell when set)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Arguments (JSON array, optional; no shell when set)\"","chinese":"\"参数（JSON 数组，可选；设置后不经 shell）\""},
         // 待翻译 · prop:message
-        {"original":"\"User reverted all proposed changes in the diff view\"","chinese":"","context":"prop:message"},
+        {"original":"\"User reverted all proposed changes in the diff view\"","chinese":"\"用户已在差异视图中还原所有建议的更改\""},
         // 待翻译 · prop:title
-        {"original":"\"Remote Control is off, so this session can’t be sent\"","chinese":"","context":"prop:title"},
+        {"original":"\"Remote Control is off, so this session can’t be sent\"","chinese":"\"远程控制未开启，无法发送此会话\""},
         // 待翻译 · prop:description
-        {"original":"\"Ask a quick side question without interrupting Claude\"","chinese":"","context":"prop:description"},
+        {"original":"\"Ask a quick side question without interrupting Claude\"","chinese":"\"快速提问，不打断 Claude\""},
         // 待翻译 · prop:label
-        {"original":"\"Environment variables allowed in headers (one per line)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Environment variables allowed in headers (one per line)\"","chinese":"\"请求头中允许的环境变量（每行一条）\""},
         // 待翻译 · prop:description
-        {"original":"\"The session will be forked. The code will be unchanged.\"","chinese":"","context":"prop:description"},
+        {"original":"\"The session will be forked. The code will be unchanged.\"","chinese":"\"会话将被复刻，代码保持不变。\""},
         // 待翻译 · prop:title
-        {"original":"\"This plugin was uninstalled, but it's still on for you.\"","chinese":"","context":"prop:title"},
+        {"original":"\"This plugin was uninstalled, but it's still on for you.\"","chinese":"\"此插件已卸载，但对你而言仍处于开启状态。\""},
         // 待翻译 · prop:children
         {"original":"'[class*=\"toolBodyGrid\"] > *, [class*=\"toolBodyRowLabel\"]'","chinese":"","context":"prop:children"},
         // 待翻译 · prop:description
-        {"original":"\"Available in all your projects (~/.claude/settings.json)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Available in all your projects (~/.claude/settings.json)\"","chinese":"\"在所有项目中可用（~/.claude/settings.json）\""},
         // 待翻译 · prop:showNotification
-        {"original":"\"Your /loop ended. To start it again, send the same /loop.\"","chinese":"","context":"prop:showNotification"},
+        {"original":"\"Your /loop ended. To start it again, send the same /loop.\"","chinese":"\"你的 /loop 已结束。再次发送相同的 /loop 即可重新开始。\""},
         // 待翻译 · prop:description
-        {"original":"\"Works through your task, and asks when something’s unclear\"","chinese":"","context":"prop:description"},
+        {"original":"\"Works through your task, and asks when something’s unclear\"","chinese":"\"完成你的任务，遇到不明确之处会询问\""},
         // 待翻译 · prop:message
-        {"original":"\"Your organization manages it. Ask your admin to remove it.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Your organization manages it. Ask your admin to remove it.\"","chinese":"\"由你的组织管理。请联系管理员移除。\""},
         // 待翻译 · prop:description
-        {"original":"\"Asks Claude to stop after each step and show you the change\"","chinese":"","context":"prop:description"},
+        {"original":"\"Asks Claude to stop after each step and show you the change\"","chinese":"\"让 Claude 在每步之后停下并展示更改\""},
         // 待翻译 · prop:description
-        {"original":"\"Private to you in this project (.claude/settings.local.json)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Private to you in this project (.claude/settings.local.json)\"","chinese":"\"仅你本人、仅此项目可见（.claude/settings.local.json）\""},
         // 待翻译 · prop:description
-        {"original":"\"bash where available, PowerShell on Windows without Git Bash\"","chinese":"","context":"prop:description"},
+        {"original":"\"bash where available, PowerShell on Windows without Git Bash\"","chinese":"\"有 bash 用 bash；Windows 无 Git Bash 时用 PowerShell\""},
         // 待翻译 · prop:description
-        {"original":"\"Claude will deny actions that need approval instead of asking\"","chinese":"","context":"prop:description"},
+        {"original":"\"Claude will deny actions that need approval instead of asking\"","chinese":"\"Claude 将直接拒绝需要审批的操作，而不是询问\""},
         // 待翻译 · prop:description
-        {"original":"\"Show version, account, model, MCP servers, and setup warnings\"","chinese":"","context":"prop:description"},
+        {"original":"\"Show version, account, model, MCP servers, and setup warnings\"","chinese":"\"显示版本、账户、模型、MCP 服务器和设置警告\""},
         // 待翻译 · prop:label
-        {"original":"\"Keep going when this prompt blocks, instead of ending the turn\"","chinese":"","context":"prop:label"},
+        {"original":"\"Keep going when this prompt blocks, instead of ending the turn\"","chinese":"\"此提示阻塞时继续执行，而不是结束回合\""},
         // 待翻译 · prop:description
-        {"original":"\"The default. Works through your task and shows you what changed\"","chinese":"","context":"prop:description"},
+        {"original":"\"The default. Works through your task and shows you what changed\"","chinese":"\"默认模式。完成任务并向你展示更改内容\""},
         // 待翻译 · prop:description
-        {"original":"\"Copy the last response to clipboard (/copy 2 for the one before)\"","chinese":"","context":"prop:description"},
+        {"original":"\"Copy the last response to clipboard (/copy 2 for the one before)\"","chinese":"\"复制最后一条回复到剪贴板（/copy 2 为倒数第二条）\""},
         // 待翻译 · prop:label
-        {"original":"\"Always start in bypass permissions when your settings ask for it\"","chinese":"","context":"prop:label"},
+        {"original":"\"Always start in bypass permissions when your settings ask for it\"","chinese":"\"当设置要求时始终以绕过权限启动\""},
         // 待翻译 · prop:showNotification
-        {"original":"\"Diffs didn’t load. Click one to try again, or reload the window.\"","chinese":"","context":"prop:showNotification"},
+        {"original":"\"Diffs didn’t load. Click one to try again, or reload the window.\"","chinese":"\"差异加载失败。点击某项重试，或重新加载窗口。\""},
         // 待翻译 · prop:description
-        {"original":"\"Asks Claude to share its plan and wait on multi-file or risky work\"","chinese":"","context":"prop:description"},
+        {"original":"\"Asks Claude to share its plan and wait on multi-file or risky work\"","chinese":"\"让 Claude 先分享计划，多文件或高风险操作前先等待\""},
         // 待翻译 · prop:description
-        {"original":"\"Commands run inside the sandbox; the usual permission prompts apply\"","chinese":"","context":"prop:description"},
+        {"original":"\"Commands run inside the sandbox; the usual permission prompts apply\"","chinese":"\"命令在沙盒内运行；照常弹出权限确认\""},
         // 待翻译 · prop:title
-        {"original":"\"Your Claude Code settings already list a marketplace with this name.\"","chinese":"","context":"prop:title"},
+        {"original":"\"Your Claude Code settings already list a marketplace with this name.\"","chinese":"\"你的 Claude Code 设置中已有同名市场。\""},
         // 待翻译 · prop:message
-        {"original":"\"It's installed for another project. Open that project to uninstall it.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It's installed for another project. Open that project to uninstall it.\"","chinese":"\"它安装于另一个项目。请打开该项目再卸载。\""},
         // 待翻译 · prop:message
-        {"original":"\"It's built in or loaded from a folder, so there is nothing to uninstall.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It's built in or loaded from a folder, so there is nothing to uninstall.\"","chinese":"\"它是内置的或从文件夹加载，无需卸载。\""},
         // 待翻译 · prop:title
-        {"original":"\"Started on a computer with Remote Control. Its history may not open here.\"","chinese":"","context":"prop:title"},
+        {"original":"\"Started on a computer with Remote Control. Its history may not open here.\"","chinese":"\"会话始于启用了远程控制的电脑。其历史可能无法在此打开。\""},
         // 待翻译 · prop:message
-        {"original":"\"Refreshing the marketplace downloads its latest list, then the install continues.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Refreshing the marketplace downloads its latest list, then the install continues.\"","chinese":"\"刷新市场会下载其最新列表，然后继续安装。\""},
         // 待翻译 · prop:message
-        {"original":"\"Refreshing the marketplace downloads its latest list, then the install runs again.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Refreshing the marketplace downloads its latest list, then the install runs again.\"","chinese":"\"刷新市场会下载其最新列表，然后重新安装。\""},
         // 待翻译 · prop:description
-        {"original":"\"Only if your administrators manage Claude Code in Anthropic's Enterprise Admin Console.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Only if your administrators manage Claude Code in Anthropic's Enterprise Admin Console.\"","chinese":"\"仅当管理员在 Anthropic 企业管理控制台中管理 Claude Code 时适用。\""},
         // 待翻译 · prop:children
-        {"original":"\"Your organization's managed settings could not be read, so hooks cannot be edited here.\"","chinese":"","context":"prop:children"},
+        {"original":"\"Your organization's managed settings could not be read, so hooks cannot be edited here.\"","chinese":"\"无法读取你组织的受管设置，因此无法在此编辑钩子。\""},
         // 待翻译 · prop:description
-        {"original":"\"Sandboxed commands run without a permission prompt; your ask and deny rules still apply\"","chinese":"","context":"prop:description"},
+        {"original":"\"Sandboxed commands run without a permission prompt; your ask and deny rules still apply\"","chinese":"\"沙盒命令无需权限确认即可运行；你的 ask 与 deny 规则仍然生效\""},
         // 待翻译 · prop:text
-        {"original":"\"Tired of repeating yourself? Tell Claude to remember what you’ve told it using CLAUDE.md.\"","chinese":"","context":"prop:text"},
+        {"original":"\"Tired of repeating yourself? Tell Claude to remember what you’ve told it using CLAUDE.md.\"","chinese":"无需重复指令。通过 CLAUDE.md 记录已知信息，让 Claude 拥有持久记忆。"},
         // 待翻译 · prop:label
-        {"original":"\"Headers (Header-Name: value, one per line; stored values are kept unless you retype them)\"","chinese":"","context":"prop:label"},
+        {"original":"\"Headers (Header-Name: value, one per line; stored values are kept unless you retype them)\"","chinese":"\"请求头（Header-Name: value，每行一条；除非重新输入，否则保留已存的值）\""},
         // 待翻译 · prop:title
-        {"original":"\"Remote Control is active · Click to open claude.ai/code · Run /remote-control to turn off\"","chinese":"","context":"prop:title"},
+        {"original":"\"Remote Control is active · Click to open claude.ai/code · Run /remote-control to turn off\"","chinese":"\"远程控制已激活 · 点击打开 claude.ai/code · 运行 /remote-control 关闭\""},
         // 待翻译 · prop:text
-        {"original":"`Claude hasn't seen it. The \"crossSessionInbound\" setting controls which messages are held.`","chinese":"","context":"prop:text"},
+        {"original":"`Claude hasn't seen it. The \"crossSessionInbound\" setting controls which messages are held.`","chinese":"\"Claude 尚未看到它。\\\"crossSessionInbound\\\" 设置决定哪些消息会被暂存。\""},
         // 待翻译 · prop:placeholder
-        {"original":"\"When explaining code, architecture, or data flow, start with a diagram, then explain in prose.\"","chinese":"","context":"prop:placeholder"},
+        {"original":"\"When explaining code, architecture, or data flow, start with a diagram, then explain in prose.\"","chinese":"\"解释代码、架构或数据流时，先给图表，再用文字说明。\""},
         // 待翻译 · prop:message
-        {"original":"\"Another installation or your team's settings turn it on, and turning it off just for you didn't work.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Another installation or your team's settings turn it on, and turning it off just for you didn't work.\"","chinese":"\"另一个安装或你团队的设置开启了它，仅对你停用没有生效。\""},
         // 待翻译 · prop:message
-        {"original":"\"It's turned on in .claude/settings.json, which your team shares, so uninstalling your copy would leave it on.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It's turned on in .claude/settings.json, which your team shares, so uninstalling your copy would leave it on.\"","chinese":"\"它在团队共享的 .claude/settings.json 中开启，卸载你的副本也不会关闭它。\""},
         // 待翻译 · prop:description
-        {"original":"\"In Auto mode, Claude runs lower-risk actions without asking. Open the mode menu in the message box to compare modes.\"","chinese":"","context":"prop:description"},
+        {"original":"\"In Auto mode, Claude runs lower-risk actions without asking. Open the mode menu in the message box to compare modes.\"","chinese":"\"自动模式下，Claude 无需询问即可执行较低风险的操作。打开输入框中的模式菜单可对比各模式。\""},
         // 待翻译 · prop:message
-        {"original":"\"We've updated our Consumer Terms and Privacy Policy. You must run claude in the terminal to review the updated terms.\"","chinese":"","context":"prop:message"},
+        {"original":"\"We've updated our Consumer Terms and Privacy Policy. You must run claude in the terminal to review the updated terms.\"","chinese":"\"我们更新了消费者条款与隐私政策。请在终端运行 claude 查看更新后的条款。\""},
         // 待翻译 · prop:text
-        {"original":"`Your organization set \"crossSessionInbound\" to \"hold\", so Claude hasn't seen it. Ask your admin to change that setting.`","chinese":"","context":"prop:text"},
+        {"original":"`Your organization set \"crossSessionInbound\" to \"hold\", so Claude hasn't seen it. Ask your admin to change that setting.`","chinese":"\"你的组织将 \\\"crossSessionInbound\\\" 设为 \\\"hold\\\"，因此 Claude 尚未看到它。请联系管理员更改该设置。\""},
         // 待翻译 · prop:children
         {"original":"\"M10 6H6C4.89543 6 4 6.89543 4 8V18C4 19.1046 4.89543 20 6 20H16C17.1046 20 18 19.1046 18 18V14M14 4H20M20 4V10M20 4L10 14\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:message
-        {"original":"\"Turn it on to update it. Your organization's settings can also block the command it needs, and then it still won't update.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Turn it on to update it. Your organization's settings can also block the command it needs, and then it still won't update.\"","chinese":"\"开启它才能更新。你组织的设置也可能拦截其所需命令，届时仍无法更新。\""},
         // 待翻译 · prop:text
-        {"original":"\"“New Look” is on in Settings. A reload shows it, but interrupts Claude, stops background tasks, and clears unsent messages in this window.\"","chinese":"","context":"prop:text"},
+        {"original":"\"“New Look” is on in Settings. A reload shows it, but interrupts Claude, stops background tasks, and clears unsent messages in this window.\"","chinese":"\"设置中已开启“新外观”。重载窗口即可生效，但会中断 Claude、停止后台任务，并清空本窗口未发送的消息。\""},
         // 待翻译 · prop:children
         {"original":"\"M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:description
-        {"original":"\"Claude knows which file you're viewing in VS Code, and can see what's selected. Highlight code in the editor, then prompt Claude to edit it.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Claude knows which file you're viewing in VS Code, and can see what's selected. Highlight code in the editor, then prompt Claude to edit it.\"","chinese":"\"Claude 知道你在 VS Code 中查看的文件，并能看到选中内容。在编辑器中选中代码，然后让 Claude 修改。\""},
         // 待翻译 · prop:message
-        {"original":"\"We've updated our Consumer Terms and Privacy Policy. To continue, accept them on claude.ai, signed in with the account you use for Claude Code.\"","chinese":"","context":"prop:message"},
+        {"original":"\"We've updated our Consumer Terms and Privacy Policy. To continue, accept them on claude.ai, signed in with the account you use for Claude Code.\"","chinese":"\"我们更新了消费者条款与隐私政策。请使用 Claude Code 所用账户在 claude.ai 登录并接受，以继续使用。\""},
         // 待翻译 · prop:message
-        {"original":"\"It's turned on in .claude/settings.json, which your team shares, so uninstalling it removes it for everyone on your team who uses this project.\"","chinese":"","context":"prop:message"},
+        {"original":"\"It's turned on in .claude/settings.json, which your team shares, so uninstalling it removes it for everyone on your team who uses this project.\"","chinese":"\"它在团队共享的 .claude/settings.json 中开启，卸载后团队所有使用此项目的人都会移除它。\""},
         // 待翻译 · prop:description
-        {"original":"\"Open the mode menu and choose Plan. Shift+Tab in the message box switches modes too. Claude then writes a detailed plan before it edits any code.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Open the mode menu and choose Plan. Shift+Tab in the message box switches modes too. Claude then writes a detailed plan before it edits any code.\"","chinese":"\"打开模式菜单选择规划（Plan）。在输入框按 Shift+Tab 也可切换模式。之后 Claude 会先写出详细计划，再修改代码。\""},
         // 待翻译 · prop:description
-        {"original":"\"Open the mode menu and choose Edit automatically. Shift+Tab in the message box switches modes too. Then send a prompt and watch Claude edit without stopping.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Open the mode menu and choose Edit automatically. Shift+Tab in the message box switches modes too. Then send a prompt and watch Claude edit without stopping.\"","chinese":"\"打开模式菜单选择自动编辑（Edit automatically）。在输入框按 Shift+Tab 也可切换模式。然后发送提示，即可看到 Claude 不停顿地连续修改。\""},
         // 待翻译 · prop:message
-        {"original":"\"That entry gives it a different source, so the link's marketplace wasn't added and the plugin wasn't installed. If you can edit that entry, change it, then open the link again.\"","chinese":"","context":"prop:message"},
+        {"original":"\"That entry gives it a different source, so the link's marketplace wasn't added and the plugin wasn't installed. If you can edit that entry, change it, then open the link again.\"","chinese":"\"该条目指定的来源不同，因此未添加链接的市场、未安装插件。如果该条目可编辑，请修改后重新打开链接。\""},
         // 待翻译 · prop:text
-        {"original":"`Your user settings, this project's settings, or --settings has an unrecognized \"crossSessionInbound\" value, so Claude hasn't seen it.\nSet that value to \"accept\", \"hold\", or \"refuse\".`","chinese":"","context":"prop:text"},
+        {"original":"`Your user settings, this project's settings, or --settings has an unrecognized \"crossSessionInbound\" value, so Claude hasn't seen it.\nSet that value to \"accept\", \"hold\", or \"refuse\".`","chinese":"\"你的用户设置、本项目设置或 --settings 中存在无法识别的 \\\"crossSessionInbound\\\" 值，因此 Claude 尚未看到它。\\n请将该值设为 \\\"accept\\\"、\\\"hold\\\" 或 \\\"refuse\\\"。\""},
         // 待翻译 · prop:message
-        {"original":"\"Yours was added from the same address with a sign-in or other settings the link doesn't include, so the link's marketplace wasn't added. Install the plugin from the Plugins tab instead.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Yours was added from the same address with a sign-in or other settings the link doesn't include, so the link's marketplace wasn't added. Install the plugin from the Plugins tab instead.\"","chinese":"\"你的是从相同地址添加的，但包含链接未含的登录凭据或其他设置，因此未添加链接的市场。请改为在“插件”标签页安装该插件。\""},
         // 待翻译 · prop:description
-        {"original":"\"Create a CLAUDE.md file and add permanent instructions for Claude. Every time you prompt Claude, it'll receive these instructions. Include rules for how to interact, coding norms, and details about your project.\"","chinese":"","context":"prop:description"},
+        {"original":"\"Create a CLAUDE.md file and add permanent instructions for Claude. Every time you prompt Claude, it'll receive these instructions. Include rules for how to interact, coding norms, and details about your project.\"","chinese":"\"创建 CLAUDE.md 文件，为 Claude 添加持久指令。每次提示 Claude 时它都会收到这些指令。可写入交互规则、编码规范和项目详情。\""},
         // 待翻译 · prop:message
-        {"original":"\"The link's marketplace comes from a different source, so it wasn't added and the plugin wasn't installed. If you trust the link's source below more than yours, remove yours on the Marketplaces tab, then open the link again.\"","chinese":"","context":"prop:message"},
+        {"original":"\"The link's marketplace comes from a different source, so it wasn't added and the plugin wasn't installed. If you trust the link's source below more than yours, remove yours on the Marketplaces tab, then open the link again.\"","chinese":"\"链接的市场来自不同来源，因此未添加市场、未安装插件。如果你更信任链接的来源，可在“市场”标签页删除你现有的，再重新打开链接。\""},
         // 待翻译 · prop:message
-        {"original":"\"Your Claude Process Wrapper setting starts a version of Claude Code that is too old to add a marketplace from a link, so nothing changed and the plugin wasn't installed. Update the Claude Code it starts, then open the link again.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Your Claude Process Wrapper setting starts a version of Claude Code that is too old to add a marketplace from a link, so nothing changed and the plugin wasn't installed. Update the Claude Code it starts, then open the link again.\"","chinese":"\"你的 Claude Process Wrapper 设置启动的 Claude Code 版本过旧，无法从链接添加市场，因此未做任何更改、插件未安装。请更新其启动的 Claude Code 后重新打开链接。\""},
         // 待翻译 · prop:message
-        {"original":"\"Nothing changed and the plugin wasn't installed. Files for a marketplace with this name are most likely already in the folder shown below. Remove that marketplace on the Marketplaces tab, or delete the folder if it isn't listed, then open the link again.\"","chinese":"","context":"prop:message"},
+        {"original":"\"Nothing changed and the plugin wasn't installed. Files for a marketplace with this name are most likely already in the folder shown below. Remove that marketplace on the Marketplaces tab, or delete the folder if it isn't listed, then open the link again.\"","chinese":"\"未做任何更改，插件未安装。同名市场的文件很可能已存在于下方文件夹中。请在“市场”标签页移除该市场；若未列出，直接删除该文件夹，然后重新打开链接。\""},
         // 待翻译 · prop:children
         {"original":"\"M10 5C10.2761 5 10.5 5.22386 10.5 5.5V9.5H14.5C14.7761 9.5 15 9.72386 15 10C15 10.2417 14.8286 10.4437 14.6006 10.4902L14.5 10.5H10.5V14.5C10.5 14.7761 10.2761 15 10 15C9.72386 15 9.5 14.7761 9.5 14.5V10.5H5.5L5.39941 10.4902C5.17145 10.4437 5 10.2417 5 10C5 9.75829 5.17145 9.55629 5.39941 9.50977L5.5 9.5H9.5V5.5C9.5 5.22386 9.72386 5 10 5Z\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -4000,23 +4000,23 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"M4.625 7.375L4.625 13.175C4.625 14.295 4.625 14.855 4.843 15.283C5.035 15.659 5.341 15.965 5.717 16.157C6.145 16.375 6.705 16.375 7.825 16.375L12.175 16.375C13.295 16.375 13.855 16.375 14.283 16.157C14.659 15.965 14.965 15.659 15.157 15.283C15.375 14.855 15.375 14.295 15.375 13.175L15.375 7.375\"","chinese":"","context":"neutral"},
         // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 3
-        {"original":"`Couldn’t fork the session: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":3,"risk":"high","riskReason":"复数三元"},
+        {"original":"`Couldn’t fork the session: ([^,\"'`]{1,60}?)`","chinese":"`无法派生会话：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(4) · prop:children · 命中 3
-        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":3,"risk":"high","riskReason":"多占位符(4)"},
+        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"是的，允许 \",$1,$2,$3,$4","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 2
         {"original":"\"ForwardRef\\(\"\\+([\\w$][\\w$\\[\\].]*)\\+\"\\)\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"medium","riskReason":"句中占位符"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 2
         {"original":"'The value \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is invalid for option \"size\"'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"high","riskReason":"静态段含介词/连词"},
         // 待翻译 · 语序风险高·需人工 · 复数三元 · prop:title · 命中 2
-        {"original":"`Open ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2,"risk":"high","riskReason":"复数三元"},
+        {"original":"`Open ([^,\"'`]{1,60}?)`","chinese":"`打开 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 2
         {"original":"`language-([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":2,"risk":"low","riskReason":"尾部占位符,线性替换"},
         // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 2
-        {"original":"`Couldn’t rewind code: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"high","riskReason":"复数三元"},
+        {"original":"`Couldn’t rewind code: ([^,\"'`]{1,60}?)`","chinese":"`无法回退代码：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:title · 命中 2
-        {"original":"`This plugin isn't in your copy of \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`This plugin isn't in your copy of \"([^,\"'`]{1,60}?)\"\\.`","chinese":"`此插件不在你本地的\"$1\"中。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 2
-        {"original":"`The change may not be saved: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`The change may not be saved: ([^,\"'`]{1,60}?)`","chinese":"`更改可能未保存：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
         {"original":"'Dynamic require of \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is not supported'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
@@ -4024,15 +4024,15 @@ module.exports = {
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · neutral · 命中 1
         {"original":"\"Minified React error #\"\\+([\\w$][\\w$\\[\\].]*)\\+\"; visit \"\\+([\\w$][\\w$\\[\\].]*)\\+\" for the full message or use the non-minified dev environment for full errors and additional helpful warnings\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
-        {"original":"`If you continue, ([^,\"'`]{1,60}?) will use credits without asking again\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`If you continue, ([^,\"'`]{1,60}?) will use credits without asking again\\.`","chinese":"`如果继续，$1 将在未经再次询问的情况下消耗用量额度。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Invalid input: expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Invalid input: expected ([^,\"'`]{1,60}?)`","chinese":"`输入无效：应为 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Invalid discriminator value\\. Expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Invalid discriminator value\\. Expected ([^,\"'`]{1,60}?)`","chinese":"`判别值无效。应为 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
-        {"original":"`Prompt cache likely expired \\(idle ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Prompt cache likely expired \\(idle ([^,\"'`]{1,60}?)\\)\\.`","chinese":"`提示缓存可能已过期（空闲 $1）。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 1
-        {"original":"`You're now using usage credits([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"复数三元"},
+        {"original":"`You're now using usage credits([^,\"'`]{1,60}?)`","chinese":"`你现在正在使用用量额度$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
         {"original":"\"Attempt to allocate Buffer larger than maximum size: 0x\"\\+([^,\"'`]{1,60}?)\\+\" bytes\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
@@ -4076,104 +4076,104 @@ module.exports = {
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
         {"original":"\"Cannot serialize rules with repetition `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.ruleRepetition`, expected `3` or more\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:title · 命中 1
-        {"original":"`Image blocked: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Image blocked: ([^,\"'`]{1,60}?)`","chinese":"`图片已被屏蔽：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Thought for ([^,\"'`]{1,60}?)s`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Thought for ([^,\"'`]{1,60}?)s`","chinese":"`思考 $1 秒`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`The file is too large to read at once \\(([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`The file is too large to read at once \\(([^,\"'`]{1,60}?)\\)\\.`","chinese":"`文件过大，无法一次性读取（$1）。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(3) · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" more \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)"},
+        {"original":"([^,\\]\\[]+),\" more \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"还有 $1 项 \",$2,$3","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Links outside, to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"\"Links outside, to \",([^,\\]\\[]+)","chinese":"\"外部链接，指向 \",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
-        {"original":"\"Allow \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"\"Allow \",([^,\\]\\[]+)","chinese":"\"允许 \",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" blank lines\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"([^,\\]\\[]+),\" blank lines\"","chinese":"$1,\" 空行\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:aria-label · 命中 1
         {"original":"`Show ([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:title · 命中 1
-        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"`U+$1 是外形相似的其他字符。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:children · 命中 1
-        {"original":"\"Inserts a \",([^,\\]\\[]+),\" cell\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
+        {"original":"\"Inserts a \",([^,\\]\\[]+),\" cell\",\" \",([^,\\]\\[]+)","chinese":"\"插入 \",$1,\" 单元格\",\" \",$2","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
-        {"original":"\"Deletes cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"\"Deletes cell \",([^,\\]\\[]+)","chinese":"\"删除单元格 \",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Replaces cell \",([^,\\]\\[]+),\" with a \",([^,\\]\\[]+),\" cell\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
+        {"original":"\"Replaces cell \",([^,\\]\\[]+),\" with a \",([^,\\]\\[]+),\" cell\"","chinese":"\"将单元格 \",$1,\" 替换为 \",$2,\" 单元格\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
+        {"original":"([^,\\]\\[]+),\" cell \",([^,\\]\\[]+)","chinese":"$1,\" 单元格 \",$2","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" Held for your review\\. Run /settings-review in a terminal session to apply it\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"([^,\\]\\[]+),\" Held for your review\\. Run /settings-review in a terminal session to apply it\\.\"","chinese":"$1,\"已暂存待你确认。在终端会话中运行 /settings-review 以应用。\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
-        {"original":"\"Unsupported content type: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"\"Unsupported content type: \",([^,\\]\\[]+)","chinese":"\"不支持的内容类型：\",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Prompt from ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Prompt from ([^,\"'`]{1,60}?)`","chinese":"`来自 $1 的提示`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)`","chinese":"`Claude 正在请求权限：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)\\.`","chinese":"`Claude 正在请求权限：$1。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 复数三元+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
+        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"\"正在等待你的授权\",$1,\"。请在会话的权限卡片中确认。\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:aria-label · 命中 1
-        {"original":"`Collapse ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Collapse ([^,\"'`]{1,60}?)`","chinese":"`折叠 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
-        {"original":"`Environment variables must be KEY=value \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Environment variables must be KEY=value \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"`环境变量必须为 KEY=value 格式（第 $1 行）。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
-        {"original":"`Headers must be \"Header-Name: value\" \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Headers must be \"Header-Name: value\" \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"`请求头必须为\"Header-Name: value\"格式（第 $1 行）。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 复数三元+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" \",\"could not be parsed, so hooks defined there are not shown and will not run\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
+        {"original":"([^,\\]\\[]+),\" \",\"could not be parsed, so hooks defined there are not shown and will not run\\.\"","chinese":"$1,\" 无法解析，其中定义的钩子不会显示且不会运行。\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Safe mode: hooks from settings files are suspended and will not run this session\",([^,\\]\\[]+),\"; session hooks created by /goal, agents, and skills still run\\. Settings edits save but don't load until safe mode is off\\.\",\" \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词"},
+        {"original":"\"Safe mode: hooks from settings files are suspended and will not run this session\",([^,\\]\\[]+),\"; session hooks created by /goal, agents, and skills still run\\. Settings edits save but don't load until safe mode is off\\.\",\" \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"\"安全模式：设置文件中的钩子已挂起，本次会话不会运行\",$1,\"；由 /goal、agents 和 skills 创建的会话级钩子仍会运行。设置更改会保存，但在安全模式关闭前不会加载。\",\" \",$2,\" 以重新启用。\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Bare mode: hooks from settings files, plugins, and managed policies are disabled and will not run this session; session hooks created by /goal, agents, and skills still run\\. \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"\"Bare mode: hooks from settings files, plugins, and managed policies are disabled and will not run this session; session hooks created by /goal, agents, and skills still run\\. \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"\"裸模式：设置文件、插件和受管策略中的钩子已停用，本次会话不会运行；由 /goal、agents 和 skills 创建的会话级钩子仍会运行。 \",$1,\" 以重新启用。\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"`已保存到 $1 设置。若更改尚未显示，说明 Claude Code 仍在重新读取设置；重新打开此对话框即可查看。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 复数三元 · prop:text · 命中 1
-        {"original":"`Couldn’t save the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:text","hits":1,"risk":"high","riskReason":"复数三元"},
+        {"original":"`Couldn’t save the file: ([^,\"'`]{1,60}?)`","chinese":"`无法保存文件：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Now using browser \"([^,\"'`]{1,60}?)\" for Chrome actions\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Now using browser \"([^,\"'`]{1,60}?)\" for Chrome actions\\.`","chinese":"`Chrome 操作现已改用浏览器\"$1\"。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Couldn't switch browser: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Couldn't switch browser: ([^,\"'`]{1,60}?)`","chinese":"`无法切换浏览器：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" directories\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"([^,\\]\\[]+),\" directories\"","chinese":"$1,\" 个目录\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"\"，以及访问 \",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"\"，以及访问 \",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(4)+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"\"Yes, allow access to \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(4)+静态段含介词/连词"},
+        {"original":"\"Yes, allow access to \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"是的，允许访问 \",$1,$2,$3,$4","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Couldn’t add the rule: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Couldn’t add the rule: ([^,\"'`]{1,60}?)`","chinese":"`无法添加规则：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Dictation stopped: no speech recognized for ([^,\"'`]{1,60}?) seconds\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Dictation stopped: no speech recognized for ([^,\"'`]{1,60}?) seconds\\. Your text so far is kept\\.`","chinese":"`听写已停止：$1 秒内未识别到语音。已保留你目前的文本。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`Dictation stopped at its ([^,\"'`]{1,60}?)-minute limit\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Dictation stopped at its ([^,\"'`]{1,60}?)-minute limit\\. Your text so far is kept\\.`","chinese":"`听写已达 $1 分钟上限，自动停止。已保留你目前的文本。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"`无一在运行 · $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(3)+复数三元+静态段含介词/连词 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),\" to switch\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词"},
+        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),\" to switch\"","chinese":"$1,$2,$3,\" 以切换\"","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:label · 命中 1
-        {"original":"`Stay in ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Stay in ([^,\"'`]{1,60}?)`","chinese":"`保持在 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:label · 命中 1
-        {"original":"`Use bypass permissions ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Use bypass permissions ([^,\"'`]{1,60}?)`","chinese":"`使用绕过权限 $1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
-        {"original":"\"Remote Control error: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"\"Remote Control error: \",([^,\\]\\[]+)","chinese":"\"远程控制错误：\",$1","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
-        {"original":"`Something went wrong while ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Something went wrong while ([^,\"'`]{1,60}?)\\.`","chinese":"`执行 $1 时出现问题。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:label · 命中 1
-        {"original":"`Install \"([^,\"'`]{1,60}?)\"…`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Install \"([^,\"'`]{1,60}?)\"…`","chinese":"`安装\"$1\"…`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:label · 命中 1
-        {"original":"`Turn all ([^,\"'`]{1,60}?) on`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`Turn all ([^,\"'`]{1,60}?) on`","chinese":"`开启全部 $1 项`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:label · 命中 1
-        {"original":"`Turn all ([^,\"'`]{1,60}?) off`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        {"original":"`Turn all ([^,\"'`]{1,60}?) off`","chinese":"`关闭全部 $1 项`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
-        {"original":"`This plugin isn't in \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        {"original":"`This plugin isn't in \"([^,\"'`]{1,60}?)\"\\.`","chinese":"`此插件不在\"$1\"中。`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
         {"original":"`auto calc\\(([^,\"'`]{1,60}?) \\* var\\(--row-height, 10em\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(2) · prop:children · 命中 1
         {"original":"`max\\(100%, min\\(([^,\"'`]{1,60}?)px, \\(([^,\"'`]{1,60}?)px - 100%\\) \\* 999\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Couldn’t restart Claude: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Couldn’t restart Claude: ([^,\"'`]{1,60}?)`","chinese":"`无法重启 Claude：$1`","regex":true,"flags":"g"},
         // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
-        {"original":"`Couldn’t open the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        {"original":"`Couldn’t open the file: ([^,\"'`]{1,60}?)`","chinese":"`无法打开文件：$1`","regex":true,"flags":"g"},
     ],
 };
