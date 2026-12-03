@@ -3999,181 +3999,181 @@ module.exports = {
         {"original":"\"M3.625 6.375L3.625 10.975C3.625 11.815 3.625 12.235 3.788 12.556C3.932 12.838 4.162 13.068 4.444 13.212C4.765 13.375 5.185 13.375 6.025 13.375L9.975 13.375C10.815 13.375 11.235 13.375 11.556 13.212C11.838 13.068 12.068 12.838 12.212 12.556C12.375 12.235 12.375 11.815 12.375 10.975L12.375 6.375\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"M4.625 7.375L4.625 13.175C4.625 14.295 4.625 14.855 4.843 15.283C5.035 15.659 5.341 15.965 5.717 16.157C6.145 16.375 6.705 16.375 7.825 16.375L12.175 16.375C13.295 16.375 13.855 16.375 14.283 16.157C14.659 15.965 14.965 15.659 15.157 15.283C15.375 14.855 15.375 14.295 15.375 13.175L15.375 7.375\"","chinese":"","context":"neutral"},
-        // 待翻译 · neutral · 命中 3
-        {"original":"`Couldn’t fork the session: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":3},
-        // 待翻译 · prop:children · 命中 3
-        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":3},
-        // 待翻译 · neutral · 命中 2
-        {"original":"\"ForwardRef\\(\"\\+([\\w$][\\w$\\[\\].]*)\\+\"\\)\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2},
-        // 待翻译 · neutral · 命中 2
-        {"original":"'The value \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is invalid for option \"size\"'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2},
-        // 待翻译 · prop:title · 命中 2
-        {"original":"`Open ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2},
-        // 待翻译 · prop:children · 命中 2
-        {"original":"`language-([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":2},
-        // 待翻译 · neutral · 命中 2
-        {"original":"`Couldn’t rewind code: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2},
-        // 待翻译 · prop:title · 命中 2
-        {"original":"`This plugin isn't in your copy of \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2},
-        // 待翻译 · neutral · 命中 2
-        {"original":"`The change may not be saved: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2},
-        // 待翻译 · neutral · 命中 1
-        {"original":"'Dynamic require of \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is not supported'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"React\\.cloneElement\\(\\.\\.\\.\\): The argument must be a React element, but you passed \"\\+([\\w$][\\w$\\[\\].]*)\\+\"\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Minified React error #\"\\+([\\w$][\\w$\\[\\].]*)\\+\"; visit \"\\+([\\w$][\\w$\\[\\].]*)\\+\" for the full message or use the non-minified dev environment for full errors and additional helpful warnings\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`If you continue, ([^,\"'`]{1,60}?) will use credits without asking again\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Invalid input: expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Invalid discriminator value\\. Expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Prompt cache likely expired \\(idle ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`You're now using usage credits([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Attempt to allocate Buffer larger than maximum size: 0x\"\\+([^,\"'`]{1,60}?)\\+\" bytes\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"<Buffer \"\\+([\\w$][\\w$\\[\\].]*)\\+\">\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"'The value \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is invalid for argument \"value\"'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"'The \"path\" argument must be of type string or an instance of URL\\. Received `'\\+([\\w$][\\w$\\[\\].]*)\\+\"`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Setting `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` requires `path` to be set too\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` without `parser`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` without `compiler`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot call `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` on a frozen processor\\.\\\\nCreate a new processor first, by calling it: use `processor\\(\\)` instead of `processor`\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Expected node, got `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Unexpected value `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `children` prop, expected `string`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize code with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.fence`, expected `` ` `` or `~`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize title with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.quote`, expected `\\\\\"`, or `'`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize emphasis with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.emphasis`, expected `\\*`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bullet`, expected `\\*`, `\\+`, or `-`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bulletOther`, expected `\\*`, `\\+`, or `-`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Expected `bullet` \\(`\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\\) and `bulletOther` \\(`\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\\) to be different\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bulletOrdered`, expected `\\.` or `\\)`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize rules with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.rule`, expected `\\*`, `-`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.listItemIndent`, expected `tab`, `one`, or `mixed`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize strong with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.strong`, expected `\\*`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"\"Cannot serialize rules with repetition `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.ruleRepetition`, expected `3` or more\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:title · 命中 1
-        {"original":"`Image blocked: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Thought for ([^,\"'`]{1,60}?)s`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`The file is too large to read at once \\(([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" more \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Links outside, to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Allow \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" blank lines\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:aria-label · 命中 1
-        {"original":"`Show ([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1},
-        // 待翻译 · prop:title · 命中 1
-        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Inserts a \",([^,\\]\\[]+),\" cell\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Deletes cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Replaces cell \",([^,\\]\\[]+),\" with a \",([^,\\]\\[]+),\" cell\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" Held for your review\\. Run /settings-review in a terminal session to apply it\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Unsupported content type: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Prompt from ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:aria-label · 命中 1
-        {"original":"`Collapse ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Environment variables must be KEY=value \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Headers must be \"Header-Name: value\" \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" \",\"could not be parsed, so hooks defined there are not shown and will not run\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Safe mode: hooks from settings files are suspended and will not run this session\",([^,\\]\\[]+),\"; session hooks created by /goal, agents, and skills still run\\. Settings edits save but don't load until safe mode is off\\.\",\" \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Bare mode: hooks from settings files, plugins, and managed policies are disabled and will not run this session; session hooks created by /goal, agents, and skills still run\\. \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:text · 命中 1
-        {"original":"`Couldn’t save the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:text","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Now using browser \"([^,\"'`]{1,60}?)\" for Chrome actions\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Couldn't switch browser: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),\" directories\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Yes, allow access to \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Couldn’t add the rule: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Dictation stopped: no speech recognized for ([^,\"'`]{1,60}?) seconds\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Dictation stopped at its ([^,\"'`]{1,60}?)-minute limit\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),\" to switch\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:label · 命中 1
-        {"original":"`Stay in ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1},
-        // 待翻译 · prop:label · 命中 1
-        {"original":"`Use bypass permissions ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"\"Remote Control error: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Something went wrong while ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:label · 命中 1
-        {"original":"`Install \"([^,\"'`]{1,60}?)\"…`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1},
-        // 待翻译 · prop:label · 命中 1
-        {"original":"`Turn all ([^,\"'`]{1,60}?) on`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1},
-        // 待翻译 · prop:label · 命中 1
-        {"original":"`Turn all ([^,\"'`]{1,60}?) off`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`This plugin isn't in \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"`auto calc\\(([^,\"'`]{1,60}?) \\* var\\(--row-height, 10em\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · prop:children · 命中 1
-        {"original":"`max\\(100%, min\\(([^,\"'`]{1,60}?)px, \\(([^,\"'`]{1,60}?)px - 100%\\) \\* 999\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Couldn’t restart Claude: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
-        // 待翻译 · neutral · 命中 1
-        {"original":"`Couldn’t open the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 3
+        {"original":"`Couldn’t fork the session: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":3,"risk":"high","riskReason":"复数三元"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(4) · prop:children · 命中 3
+        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":3,"risk":"high","riskReason":"多占位符(4)"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 2
+        {"original":"\"ForwardRef\\(\"\\+([\\w$][\\w$\\[\\].]*)\\+\"\\)\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 2
+        {"original":"'The value \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is invalid for option \"size\"'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元 · prop:title · 命中 2
+        {"original":"`Open ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2,"risk":"high","riskReason":"复数三元"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 2
+        {"original":"`language-([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":2,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 2
+        {"original":"`Couldn’t rewind code: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"high","riskReason":"复数三元"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:title · 命中 2
+        {"original":"`This plugin isn't in your copy of \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":2,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 2
+        {"original":"`The change may not be saved: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":2,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"'Dynamic require of \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is not supported'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"\"React\\.cloneElement\\(\\.\\.\\.\\): The argument must be a React element, but you passed \"\\+([\\w$][\\w$\\[\\].]*)\\+\"\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Minified React error #\"\\+([\\w$][\\w$\\[\\].]*)\\+\"; visit \"\\+([\\w$][\\w$\\[\\].]*)\\+\" for the full message or use the non-minified dev environment for full errors and additional helpful warnings\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"`If you continue, ([^,\"'`]{1,60}?) will use credits without asking again\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Invalid input: expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Invalid discriminator value\\. Expected ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"`Prompt cache likely expired \\(idle ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元 · neutral · 命中 1
+        {"original":"`You're now using usage credits([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"复数三元"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Attempt to allocate Buffer larger than maximum size: 0x\"\\+([^,\"'`]{1,60}?)\\+\" bytes\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"\"<Buffer \"\\+([\\w$][\\w$\\[\\].]*)\\+\">\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"'The value \"'\\+([\\w$][\\w$\\[\\].]*)\\+'\" is invalid for argument \"value\"'","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"'The \"path\" argument must be of type string or an instance of URL\\. Received `'\\+([\\w$][\\w$\\[\\].]*)\\+\"`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Setting `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` requires `path` to be set too\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"\"Cannot `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` without `parser`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"\"Cannot `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` without `compiler`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot call `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` on a frozen processor\\.\\\\nCreate a new processor first, by calling it: use `processor\\(\\)` instead of `processor`\\.\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"\"Expected node, got `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Unexpected value `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `children` prop, expected `string`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize code with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.fence`, expected `` ` `` or `~`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize title with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.quote`, expected `\\\\\"`, or `'`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize emphasis with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.emphasis`, expected `\\*`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bullet`, expected `\\*`, `\\+`, or `-`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bulletOther`, expected `\\*`, `\\+`, or `-`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Expected `bullet` \\(`\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\\) and `bulletOther` \\(`\"\\+([\\w$][\\w$\\[\\].]*)\\+\"`\\) to be different\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.bulletOrdered`, expected `\\.` or `\\)`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize rules with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.rule`, expected `\\*`, `-`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize items with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.listItemIndent`, expected `tab`, `one`, or `mixed`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize strong with `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.strong`, expected `\\*`, or `_`\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"\"Cannot serialize rules with repetition `\"\\+([\\w$][\\w$\\[\\].]*)\\+\"` for `options\\.ruleRepetition`, expected `3` or more\"","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:title · 命中 1
+        {"original":"`Image blocked: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Thought for ([^,\"'`]{1,60}?)s`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`The file is too large to read at once \\(([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3) · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" more \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Links outside, to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"Allow \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" blank lines\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:aria-label · 命中 1
+        {"original":"`Show ([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:title · 命中 1
+        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:children · 命中 1
+        {"original":"\"Inserts a \",([^,\\]\\[]+),\" cell\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"Deletes cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Replaces cell \",([^,\\]\\[]+),\" with a \",([^,\\]\\[]+),\" cell\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" cell \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" Held for your review\\. Run /settings-review in a terminal session to apply it\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"Unsupported content type: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Prompt from ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Claude is requesting permission to ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:aria-label · 命中 1
+        {"original":"`Collapse ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"`Environment variables must be KEY=value \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"`Headers must be \"Header-Name: value\" \\(line ([^,\"'`]{1,60}?)\\)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" \",\"could not be parsed, so hooks defined there are not shown and will not run\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Safe mode: hooks from settings files are suspended and will not run this session\",([^,\\]\\[]+),\"; session hooks created by /goal, agents, and skills still run\\. Settings edits save but don't load until safe mode is off\\.\",\" \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Bare mode: hooks from settings files, plugins, and managed policies are disabled and will not run this session; session hooks created by /goal, agents, and skills still run\\. \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 复数三元 · prop:text · 命中 1
+        {"original":"`Couldn’t save the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:text","hits":1,"risk":"high","riskReason":"复数三元"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Now using browser \"([^,\"'`]{1,60}?)\" for Chrome actions\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Couldn't switch browser: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" directories\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(4)+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Yes, allow access to \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(4)+静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Couldn’t add the rule: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Dictation stopped: no speech recognized for ([^,\"'`]{1,60}?) seconds\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`Dictation stopped at its ([^,\"'`]{1,60}?)-minute limit\\. Your text so far is kept\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3)+复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),\" to switch\"","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:label · 命中 1
+        {"original":"`Stay in ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:label · 命中 1
+        {"original":"`Use bypass permissions ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"Remote Control error: \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · neutral · 命中 1
+        {"original":"`Something went wrong while ([^,\"'`]{1,60}?)\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:label · 命中 1
+        {"original":"`Install \"([^,\"'`]{1,60}?)\"…`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:label · 命中 1
+        {"original":"`Turn all ([^,\"'`]{1,60}?) on`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:label · 命中 1
+        {"original":"`Turn all ([^,\"'`]{1,60}?) off`","chinese":"","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · neutral · 命中 1
+        {"original":"`This plugin isn't in \"([^,\"'`]{1,60}?)\"\\.`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"`auto calc\\(([^,\"'`]{1,60}?) \\* var\\(--row-height, 10em\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2) · prop:children · 命中 1
+        {"original":"`max\\(100%, min\\(([^,\"'`]{1,60}?)px, \\(([^,\"'`]{1,60}?)px - 100%\\) \\* 999\\)\\)`","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Couldn’t restart Claude: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · neutral · 命中 1
+        {"original":"`Couldn’t open the file: ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","context":"neutral","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
     ],
 };
