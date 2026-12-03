@@ -125,7 +125,7 @@ f:\Desktop\hanhua\
 │   ├── locator.js         # 扩展定位器
 │   └── translator.js      # 翻译引擎
 ├── translations/
-│   └── built-in.json      # 内置翻译规则（100+ 条）
+│   └── built-in.js        # 内置翻译规则（scripts/extract-ast.js 自动生成维护）
 ├── extension.js           # 扩展主入口
 ├── package.json           # 扩展配置
 └── README.md              # 本文档
