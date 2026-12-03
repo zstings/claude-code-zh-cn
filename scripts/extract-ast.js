@@ -143,6 +143,40 @@ function hasMeaningfulStatic(texts) {
     return true;
 }
 
+// ---------- 语序风险分级 ----------
+//
+// 不是每条动态正则都有语序问题。按可静态计算的信号分三档：
+//   low    🟢 占位符(有效位置)在句尾、无介词信号 → 线性替换即可直译，零人工
+//   medium 🟡 单个句中占位符、无介词信号     → LLM 直译 + 抽样人审
+//   high   🔴 ≥2 占位符 / 静态段含介词连词 / 复数三元 → 语序必须人工定
+// 例："allow $1 for $2" 中文是"允许 $2 使用 $1"，介词短语导致顺序颠倒。
+
+const PREP_RE = /\b(?:for|to|with|of|from|between|and|or|on|in|by|vs|at|into)\b/i;
+
+function classifyRisk(segments) {
+    // 空白静态段（模板以 ${x} 结尾时很常见）不参与位置判断
+    const meaningful = segments.filter(
+        (s) => s.type === 'ph' || (s.type === 'static' && s.text && s.text.trim())
+    );
+    const phCount = meaningful.filter((s) => s.type === 'ph').length;
+    if (phCount === 0) return null;
+
+    const reasons = [];
+    if (phCount >= 2) reasons.push(`多占位符(${phCount})`);
+    if (meaningful.some((s) => s.type === 'ph' && s.expr === 'ConditionalExpression')) {
+        reasons.push('复数三元');
+    }
+    if (meaningful.some((s) => s.type === 'static' && PREP_RE.test(s.text))) {
+        reasons.push('静态段含介词/连词');
+    }
+    if (reasons.length > 0) return { risk: 'high', riskReason: reasons.join('+') };
+
+    const isTail = meaningful[meaningful.length - 1].type === 'ph';
+    return isTail
+        ? { risk: 'low', riskReason: '尾部占位符,线性替换' }
+        : { risk: 'medium', riskReason: '句中占位符' };
+}
+
 // ---------- 文案形态判定（用于中性位置的兜底过滤） ----------
 
 function isProseLike(t) {
@@ -480,12 +514,15 @@ class Extractor {
         } catch (e) {
             compileOk = false;
         }
+        const riskInfo = classifyRisk(segments);
         this.dynamic.push({
             regex: pattern,
             flags: 'g',
             hits,
             compileOk,
             segments,
+            risk: riskInfo ? riskInfo.risk : null,
+            riskReason: riskInfo ? riskInfo.riskReason : undefined,
             chinese: '', // 待人工/LLM 填写（含 $1、$2 捕获组引用）
             context: ctx.display ? `prop:${ctx.prop}` : 'neutral',
             span: [span.start, span.end],
@@ -650,6 +687,10 @@ function renderCatalog({ existing, active, deprecated, drafts, version, bundleVe
         L.push(`        // ================= 待翻译草稿（${drafts.length} 条，chinese 为空不生效） =================`);
         for (const r of drafts) {
             const meta = [];
+            if (r.risk === 'high') meta.push('语序风险高·需人工');
+            else if (r.risk === 'medium') meta.push('语序风险中·需复核');
+            else if (r.risk === 'low') meta.push('语序风险低·可直译');
+            if (r.riskReason) meta.push(r.riskReason);
             if (r.context) meta.push(r.context);
             if (r.hits !== undefined) meta.push(`命中 ${r.hits}`);
             L.push(...renderRule(r, meta.length ? [`待翻译 · ${meta.join(' · ')}`] : ['待翻译']));
@@ -775,7 +816,28 @@ function main() {
     for (const s of staticList) addDraft({ original: s.original, chinese: '', context: s.context }, false);
     for (const d of dynList) {
         if (d.hits > 0 && d.compileOk) {
-            addDraft({ original: d.regex, chinese: '', regex: true, flags: 'g', context: d.context, hits: d.hits }, true);
+            addDraft({
+                original: d.regex,
+                chinese: '',
+                regex: true,
+                flags: 'g',
+                risk: d.risk,
+                riskReason: d.riskReason,
+                context: d.context,
+                hits: d.hits,
+            }, true);
+        }
+    }
+
+    // 回填：历史草稿缺 risk 字段的，用本次扫描的 segments 补算
+    const segMap = new Map(ex.dynamic.map((d) => [d.regex, d.segments]));
+    for (const r of merged.drafts) {
+        if (r.regex && r.risk === undefined && segMap.has(r.original)) {
+            const info = classifyRisk(segMap.get(r.original));
+            if (info) {
+                r.risk = info.risk;
+                r.riskReason = info.riskReason;
+            }
         }
     }
 
@@ -810,6 +872,11 @@ function main() {
     console.log(`目录: ${path.relative(process.cwd(), args.catalog)}`);
     console.log(`  生效规则:      ${merged.active.length} 条（上次 ${beforeActive} 条）`);
     console.log(`  新增待翻译:    ${newStaticDrafts + newDynamicDrafts} 条（静态 ${newStaticDrafts} / 动态正则 ${newDynamicDrafts}）——chinese 为空不生效`);
+    const draftRegex = merged.drafts.filter((r) => r.regex);
+    const riskLow = draftRegex.filter((r) => r.risk === 'low').length;
+    const riskMid = draftRegex.filter((r) => r.risk === 'medium').length;
+    const riskHigh = draftRegex.filter((r) => r.risk === 'high').length;
+    console.log(`  语序风险分布:  🟢直译安全 ${riskLow} / 🟡需复核 ${riskMid} / 🔴必须人工 ${riskHigh}（动态正则草稿 ${draftRegex.length} 条）`);
     console.log(`  未命中:        ${newlyDeprecated} 条本次进入保留期（保留期共 ${merged.deprecated.length} 条，${args.retentionDays} 天后到期移除）`);
     console.log(`  过期移除:      ${merged.expired.length} 条${merged.expired.length ? `（审计清单: ${path.join(args.outDir, 'expired.json')}）` : ''}`);
     console.log(`  待翻译草稿:    ${merged.drafts.length} 条累计`);
