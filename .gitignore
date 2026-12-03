@@ -1,4 +1,5 @@
 node_modules
 !core/node_modules
 modules
-*.vsixscripts/out
+*.vsix
+scripts/out
