@@ -34,8 +34,9 @@ pnpm run build
 - [lib/translator.js](lib/translator.js) - 翻译引擎，实现三阶段汉化（前置→内置→后置）+ 设置面板翻译
 - [lib/backup.js](lib/backup.js) - 备份管理器，创建和还原 `.bak` 备份
 - [lib/config.js](lib/config.js) - 配置管理器，读取用户自定义规则
-- [translations/built-in.json](translations/built-in.json) - 内置 webview 翻译规则
+- [translations/built-in.js](translations/built-in.js) - 内置 webview 翻译规则（JS 模块，由 `scripts/extract-ast.js` 生成与维护，含生命周期元数据）
 - [translations/settings.json](translations/settings.json) - 设置面板翻译规则
+- [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护目录生命周期（未命中进保留期 30 天后移除）
 
 **重要说明**：
 - Claude Code 的界面文本位于 `webview/index.js` 而非 `extension.js`
@@ -65,7 +66,7 @@ pnpm run build
 | [extension.js](extension.js) | VS Code 扩展入口 |
 | [package.json](package.json) | 项目配置和依赖定义 |
 | [lib/](lib/) | 核心模块（locator、translator、backup、config） |
-| [translations/built-in.json](translations/built-in.json) | 内置 webview 翻译规则 |
+| [translations/built-in.js](translations/built-in.js) | 内置 webview 翻译规则（自动生成 + 人工翻译） |
 | [translations/settings.json](translations/settings.json) | 设置面板翻译规则 |
 | [README.md](README.md) | 项目说明 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本更新日志 |
@@ -95,7 +96,7 @@ pnpm run build
 
 ## 开发注意事项
 
-- 修改汉化规则时，编辑 [translations/built-in.json](translations/built-in.json) 中的翻译条目
+- 修改汉化规则时，编辑 [translations/built-in.js](translations/built-in.js) 中的 `chinese` 字段（`original`/生命周期字段由 `pnpm run extract` 生成维护）
 - 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）
 - 支持正则表达式：设置 `"regex": true` 和 `"flags": "g"`
 - 更新前运行 `pnpm run lint` 检查代码质量
