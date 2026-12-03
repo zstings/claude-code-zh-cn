@@ -51,7 +51,7 @@ for (let i = 0; i < lines.length; i++) {
 }
 
 fs.writeFileSync(catalogPath, lines.join('\n'));
-console.log(`静态译文灌入: ${applied} 条（映射总数 ${mappings.size}）`);
+console.log(`静态译文灌入: ${applied} 条（映射总数 ${Object.keys(mappings).length}）`);
 if (unmatched.size > 0) {
     console.log('未匹配到草稿的值（可能已翻译或原文不一致）:');
     for (const v of [...unmatched].slice(0, 20)) console.log('  -', JSON.stringify(v.slice(0, 70)));

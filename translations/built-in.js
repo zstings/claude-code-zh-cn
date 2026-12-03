@@ -2024,21 +2024,21 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"'[Re: \"'","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Try it\"","chinese":"","context":"neutral"},
+        {"original":"\"Try it\"","chinese":"\"试一试\""},
         // 待翻译 · neutral
         {"original":"\"\\uD83D\\uDFE1 Nit\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"'Agent \"'","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Sign in\"","chinese":"","context":"neutral"},
+        {"original":"\"Sign in\"","chinese":"\"登录\""},
         // 待翻译 · neutral
-        {"original":"\"Not run\"","chinese":"","context":"neutral"},
+        {"original":"\"Not run\"","chinese":"\"未运行\""},
         // 待翻译 · neutral
-        {"original":"\"Saving…\"","chinese":"","context":"neutral"},
+        {"original":"\"Saving…\"","chinese":"\"正在保存…\""},
         // 待翻译 · neutral
-        {"original":"\"API key\"","chinese":"","context":"neutral"},
+        {"original":"\"API key\"","chinese":"\"API 密钥\""},
         // 待翻译 · neutral
-        {"original":"\"Moving…\"","chinese":"","context":"neutral"},
+        {"original":"\"Moving…\"","chinese":"\"正在移动…\""},
         // 待翻译 · neutral
         {"original":"\"<U+003C>\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2046,379 +2046,379 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"<U+2026>\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"MCP task\"","chinese":"","context":"neutral"},
+        {"original":"\"MCP task\"","chinese":"\"MCP 任务\""},
         // 待翻译 · neutral
         {"original":"\"Down, Up\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Fix this\"","chinese":"","context":"neutral"},
+        {"original":"\"Fix this\"","chinese":"\"修复此项\""},
         // 待翻译 · neutral
-        {"original":"\"Fix both\"","chinese":"","context":"neutral"},
+        {"original":"\"Fix both\"","chinese":"\"全部修复\""},
         // 待翻译 · neutral
         {"original":"\"Ctrl+Esc\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Sending…\"","chinese":"","context":"neutral"},
+        {"original":"\"Sending…\"","chinese":"\"正在发送…\""},
         // 待翻译 · neutral
-        {"original":"\"Send now\"","chinese":"","context":"neutral"},
+        {"original":"\"Send now\"","chinese":"\"立即发送\""},
         // 待翻译 · neutral
-        {"original":"\"New group\"","chinese":"","context":"neutral"},
+        {"original":"\"New group\"","chinese":"\"新建分组\""},
         // 待翻译 · neutral
-        {"original":"\"Copy code\"","chinese":"","context":"neutral"},
+        {"original":"\"Copy code\"","chinese":"\"复制代码\""},
         // 待翻译 · neutral
-        {"original":"\"Show more\"","chinese":"","context":"neutral"},
+        {"original":"\"Show more\"","chinese":"\"展开\""},
         // 待翻译 · neutral
-        {"original":"\"Show less\"","chinese":"","context":"neutral"},
+        {"original":"\"Show less\"","chinese":"\"收起\""},
         // 待翻译 · neutral
-        {"original":"\"No output\"","chinese":"","context":"neutral"},
+        {"original":"\"No output\"","chinese":"\"无输出\""},
         // 待翻译 · neutral
-        {"original":"\"Deny rule\"","chinese":"","context":"neutral"},
+        {"original":"\"Deny rule\"","chinese":"\"拒绝规则\""},
         // 待翻译 · neutral
-        {"original":"\"No answer\"","chinese":"","context":"neutral"},
+        {"original":"\"No answer\"","chinese":"\"无回答\""},
         // 待翻译 · neutral
-        {"original":"\"Run tests\"","chinese":"","context":"neutral"},
+        {"original":"\"Run tests\"","chinese":"\"运行测试\""},
         // 待翻译 · neutral
-        {"original":"\"Tabs read\"","chinese":"","context":"neutral"},
+        {"original":"\"Tabs read\"","chinese":"\"已读取标签页\""},
         // 待翻译 · neutral
-        {"original":"\"Page read\"","chinese":"","context":"neutral"},
+        {"original":"\"Page read\"","chinese":"\"已读取页面\""},
         // 待翻译 · neutral
         {"original":"\"<![CDATA[\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Stopping…\"","chinese":"","context":"neutral"},
+        {"original":"\"Stopping…\"","chinese":"\"正在停止…\""},
         // 待翻译 · neutral
-        {"original":"\"Try again\"","chinese":"","context":"neutral"},
+        {"original":"\"Try again\"","chinese":"\"重试\""},
         // 待翻译 · neutral
         {"original":"\"Claude AI\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Updating…\"","chinese":"","context":"neutral"},
+        {"original":"\"Updating…\"","chinese":"\"正在更新…\""},
         // 待翻译 · neutral
-        {"original":"\"Name only\"","chinese":"","context":"neutral"},
+        {"original":"\"Name only\"","chinese":"\"仅名称\""},
         // 待翻译 · neutral
-        {"original":"\"User only\"","chinese":"","context":"neutral"},
+        {"original":"\"User only\"","chinese":"\"仅用户\""},
         // 待翻译 · neutral
-        {"original":"\"Other text\"","chinese":"","context":"neutral"},
+        {"original":"\"Other text\"","chinese":"\"其他文本\""},
         // 待翻译 · neutral
         {"original":"`\n\nLinks: [`","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Needs auth\"","chinese":"","context":"neutral"},
+        {"original":"\"Needs auth\"","chinese":"\"需要认证\""},
         // 待翻译 · neutral
-        {"original":"\"List files\"","chinese":"","context":"neutral"},
+        {"original":"\"List files\"","chinese":"\"列出文件\""},
         // 待翻译 · neutral
-        {"original":"\"Empty file\"","chinese":"","context":"neutral"},
+        {"original":"\"Empty file\"","chinese":"\"空文件\""},
         // 待翻译 · neutral
-        {"original":"\"Empty cell\"","chinese":"","context":"neutral"},
+        {"original":"\"Empty cell\"","chinese":"\"空单元格\""},
         // 待翻译 · neutral
-        {"original":"\"Answering…\"","chinese":"","context":"neutral"},
+        {"original":"\"Answering…\"","chinese":"\"正在回答…\""},
         // 待翻译 · neutral
         {"original":"\"[REDACTED]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Hook saved\"","chinese":"","context":"neutral"},
+        {"original":"\"Hook saved\"","chinese":"\"钩子已保存\""},
         // 待翻译 · neutral
-        {"original":"\"Auth token\"","chinese":"","context":"neutral"},
+        {"original":"\"Auth token\"","chinese":"\"认证令牌\""},
         // 待翻译 · neutral
-        {"original":"\"Working · \"","chinese":"","context":"neutral"},
+        {"original":"\"Working · \"","chinese":"\"工作中 · \""},
         // 待翻译 · neutral
-        {"original":"\"That paste\"","chinese":"","context":"neutral"},
+        {"original":"\"That paste\"","chinese":"\"该粘贴内容\""},
         // 待翻译 · neutral
         {"original":"\"Claude Code\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Show folder\"","chinese":"","context":"neutral"},
+        {"original":"\"Show folder\"","chinese":"\"显示文件夹\""},
         // 待翻译 · neutral
-        {"original":"\"Fable limit\"","chinese":"","context":"neutral"},
+        {"original":"\"Fable limit\"","chinese":"\"Fable 用量上限\""},
         // 待翻译 · neutral
         {"original":"\"Disk full: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Tab created\"","chinese":"","context":"neutral"},
+        {"original":"\"Tab created\"","chinese":"\"已创建标签页\""},
         // 待翻译 · neutral
-        {"original":"\"Not applied\"","chinese":"","context":"neutral"},
+        {"original":"\"Not applied\"","chinese":"\"未应用\""},
         // 待翻译 · neutral
-        {"original":"\"All matches\"","chinese":"","context":"neutral"},
+        {"original":"\"All matches\"","chinese":"\"全部匹配\""},
         // 待翻译 · neutral
-        {"original":"\"Needs input\"","chinese":"","context":"neutral"},
+        {"original":"\"Needs input\"","chinese":"\"需要输入\""},
         // 待翻译 · neutral
-        {"original":"\"You, queued\"","chinese":"","context":"neutral"},
+        {"original":"\"You, queued\"","chinese":"\"你（排队中）\""},
         // 待翻译 · neutral
-        {"original":"\"Compacting…\"","chinese":"","context":"neutral"},
+        {"original":"\"Compacting…\"","chinese":"\"正在压缩…\""},
         // 待翻译 · neutral
-        {"original":"\"Connecting…\"","chinese":"","context":"neutral"},
+        {"original":"\"Connecting…\"","chinese":"\"正在连接…\""},
         // 待翻译 · neutral
-        {"original":"\"Script file\"","chinese":"","context":"neutral"},
+        {"original":"\"Script file\"","chinese":"\"脚本文件\""},
         // 待翻译 · neutral
-        {"original":"\"Third party\"","chinese":"","context":"neutral"},
+        {"original":"\"Third party\"","chinese":"\"第三方\""},
         // 待翻译 · neutral
-        {"original":"\"Third Party\"","chinese":"","context":"neutral"},
+        {"original":"\"Third Party\"","chinese":"\"第三方\""},
         // 待翻译 · neutral
-        {"original":"\"Hide banner\"","chinese":"","context":"neutral"},
+        {"original":"\"Hide banner\"","chinese":"\"隐藏横幅\""},
         // 待翻译 · neutral
-        {"original":"\"More models\"","chinese":"","context":"neutral"},
+        {"original":"\"More models\"","chinese":"\"更多模型\""},
         // 待翻译 · neutral
-        {"original":"\"Your prompt\"","chinese":"","context":"neutral"},
+        {"original":"\"Your prompt\"","chinese":"\"你的提示词\""},
         // 待翻译 · neutral
-        {"original":"\"Turning on…\"","chinese":"","context":"neutral"},
+        {"original":"\"Turning on…\"","chinese":"\"正在开启…\""},
         // 待翻译 · neutral
-        {"original":"\"Installing…\"","chinese":"","context":"neutral"},
+        {"original":"\"Installing…\"","chinese":"\"正在安装…\""},
         // 待翻译 · neutral
-        {"original":"\"Show output\"","chinese":"","context":"neutral"},
+        {"original":"\"Show output\"","chinese":"\"显示输出\""},
         // 待翻译 · neutral
-        {"original":"\"A hook says:\"","chinese":"","context":"neutral"},
+        {"original":"\"A hook says:\"","chinese":"\"钩子提示：\""},
         // 待翻译 · neutral
-        {"original":"\"Sending now.\"","chinese":"","context":"neutral"},
+        {"original":"\"Sending now.\"","chinese":"\"正在发送。\""},
         // 待翻译 · neutral
-        {"original":"\"Fast mode ON\"","chinese":"","context":"neutral"},
+        {"original":"\"Fast mode ON\"","chinese":"\"快速模式已开启\""},
         // 待翻译 · neutral
-        {"original":"\"Files differ\"","chinese":"","context":"neutral"},
+        {"original":"\"Files differ\"","chinese":"\"文件存在差异\""},
         // 待翻译 · neutral
-        {"original":"\"Tests failed\"","chinese":"","context":"neutral"},
+        {"original":"\"Tests failed\"","chinese":"\"测试未通过\""},
         // 待翻译 · neutral
-        {"original":"\"Safety check\"","chinese":"","context":"neutral"},
+        {"original":"\"Safety check\"","chinese":"\"安全检查\""},
         // 待翻译 · neutral
-        {"original":"\"Plan updated\"","chinese":"","context":"neutral"},
+        {"original":"\"Plan updated\"","chinese":"\"计划已更新\""},
         // 待翻译 · neutral
-        {"original":"\"Write failed\"","chinese":"","context":"neutral"},
+        {"original":"\"Write failed\"","chinese":"\"写入失败\""},
         // 待翻译 · neutral
-        {"original":"\"Your message\"","chinese":"","context":"neutral"},
+        {"original":"\"Your message\"","chinese":"\"你的消息\""},
         // 待翻译 · neutral
-        {"original":"\"This session\"","chinese":"","context":"neutral"},
+        {"original":"\"This session\"","chinese":"\"此会话\""},
         // 待翻译 · neutral
-        {"original":"\"Not much yet\"","chinese":"","context":"neutral"},
+        {"original":"\"Not much yet\"","chinese":"\"目前内容还不多\""},
         // 待翻译 · neutral
         {"original":"\"Bearer|Basic\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"\\\\[REDACTED\\\\]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Hook removed\"","chinese":"","context":"neutral"},
+        {"original":"\"Hook removed\"","chinese":"\"钩子已移除\""},
         // 待翻译 · neutral
-        {"original":"\"Memory saved\"","chinese":"","context":"neutral"},
+        {"original":"\"Memory saved\"","chinese":"\"记忆已保存\""},
         // 待翻译 · neutral
-        {"original":"\"Enter a name\"","chinese":"","context":"neutral"},
+        {"original":"\"Enter a name\"","chinese":"\"输入名称\""},
         // 待翻译 · neutral
-        {"original":"\"Tell us more\"","chinese":"","context":"neutral"},
+        {"original":"\"Tell us more\"","chinese":"\"告诉我们更多\""},
         // 待翻译 · neutral
-        {"original":"\"Send message\"","chinese":"","context":"neutral"},
+        {"original":"\"Send message\"","chinese":"\"发送消息\""},
         // 待翻译 · neutral
-        {"original":"\"Reload later\"","chinese":"","context":"neutral"},
+        {"original":"\"Reload later\"","chinese":"\"稍后重载\""},
         // 待翻译 · neutral
-        {"original":"\"Turning off…\"","chinese":"","context":"neutral"},
+        {"original":"\"Turning off…\"","chinese":"\"正在关闭…\""},
         // 待翻译 · neutral
-        {"original":"\"Session type\"","chinese":"","context":"neutral"},
+        {"original":"\"Session type\"","chinese":"\"会话类型\""},
         // 待翻译 · neutral
-        {"original":"\"Send all now\"","chinese":"","context":"neutral"},
+        {"original":"\"Send all now\"","chinese":"\"全部立即发送\""},
         // 待翻译 · neutral
         {"original":"\"\\uD83D\\uDD34 Important\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Invalid input\"","chinese":"","context":"neutral"},
+        {"original":"\"Invalid input\"","chinese":"\"输入无效\""},
         // 待翻译 · neutral
-        {"original":"\"Stream closed\"","chinese":"","context":"neutral"},
+        {"original":"\"Stream closed\"","chinese":"\"流已关闭\""},
         // 待翻译 · neutral
-        {"original":"\"Sign in again\"","chinese":"","context":"neutral"},
+        {"original":"\"Sign in again\"","chinese":"\"重新登录\""},
         // 待翻译 · neutral
-        {"original":"\"Set model to \"","chinese":"","context":"neutral"},
+        {"original":"\"Set model to \"","chinese":"\"模型已切换为 \""},
         // 待翻译 · neutral
-        {"original":"\"Exit code 124\"","chinese":"","context":"neutral"},
+        {"original":"\"Exit code 124\"","chinese":"\"退出码 124\""},
         // 待翻译 · neutral
-        {"original":"\"Exit code 137\"","chinese":"","context":"neutral"},
+        {"original":"\"Exit code 137\"","chinese":"\"退出码 137\""},
         // 待翻译 · neutral
         {"original":"\"[Write-Error]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Read the diff\"","chinese":"","context":"neutral"},
+        {"original":"\"Read the diff\"","chinese":"\"查看差异\""},
         // 待翻译 · neutral
-        {"original":"\"Notebook cell\"","chinese":"","context":"neutral"},
+        {"original":"\"Notebook cell\"","chinese":"\"笔记本单元格\""},
         // 待翻译 · neutral
-        {"original":"\"Not delivered\"","chinese":"","context":"neutral"},
+        {"original":"\"Not delivered\"","chinese":"\"未送达\""},
         // 待翻译 · neutral
         {"original":"\"[Harness note\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Something new\"","chinese":"","context":"neutral"},
+        {"original":"\"Something new\"","chinese":"\"有新内容\""},
         // 待翻译 · neutral
         {"original":"\"[A-Za-z0-9_-]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"SK[0-9a-fA-F]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Submit answer\"","chinese":"","context":"neutral"},
+        {"original":"\"Submit answer\"","chinese":"\"提交回答\""},
         // 待翻译 · neutral
-        {"original":"\"Usage credits\"","chinese":"","context":"neutral"},
+        {"original":"\"Usage credits\"","chinese":"\"用量额度\""},
         // 待翻译 · neutral
-        {"original":"\"Cloud gateway\"","chinese":"","context":"neutral"},
+        {"original":"\"Cloud gateway\"","chinese":"\"云端网关\""},
         // 待翻译 · neutral
-        {"original":"\"Not specified\"","chinese":"","context":"neutral"},
+        {"original":"\"Not specified\"","chinese":"\"未指定\""},
         // 待翻译 · neutral
-        {"original":"\"Not signed in\"","chinese":"","context":"neutral"},
+        {"original":"\"Not signed in\"","chinese":"\"未登录\""},
         // 待翻译 · neutral
-        {"original":"\"Reload window\"","chinese":"","context":"neutral"},
+        {"original":"\"Reload window\"","chinese":"\"重新加载窗口\""},
         // 待翻译 · neutral
-        {"original":"\"Trying again…\"","chinese":"","context":"neutral"},
+        {"original":"\"Trying again…\"","chinese":"\"正在重试…\""},
         // 待翻译 · neutral
-        {"original":"\"Uninstalling…\"","chinese":"","context":"neutral"},
+        {"original":"\"Uninstalling…\"","chinese":"\"正在卸载…\""},
         // 待翻译 · neutral
         {"original":"\"M4 6L8 10L12 6\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"M6 4L10 8L6 12\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Cycle detected\"","chinese":"","context":"neutral"},
+        {"original":"\"Cycle detected\"","chinese":"\"检测到循环\""},
         // 待翻译 · neutral
-        {"original":"\"Open claude.ai\"","chinese":"","context":"neutral"},
+        {"original":"\"Open claude.ai\"","chinese":"\"打开 claude.ai\""},
         // 待翻译 · neutral
-        {"original":"\"Monitor event:\"","chinese":"","context":"neutral"},
+        {"original":"\"Monitor event:\"","chinese":"\"监控事件：\""},
         // 待翻译 · neutral
-        {"original":"\"Command caveat\"","chinese":"","context":"neutral"},
+        {"original":"\"Command caveat\"","chinese":"\"命令注意事项\""},
         // 待翻译 · neutral
-        {"original":"\"Kept model as \"","chinese":"","context":"neutral"},
+        {"original":"\"Kept model as \"","chinese":"\"模型保持为 \""},
         // 待翻译 · neutral
         {"original":"\"If you believe\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Window resized\"","chinese":"","context":"neutral"},
+        {"original":"\"Window resized\"","chinese":"\"窗口已调整大小\""},
         // 待翻译 · neutral
-        {"original":"\"Text retrieved\"","chinese":"","context":"neutral"},
+        {"original":"\"Text retrieved\"","chinese":"\"已获取文本\""},
         // 待翻译 · neutral
-        {"original":"\"Image uploaded\"","chinese":"","context":"neutral"},
+        {"original":"\"Image uploaded\"","chinese":"\"图片已上传\""},
         // 待翻译 · neutral
         {"original":"`\nTab Context:\n`","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Compact queued\"","chinese":"","context":"neutral"},
+        {"original":"\"Compact queued\"","chinese":"\"压缩已排队\""},
         // 待翻译 · neutral
-        {"original":"\"Something else\"","chinese":"","context":"neutral"},
+        {"original":"\"Something else\"","chinese":"\"其他\""},
         // 待翻译 · neutral
-        {"original":"\"Confirm remove\"","chinese":"","context":"neutral"},
+        {"original":"\"Confirm remove\"","chinese":"\"确认移除\""},
         // 待翻译 · neutral
-        {"original":"\"Open it anyway\"","chinese":"","context":"neutral"},
+        {"original":"\"Open it anyway\"","chinese":"\"仍要打开\""},
         // 待翻译 · neutral
-        {"original":"\"Memory deleted\"","chinese":"","context":"neutral"},
+        {"original":"\"Memory deleted\"","chinese":"\"记忆已删除\""},
         // 待翻译 · neutral
         {"original":"\"Amazon Bedrock\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Needs input · \"","chinese":"","context":"neutral"},
+        {"original":"\"Needs input · \"","chinese":"\"需要输入 · \""},
         // 待翻译 · neutral
         {"original":"\"Ctrl/Cmd+Enter\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Working folder\"","chinese":"","context":"neutral"},
+        {"original":"\"Working folder\"","chinese":"\"工作目录\""},
         // 待翻译 · neutral
         {"original":"\"M4 10L8 6L12 10\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Remote Control \"","chinese":"","context":"neutral"},
+        {"original":"\"Remote Control \"","chinese":"\"远程控制 \""},
         // 待翻译 · neutral
-        {"original":"\"Current model: \"","chinese":"","context":"neutral"},
+        {"original":"\"Current model: \"","chinese":"\"当前模型：\""},
         // 待翻译 · neutral
-        {"original":"\"Context cleared\"","chinese":"","context":"neutral"},
+        {"original":"\"Context cleared\"","chinese":"\"上下文已清空\""},
         // 待翻译 · neutral
-        {"original":"\"Input completed\"","chinese":"","context":"neutral"},
+        {"original":"\"Input completed\"","chinese":"\"输入已完成\""},
         // 待翻译 · neutral
-        {"original":"\"Proposed change\"","chinese":"","context":"neutral"},
+        {"original":"\"Proposed change\"","chinese":"\"建议的更改\""},
         // 待翻译 · neutral
-        {"original":"\"Write succeeded\"","chinese":"","context":"neutral"},
+        {"original":"\"Write succeeded\"","chinese":"\"写入成功\""},
         // 待翻译 · neutral
-        {"original":"\"Message queued.\"","chinese":"","context":"neutral"},
+        {"original":"\"Message queued.\"","chinese":"\"消息已排队。\""},
         // 待翻译 · neutral
-        {"original":"\"Side question: \"","chinese":"","context":"neutral"},
+        {"original":"\"Side question: \"","chinese":"\"侧边提问：\""},
         // 待翻译 · neutral
-        {"original":"\"Waiting for you\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for you\"","chinese":"\"等待你的操作\""},
         // 待翻译 · neutral
-        {"original":"\"What went well?\"","chinese":"","context":"neutral"},
+        {"original":"\"What went well?\"","chinese":"\"哪些方面做得好？\""},
         // 待翻译 · neutral
-        {"original":"\"Dismiss warning\"","chinese":"","context":"neutral"},
+        {"original":"\"Dismiss warning\"","chinese":"\"忽略警告\""},
         // 待翻译 · neutral
-        {"original":"\"Terminal opened\"","chinese":"","context":"neutral"},
+        {"original":"\"Terminal opened\"","chinese":"\"终端已打开\""},
         // 待翻译 · neutral
-        {"original":"\"Remove bookmark\"","chinese":"","context":"neutral"},
+        {"original":"\"Remove bookmark\"","chinese":"\"移除书签\""},
         // 待翻译 · neutral
         {"original":"\"\\uD83D\\uDFE3 Pre-existing\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Invalid protocol\"","chinese":"","context":"neutral"},
+        {"original":"\"Invalid protocol\"","chinese":"\"协议无效\""},
         // 待翻译 · neutral
         {"original":"\"Your directive: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"SECURITY WARNING\"","chinese":"","context":"neutral"},
+        {"original":"\"SECURITY WARNING\"","chinese":"\"安全警告\""},
         // 待翻译 · neutral
-        {"original":"\"Teammate message\"","chinese":"","context":"neutral"},
+        {"original":"\"Teammate message\"","chinese":"\"队友消息\""},
         // 待翻译 · neutral
-        {"original":"\"Message removed.\"","chinese":"","context":"neutral"},
+        {"original":"\"Message removed.\"","chinese":"\"消息已移除。\""},
         // 待翻译 · neutral
-        {"original":"\"Command failed: \"","chinese":"","context":"neutral"},
+        {"original":"\"Command failed: \"","chinese":"\"命令失败：\""},
         // 待翻译 · neutral
-        {"original":"\"Web search error\"","chinese":"","context":"neutral"},
+        {"original":"\"Web search error\"","chinese":"\"网页搜索出错\""},
         // 待翻译 · neutral
-        {"original":"\"No matches found\"","chinese":"","context":"neutral"},
+        {"original":"\"No matches found\"","chinese":"\"未找到匹配\""},
         // 待翻译 · neutral
-        {"original":"\"Command killed: \"","chinese":"","context":"neutral"},
+        {"original":"\"Command killed: \"","chinese":"\"命令被终止：\""},
         // 待翻译 · neutral
-        {"original":"\"Search completed\"","chinese":"","context":"neutral"},
+        {"original":"\"Search completed\"","chinese":"\"搜索完成\""},
         // 待翻译 · neutral
-        {"original":"\"Claude’s request\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude’s request\"","chinese":"\"Claude 的请求\""},
         // 待翻译 · neutral
-        {"original":"\"Claude, thinking\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude, thinking\"","chinese":"\"Claude 思考中\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t sign in\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t sign in\"","chinese":"\"无法登录\""},
         // 待翻译 · neutral
-        {"original":"\"Send without one\"","chinese":"","context":"neutral"},
+        {"original":"\"Send without one\"","chinese":"\"不填密钥发送\""},
         // 待翻译 · neutral
-        {"original":"\"What went wrong?\"","chinese":"","context":"neutral"},
+        {"original":"\"What went wrong?\"","chinese":"\"哪里出了问题？\""},
         // 待翻译 · neutral
-        {"original":"\"Open here anyway\"","chinese":"","context":"neutral"},
+        {"original":"\"Open here anyway\"","chinese":"\"仍在此处打开\""},
         // 待翻译 · neutral
-        {"original":"\"URL is required.\"","chinese":"","context":"neutral"},
+        {"original":"\"URL is required.\"","chinese":"\"必须填写 URL。\""},
         // 待翻译 · neutral
         {"original":"\"Google Vertex AI\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Sending request…\"","chinese":"","context":"neutral"},
+        {"original":"\"Sending request…\"","chinese":"\"正在发送请求…\""},
         // 待翻译 · neutral
-        {"original":"\"Don’t show again\"","chinese":"","context":"neutral"},
+        {"original":"\"Don’t show again\"","chinese":"\"不再显示\""},
         // 待翻译 · neutral
-        {"original":"\"What Claude sees\"","chinese":"","context":"neutral"},
+        {"original":"\"What Claude sees\"","chinese":"\"Claude 看到的内容\""},
         // 待翻译 · neutral
-        {"original":"\"Nothing changed.\"","chinese":"","context":"neutral"},
+        {"original":"\"Nothing changed.\"","chinese":"\"未做任何更改。\""},
         // 待翻译 · neutral
-        {"original":"\"Autonomous prompt\"","chinese":"","context":"neutral"},
+        {"original":"\"Autonomous prompt\"","chinese":"\"自主提示词\""},
         // 待翻译 · neutral
-        {"original":"\"Server overloaded\"","chinese":"","context":"neutral"},
+        {"original":"\"Server overloaded\"","chinese":"\"服务器过载\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn't display \"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't display \"","chinese":"\"无法显示 \""},
         // 待翻译 · neutral
-        {"original":"\"Couldn't exclude \"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't exclude \"","chinese":"\"无法排除 \""},
         // 待翻译 · neutral
         {"original":"\"Expected a string\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Check for changes\"","chinese":"","context":"neutral"},
+        {"original":"\"Check for changes\"","chinese":"\"检查更改\""},
         // 待翻译 · neutral
-        {"original":"\"Empties the file.\"","chinese":"","context":"neutral"},
+        {"original":"\"Empties the file.\"","chinese":"\"清空该文件。\""},
         // 待翻译 · neutral
         {"original":"\"SK[0-9a-fA-F]{32}\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Run in background\"","chinese":"","context":"neutral"},
+        {"original":"\"Run in background\"","chinese":"\"在后台运行\""},
         // 待翻译 · neutral
-        {"original":"\"This project only\"","chinese":"","context":"neutral"},
+        {"original":"\"This project only\"","chinese":"\"仅此项目\""},
         // 待翻译 · neutral
-        {"original":"\"All your projects\"","chinese":"","context":"neutral"},
+        {"original":"\"All your projects\"","chinese":"\"所有项目\""},
         // 待翻译 · neutral
-        {"original":"\"MCP server policy\"","chinese":"","context":"neutral"},
+        {"original":"\"MCP server policy\"","chinese":"\"MCP 服务器策略\""},
         // 待翻译 · neutral
-        {"original":"\"Rule is required.\"","chinese":"","context":"neutral"},
+        {"original":"\"Rule is required.\"","chinese":"\"必须填写规则。\""},
         // 待翻译 · neutral
         {"original":"\"Microsoft Foundry\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Dictation started\"","chinese":"","context":"neutral"},
+        {"original":"\"Dictation started\"","chinese":"\"听写已开始\""},
         // 待翻译 · neutral
-        {"original":"\"Dictation stopped\"","chinese":"","context":"neutral"},
+        {"original":"\"Dictation stopped\"","chinese":"\"听写已停止\""},
         // 待翻译 · neutral
-        {"original":"\"Skills and agents\"","chinese":"","context":"neutral"},
+        {"original":"\"Skills and agents\"","chinese":"\"技能与 Agent\""},
         // 待翻译 · neutral
-        {"original":"\"Bookmark response\"","chinese":"","context":"neutral"},
+        {"original":"\"Bookmark response\"","chinese":"\"收藏该回复\""},
         // 待翻译 · neutral
-        {"original":"\"Messaging address\"","chinese":"","context":"neutral"},
+        {"original":"\"Messaging address\"","chinese":"\"消息地址\""},
         // 待翻译 · neutral
-        {"original":"\"Back in plan mode\"","chinese":"","context":"neutral"},
+        {"original":"\"Back in plan mode\"","chinese":"\"已回到规划模式\""},
         // 待翻译 · neutral
         {"original":"\"Failure scenario:\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"Expected substring\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The previous model\"","chinese":"","context":"neutral"},
+        {"original":"\"The previous model\"","chinese":"\"之前的模型\""},
         // 待翻译 · neutral
-        {"original":"\"Invalid URL format\"","chinese":"","context":"neutral"},
+        {"original":"\"Invalid URL format\"","chinese":"\"URL 格式无效\""},
         // 待翻译 · neutral
-        {"original":"\"MCP polling update\"","chinese":"","context":"neutral"},
+        {"original":"\"MCP polling update\"","chinese":"\"MCP 轮询更新\""},
         // 待翻译 · neutral
-        {"original":"\"Prompt is too long\"","chinese":"","context":"neutral"},
+        {"original":"\"Prompt is too long\"","chinese":"\"提示词过长\""},
         // 待翻译 · neutral
-        {"original":"\"Continue in a copy\"","chinese":"","context":"neutral"},
+        {"original":"\"Continue in a copy\"","chinese":"\"在副本中继续\""},
         // 待翻译 · neutral
-        {"original":"\"Running Stop hooks\"","chinese":"","context":"neutral"},
+        {"original":"\"Running Stop hooks\"","chinese":"\"正在运行 Stop 钩子\""},
         // 待翻译 · neutral
         {"original":"\"Index out of range\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2430,43 +2430,43 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"Condition is false\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Show earlier lines\"","chinese":"","context":"neutral"},
+        {"original":"\"Show earlier lines\"","chinese":"\"显示更早的行\""},
         // 待翻译 · neutral
-        {"original":"\"Claude is working.\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude is working.\"","chinese":"\"Claude 正在工作。\""},
         // 待翻译 · neutral
-        {"original":"\"Resize plugin pane\"","chinese":"","context":"neutral"},
+        {"original":"\"Resize plugin pane\"","chinese":"\"调整插件面板大小\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t reconnect\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t reconnect\"","chinese":"\"无法重新连接\""},
         // 待翻译 · neutral
-        {"original":"\"Debugger connected\"","chinese":"","context":"neutral"},
+        {"original":"\"Debugger connected\"","chinese":"\"调试器已连接\""},
         // 待翻译 · neutral
-        {"original":"\"Apply (all models)\"","chinese":"","context":"neutral"},
+        {"original":"\"Apply (all models)\"","chinese":"\"应用于所有模型\""},
         // 待翻译 · neutral
-        {"original":"\"Hidden by a plugin\"","chinese":"","context":"neutral"},
+        {"original":"\"Hidden by a plugin\"","chinese":"\"已被插件隐藏\""},
         // 待翻译 · neutral
-        {"original":"\"Open in a terminal\"","chinese":"","context":"neutral"},
+        {"original":"\"Open in a terminal\"","chinese":"\"在终端中打开\""},
         // 待翻译 · neutral
         {"original":"\"Out-of-order effect\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Resolve in Terminal\"","chinese":"","context":"neutral"},
+        {"original":"\"Resolve in Terminal\"","chinese":"\"在终端中解决\""},
         // 待翻译 · neutral
-        {"original":"\"Background command \"","chinese":"","context":"neutral"},
+        {"original":"\"Background command \"","chinese":"\"后台命令 \""},
         // 待翻译 · neutral
-        {"original":"\"MCP resource update\"","chinese":"","context":"neutral"},
+        {"original":"\"MCP resource update\"","chinese":"\"MCP 资源更新\""},
         // 待翻译 · neutral
         {"original":"`\n\nOriginal prompt: `","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Usage limit reached\"","chinese":"","context":"neutral"},
+        {"original":"\"Usage limit reached\"","chinese":"\"用量已达上限\""},
         // 待翻译 · neutral
-        {"original":"\"Copied to clipboard\"","chinese":"","context":"neutral"},
+        {"original":"\"Copied to clipboard\"","chinese":"\"已复制到剪贴板\""},
         // 待翻译 · neutral
         {"original":"\"The user answered: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Staged for review: \"","chinese":"","context":"neutral"},
+        {"original":"\"Staged for review: \"","chinese":"\"已暂存待审：\""},
         // 待翻译 · neutral
-        {"original":"\"Sender not recorded\"","chinese":"","context":"neutral"},
+        {"original":"\"Sender not recorded\"","chinese":"\"发送者未记录\""},
         // 待翻译 · neutral
-        {"original":"\"Open in this window\"","chinese":"","context":"neutral"},
+        {"original":"\"Open in this window\"","chinese":"\"在此窗口中打开\""},
         // 待翻译 · neutral
         {"original":"\"M8 4.625L8 8L10 9.25\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2476,73 +2476,73 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"[Subagent hand-back]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Browser instructions\"","chinese":"","context":"neutral"},
+        {"original":"\"Browser instructions\"","chinese":"\"浏览器操作说明\""},
         // 待翻译 · neutral
         {"original":"\"BigInt not supported\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"Disk quota used up: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The check timed out.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check timed out.\"","chinese":"\"检查超时。\""},
         // 待翻译 · neutral
         {"original":"\"The user responded: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Run outside sandbox?\"","chinese":"","context":"neutral"},
+        {"original":"\"Run outside sandbox?\"","chinese":"\"在沙盒外运行？\""},
         // 待翻译 · neutral
-        {"original":"\"Navigation completed\"","chinese":"","context":"neutral"},
+        {"original":"\"Navigation completed\"","chinese":"\"导航完成\""},
         // 待翻译 · neutral
-        {"original":"\"GIF action completed\"","chinese":"","context":"neutral"},
+        {"original":"\"GIF action completed\"","chinese":"\"GIF 操作已完成\""},
         // 待翻译 · neutral
-        {"original":"\"Overwrites the file.\"","chinese":"","context":"neutral"},
+        {"original":"\"Overwrites the file.\"","chinese":"\"覆盖该文件。\""},
         // 待翻译 · neutral
-        {"original":"\"Enter the OAuth code\"","chinese":"","context":"neutral"},
+        {"original":"\"Enter the OAuth code\"","chinese":"\"输入 OAuth 验证码\""},
         // 待翻译 · neutral
-        {"original":"\"Starting Claude Code\"","chinese":"","context":"neutral"},
+        {"original":"\"Starting Claude Code\"","chinese":"\"正在启动 Claude Code\""},
         // 待翻译 · neutral
-        {"original":"\"Autocomplete or chat\"","chinese":"","context":"neutral"},
+        {"original":"\"Autocomplete or chat\"","chinese":"\"自动补全或对话\""},
         // 待翻译 · neutral
-        {"original":"\"Command is required.\"","chinese":"","context":"neutral"},
+        {"original":"\"Command is required.\"","chinese":"\"必须填写命令。\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t rewind code\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t rewind code\"","chinese":"\"无法回退代码\""},
         // 待翻译 · neutral
-        {"original":"\"Refresh and continue\"","chinese":"","context":"neutral"},
+        {"original":"\"Refresh and continue\"","chinese":"\"刷新后继续\""},
         // 待翻译 · neutral
-        {"original":"\"Shell command failed\"","chinese":"","context":"neutral"},
+        {"original":"\"Shell command failed\"","chinese":"\"shell 命令失败\""},
         // 待翻译 · neutral
         {"original":"\"Use: /focus [on|off]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Teleporting session…\"","chinese":"","context":"neutral"},
+        {"original":"\"Teleporting session…\"","chinese":"\"正在传送会话…\""},
         // 待翻译 · neutral
         {"original":"\"M5 7.5L10 12.5L15 7.5\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"M7.5 5L12.5 10L7.5 15\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Successfully stopped \"","chinese":"","context":"neutral"},
+        {"original":"\"Successfully stopped \"","chinese":"\"已成功停止 \""},
         // 待翻译 · neutral
         {"original":"\" : NativeCommandError\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Matches this command.\"","chinese":"","context":"neutral"},
+        {"original":"\"Matches this command.\"","chinese":"\"匹配此命令。\""},
         // 待翻译 · neutral
-        {"original":"\"Ready for your input.\"","chinese":"","context":"neutral"},
+        {"original":"\"Ready for your input.\"","chinese":"\"等待你的输入。\""},
         // 待翻译 · neutral
-        {"original":"\"Starting Claude Code.\"","chinese":"","context":"neutral"},
+        {"original":"\"Starting Claude Code.\"","chinese":"\"正在启动 Claude Code。\""},
         // 待翻译 · neutral
-        {"original":"\"Does this look right?\"","chinese":"","context":"neutral"},
+        {"original":"\"Does this look right?\"","chinese":"\"这样看起来对吗？\""},
         // 待翻译 · neutral
-        {"original":"\"Picture not drawn yet\"","chinese":"","context":"neutral"},
+        {"original":"\"Picture not drawn yet\"","chinese":"\"图片尚未绘制\""},
         // 待翻译 · neutral
-        {"original":"\"Starting Claude Code…\"","chinese":"","context":"neutral"},
+        {"original":"\"Starting Claude Code…\"","chinese":"\"正在启动 Claude Code…\""},
         // 待翻译 · neutral
-        {"original":"\"Above the message box\"","chinese":"","context":"neutral"},
+        {"original":"\"Above the message box\"","chinese":"\"输入框上方\""},
         // 待翻译 · neutral
-        {"original":"\"Local, not checked in\"","chinese":"","context":"neutral"},
+        {"original":"\"Local, not checked in\"","chinese":"\"仅本地，未提交\""},
         // 待翻译 · neutral
-        {"original":"\"Sandbox setting saved\"","chinese":"","context":"neutral"},
+        {"original":"\"Sandbox setting saved\"","chinese":"\"沙盒设置已保存\""},
         // 待翻译 · neutral
-        {"original":"\"No browser tabs found\"","chinese":"","context":"neutral"},
+        {"original":"\"No browser tabs found\"","chinese":"\"未找到浏览器标签页\""},
         // 待翻译 · neutral
-        {"original":"\"A request is waiting.\"","chinese":"","context":"neutral"},
+        {"original":"\"A request is waiting.\"","chinese":"\"有一个请求正在等待。\""},
         // 待翻译 · neutral
-        {"original":"\"[Command interrupted]\"","chinese":"","context":"neutral"},
+        {"original":"\"[Command interrupted]\"","chinese":"\"[命令已中断]\""},
         // 待翻译 · neutral
         {"original":"\"M5 12.5L10 7.5L15 12.5\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2550,189 +2550,189 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"M12 4.5v15m7.5-7.5h-15\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Waiting for permission\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for permission\"","chinese":"\"等待授权\""},
         // 待翻译 · neutral
-        {"original":"\"User rejected tool use\"","chinese":"","context":"neutral"},
+        {"original":"\"User rejected tool use\"","chinese":"\"用户拒绝了工具调用\""},
         // 待翻译 · neutral
-        {"original":"\"No response requested.\"","chinese":"","context":"neutral"},
+        {"original":"\"No response requested.\"","chinese":"\"无需回答。\""},
         // 待翻译 · neutral
-        {"original":"\"After the notification\"","chinese":"","context":"neutral"},
+        {"original":"\"After the notification\"","chinese":"\"通知之后\""},
         // 待翻译 · neutral
-        {"original":"\"Error processing file:\"","chinese":"","context":"neutral"},
+        {"original":"\"Error processing file:\"","chinese":"\"处理文件出错：\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn't show the plan\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't show the plan\"","chinese":"\"无法显示计划\""},
         // 待翻译 · neutral
         {"original":"\"Nearly out of inodes: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"Run hidden characters?\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Running start-up hooks\"","chinese":"","context":"neutral"},
+        {"original":"\"Running start-up hooks\"","chinese":"\"正在运行启动钩子\""},
         // 待翻译 · neutral
         {"original":"\"Agents, still learning\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t save the hook\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t save the hook\"","chinese":"\"无法保存钩子\""},
         // 待翻译 · neutral
-        {"original":"\"Alternate project file\"","chinese":"","context":"neutral"},
+        {"original":"\"Alternate project file\"","chinese":"\"备用项目文件\""},
         // 待翻译 · neutral
-        {"original":"\"Enter the instructions\"","chinese":"","context":"neutral"},
+        {"original":"\"Enter the instructions\"","chinese":"\"输入指令内容\""},
         // 待翻译 · neutral
-        {"original":"\"Yes, and use auto mode\"","chinese":"","context":"neutral"},
+        {"original":"\"Yes, and use auto mode\"","chinese":"\"是，并使用自动模式\""},
         // 待翻译 · neutral
-        {"original":"\"Connecting to browser…\"","chinese":"","context":"neutral"},
+        {"original":"\"Connecting to browser…\"","chinese":"\"正在连接浏览器…\""},
         // 待翻译 · neutral
-        {"original":"\"It couldn't be loaded.\"","chinese":"","context":"neutral"},
+        {"original":"\"It couldn't be loaded.\"","chinese":"\"无法加载。\""},
         // 待翻译 · neutral
-        {"original":"\"Open in Claude Desktop\"","chinese":"","context":"neutral"},
+        {"original":"\"Open in Claude Desktop\"","chinese":"\"在 Claude Desktop 中打开\""},
         // 待翻译 · neutral
         {"original":"\"Failed to typeset math:\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Waiting for your answer\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for your answer\"","chinese":"\"等待你的回答\""},
         // 待翻译 · neutral
-        {"original":"\"Waiting for your review\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for your review\"","chinese":"\"等待你的审查\""},
         // 待翻译 · neutral
-        {"original":"\"A message arrived from \"","chinese":"","context":"neutral"},
+        {"original":"\"A message arrived from \"","chinese":"\"收到来自以下地址的消息：\""},
         // 待翻译 · neutral
-        {"original":"\"Terminal command output\"","chinese":"","context":"neutral"},
+        {"original":"\"Terminal command output\"","chinese":"\"终端命令输出\""},
         // 待翻译 · neutral
-        {"original":"\"Edit automatically mode\"","chinese":"","context":"neutral"},
+        {"original":"\"Edit automatically mode\"","chinese":"\"自动编辑模式\""},
         // 待翻译 · neutral
-        {"original":"\"Moved to the background\"","chinese":"","context":"neutral"},
+        {"original":"\"Moved to the background\"","chinese":"\"已转入后台\""},
         // 待翻译 · neutral
-        {"original":"\"Blocked by the sandbox:\"","chinese":"","context":"neutral"},
+        {"original":"\"Blocked by the sandbox:\"","chinese":"\"已被沙盒阻止：\""},
         // 待翻译 · neutral
-        {"original":"\"The file doesn’t exist.\"","chinese":"","context":"neutral"},
+        {"original":"\"The file doesn’t exist.\"","chinese":"\"文件不存在。\""},
         // 待翻译 · neutral
-        {"original":"\"The path doesn’t exist.\"","chinese":"","context":"neutral"},
+        {"original":"\"The path doesn’t exist.\"","chinese":"\"路径不存在。\""},
         // 待翻译 · neutral
-        {"original":"\"Read the commit history\"","chinese":"","context":"neutral"},
+        {"original":"\"Read the commit history\"","chinese":"\"查看提交历史\""},
         // 待翻译 · neutral
         {"original":"\"Running start-up hooks.\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"What does this code do?\"","chinese":"","context":"neutral"},
+        {"original":"\"What does this code do?\"","chinese":"\"这段代码是做什么的？\""},
         // 待翻译 · neutral
-        {"original":"\"Picture cannot be drawn\"","chinese":"","context":"neutral"},
+        {"original":"\"Picture cannot be drawn\"","chinese":"\"图片无法绘制\""},
         // 待翻译 · neutral
         {"original":"\"[A-Za-z0-9+/=._~-]{20,}\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"A3T|AKIA|ASIA|ABIA|ACCA\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Waiting for permission…\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for permission…\"","chinese":"\"等待授权…\""},
         // 待翻译 · neutral
-        {"original":"\"Tell us more (optional)\"","chinese":"","context":"neutral"},
+        {"original":"\"Tell us more (optional)\"","chinese":"\"更多信息（可选）\""},
         // 待翻译 · neutral
-        {"original":"\"Built into Claude Code.\"","chinese":"","context":"neutral"},
+        {"original":"\"Built into Claude Code.\"","chinese":"\"内置于 Claude Code。\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t add the server\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t add the server\"","chinese":"\"无法添加服务器\""},
         // 待翻译 · neutral
-        {"original":"\"Switch back in Settings\"","chinese":"","context":"neutral"},
+        {"original":"\"Switch back in Settings\"","chinese":"\"在设置中切换回去\""},
         // 待翻译 · neutral
-        {"original":"\"The command wasn't run.\"","chinese":"","context":"neutral"},
+        {"original":"\"The command wasn't run.\"","chinese":"\"该命令未运行。\""},
         // 待翻译 · neutral
-        {"original":"\"Managed with its plugin\"","chinese":"","context":"neutral"},
+        {"original":"\"Managed with its plugin\"","chinese":"\"由其插件管理\""},
         // 待翻译 · neutral
-        {"original":"\"Close the dialog first.\"","chinese":"","context":"neutral"},
+        {"original":"\"Close the dialog first.\"","chinese":"\"请先关闭对话框。\""},
         // 待翻译 · neutral
         {"original":"\"Signal listener(s) threw\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"[1-9A-HJ-NP-Za-km-z]{22}\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Failed to resume session\"","chinese":"","context":"neutral"},
+        {"original":"\"Failed to resume session\"","chinese":"\"恢复会话失败\""},
         // 待翻译 · neutral
-        {"original":"\"Remote Control disabled.\"","chinese":"","context":"neutral"},
+        {"original":"\"Remote Control disabled.\"","chinese":"\"远程控制已停用。\""},
         // 待翻译 · neutral
-        {"original":"\"Command timed out after \"","chinese":"","context":"neutral"},
+        {"original":"\"Command timed out after \"","chinese":"\"命令超时（已等待 \""},
         // 待翻译 · neutral
         {"original":"`\n\nComments on the plan:\n`","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Compacting conversation.\"","chinese":"","context":"neutral"},
+        {"original":"\"Compacting conversation.\"","chinese":"\"正在压缩对话。\""},
         // 待翻译 · neutral
         {"original":"\"Agents, very comfortable\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"Waiting for your answer…\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Server name is required.\"","chinese":"","context":"neutral"},
+        {"original":"\"Server name is required.\"","chinese":"\"必须填写服务器名称。\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t remove the hook\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t remove the hook\"","chinese":"\"无法移除钩子\""},
         // 待翻译 · neutral
-        {"original":"\"Switch to this style now\"","chinese":"","context":"neutral"},
+        {"original":"\"Switch to this style now\"","chinese":"\"立即切换到此样式\""},
         // 待翻译 · neutral
-        {"original":"\"This plugin is still on.\"","chinese":"","context":"neutral"},
+        {"original":"\"This plugin is still on.\"","chinese":"\"此插件仍处于开启状态。\""},
         // 待翻译 · neutral
-        {"original":"\"Built-in, changed by you\"","chinese":"","context":"neutral"},
+        {"original":"\"Built-in, changed by you\"","chinese":"\"内置，已被你修改\""},
         // 待翻译 · neutral
-        {"original":"\"Sign-in command failed: \"","chinese":"","context":"neutral"},
+        {"original":"\"Sign-in command failed: \"","chinese":"\"登录命令失败：\""},
         // 待翻译 · neutral
         {"original":"`\nError generating stack: `","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"No answer from the server\"","chinese":"","context":"neutral"},
+        {"original":"\"No answer from the server\"","chinese":"\"服务器无响应\""},
         // 待翻译 · neutral
-        {"original":"\"Your answer did not apply\"","chinese":"","context":"neutral"},
+        {"original":"\"Your answer did not apply\"","chinese":"\"你的回答未能生效\""},
         // 待翻译 · neutral
-        {"original":"\"Pause typing, then answer\"","chinese":"","context":"neutral"},
+        {"original":"\"Pause typing, then answer\"","chinese":"\"暂停输入，先回答\""},
         // 待翻译 · neutral
         {"original":"\"Argument must be a Buffer\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Started in the background\"","chinese":"","context":"neutral"},
+        {"original":"\"Started in the background\"","chinese":"\"已在后台启动\""},
         // 待翻译 · neutral
-        {"original":"\"The check was overloaded.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check was overloaded.\"","chinese":"\"检查服务过载。\""},
         // 待翻译 · neutral
-        {"original":"\"The folder doesn’t exist.\"","chinese":"","context":"neutral"},
+        {"original":"\"The folder doesn’t exist.\"","chinese":"\"文件夹不存在。\""},
         // 待翻译 · neutral
-        {"original":"\"Just create a sample file\"","chinese":"","context":"neutral"},
+        {"original":"\"Just create a sample file\"","chinese":"\"直接创建一个示例文件\""},
         // 待翻译 · neutral
-        {"original":"\"Picture too heavy to draw\"","chinese":"","context":"neutral"},
+        {"original":"\"Picture too heavy to draw\"","chinese":"\"图片过大，无法绘制\""},
         // 待翻译 · neutral
-        {"original":"\"Waiting for your plugins…\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for your plugins…\"","chinese":"\"等待你的插件…\""},
         // 待翻译 · neutral
-        {"original":"\"You can type at any time.\"","chinese":"","context":"neutral"},
+        {"original":"\"You can type at any time.\"","chinese":"\"你可以随时输入。\""},
         // 待翻译 · neutral
-        {"original":"\"Working in the background\"","chinese":"","context":"neutral"},
+        {"original":"\"Working in the background\"","chinese":"\"正在后台工作\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t load MCP servers\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t load MCP servers\"","chinese":"\"无法加载 MCP 服务器\""},
         // 待翻译 · neutral
-        {"original":"\"One browser is connected:\"","chinese":"","context":"neutral"},
+        {"original":"\"One browser is connected:\"","chinese":"\"已连接一个浏览器：\""},
         // 待翻译 · neutral
-        {"original":"\"Click to give that answer\"","chinese":"","context":"neutral"},
+        {"original":"\"Click to give that answer\"","chinese":"\"点击以选择该回答\""},
         // 待翻译 · neutral
         {"original":"\"Built-in, needs attention\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Uninstalling didn't work.\"","chinese":"","context":"neutral"},
+        {"original":"\"Uninstalling didn't work.\"","chinese":"\"卸载失败。\""},
         // 待翻译 · neutral
         {"original":"\"Answer the request first.\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Shell command interrupted\"","chinese":"","context":"neutral"},
+        {"original":"\"Shell command interrupted\"","chinese":"\"shell 命令已中断\""},
         // 待翻译 · neutral
         {"original":"\"M8 13.375L8 3M4 7L8 3L12 7\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Couldn't open this session\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't open this session\"","chinese":"\"无法打开此会话\""},
         // 待翻译 · neutral
         {"original":"\"[A-Za-z0-9%:_/.\\\\\\\\-]{1,300}\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Code rewind completed, but\"","chinese":"","context":"neutral"},
+        {"original":"\"Code rewind completed, but\"","chinese":"\"代码回退已完成，但\""},
         // 待翻译 · neutral
         {"original":"\"This bookmark couldn't be \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Remote Control is active ·\"","chinese":"","context":"neutral"},
+        {"original":"\"Remote Control is active ·\"","chinese":"\"远程控制已激活 ·\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t copy to clipboard\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t copy to clipboard\"","chinese":"\"无法复制到剪贴板\""},
         // 待翻译 · neutral
-        {"original":"\"Console messages retrieved\"","chinese":"","context":"neutral"},
+        {"original":"\"Console messages retrieved\"","chinese":"\"已获取控制台消息\""},
         // 待翻译 · neutral
-        {"original":"\"Network requests retrieved\"","chinese":"","context":"neutral"},
+        {"original":"\"Network requests retrieved\"","chinese":"\"已获取网络请求\""},
         // 待翻译 · neutral
-        {"original":"\"Resize side question panel\"","chinese":"","context":"neutral"},
+        {"original":"\"Resize side question panel\"","chinese":"\"调整侧边提问面板大小\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t enable the server\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t enable the server\"","chinese":"\"无法启用服务器\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t remove the server\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t remove the server\"","chinese":"\"无法移除服务器\""},
         // 待翻译 · neutral
-        {"original":"\"Run fewer sessions at once\"","chinese":"","context":"neutral"},
+        {"original":"\"Run fewer sessions at once\"","chinese":"\"减少同时运行的会话数\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn't send your request\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't send your request\"","chinese":"\"无法发送你的请求\""},
         // 待翻译 · neutral
-        {"original":"\"This source can't be used.\"","chinese":"","context":"neutral"},
+        {"original":"\"This source can't be used.\"","chinese":"\"此来源无法使用。\""},
         // 待翻译 · neutral
-        {"original":"\"Copy the error to see why.\"","chinese":"","context":"neutral"},
+        {"original":"\"Copy the error to see why.\"","chinese":"\"复制错误以查看原因。\""},
         // 待翻译 · neutral
         {"original":"\"M8 2.625L8 13M12 9L8 13L4 9\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2742,65 +2742,65 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"Opened the Artifact at http\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Claude Code couldn’t start.\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude Code couldn’t start.\"","chinese":"\"Claude Code 无法启动。\""},
         // 待翻译 · neutral
-        {"original":"\"Name for the spawned agent.\"","chinese":"","context":"neutral"},
+        {"original":"\"Name for the spawned agent.\"","chinese":"\"生成的 agent 的名称。\""},
         // 待翻译 · neutral
-        {"original":"\"Waiting for your permission\"","chinese":"","context":"neutral"},
+        {"original":"\"Waiting for your permission\"","chinese":"\"等待你的授权\""},
         // 待翻译 · neutral
         {"original":"\"Arabic Syriac Mongolian Nko\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"\\\\ No newline at end of file\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The check was rate limited.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check was rate limited.\"","chinese":"\"检查被限流。\""},
         // 待翻译 · neutral
-        {"original":"\"The file wasn’t read first.\"","chinese":"","context":"neutral"},
+        {"original":"\"The file wasn’t read first.\"","chinese":"\"尚未读取该文件。\""},
         // 待翻译 · neutral
         {"original":"\"[Artifact types not listed:\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"What are you starting with?\"","chinese":"","context":"neutral"},
+        {"original":"\"What are you starting with?\"","chinese":"\"你想从什么开始？\""},
         // 待翻译 · neutral
         {"original":"\"AWS|GOOGLE|GCP|GCLOUD|AZURE\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t disable the server\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t disable the server\"","chinese":"\"无法停用服务器\""},
         // 待翻译 · neutral
         {"original":"\"Remote Control server mount\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"See what fills your context\"","chinese":"","context":"neutral"},
+        {"original":"\"See what fills your context\"","chinese":"\"查看上下文的占用情况\""},
         // 待翻译 · neutral
-        {"original":"\"You’re out of usage credits\"","chinese":"","context":"neutral"},
+        {"original":"\"You’re out of usage credits\"","chinese":"\"你的用量额度已用完\""},
         // 待翻译 · neutral
-        {"original":"\"Click to open the agent map\"","chinese":"","context":"neutral"},
+        {"original":"\"Click to open the agent map\"","chinese":"\"点击打开 Agent 映射\""},
         // 待翻译 · neutral
-        {"original":"\"Continue without refreshing\"","chinese":"","context":"neutral"},
+        {"original":"\"Continue without refreshing\"","chinese":"\"不刷新继续\""},
         // 待翻译 · neutral
-        {"original":"\"Checking installed plugins…\"","chinese":"","context":"neutral"},
+        {"original":"\"Checking installed plugins…\"","chinese":"\"正在检查已安装的插件…\""},
         // 待翻译 · neutral
-        {"original":"\"Turning it on and updating…\"","chinese":"","context":"neutral"},
+        {"original":"\"Turning it on and updating…\"","chinese":"\"正在开启并更新…\""},
         // 待翻译 · neutral
-        {"original":"\"Refreshing the marketplace…\"","chinese":"","context":"neutral"},
+        {"original":"\"Refreshing the marketplace…\"","chinese":"\"正在刷新市场…\""},
         // 待翻译 · neutral
-        {"original":"\"Set in the skill's own file\"","chinese":"","context":"neutral"},
+        {"original":"\"Set in the skill's own file\"","chinese":"\"在技能自己的文件中设置\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn't switch to plan mode\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn't switch to plan mode\"","chinese":"\"无法切换到规划模式\""},
         // 待翻译 · neutral
-        {"original":"\"This bookmark can't be saved\"","chinese":"","context":"neutral"},
+        {"original":"\"This bookmark can't be saved\"","chinese":"\"无法保存此书签\""},
         // 待翻译 · neutral
         {"original":"\"[Request interrupted by user\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"ErrorId : NativeCommandError\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"No assistant message to copy\"","chinese":"","context":"neutral"},
+        {"original":"\"No assistant message to copy\"","chinese":"\"没有可复制的回复\""},
         // 待翻译 · neutral
-        {"original":"\"Diagnostics: VSCode Problems\"","chinese":"","context":"neutral"},
+        {"original":"\"Diagnostics: VSCode Problems\"","chinese":"\"诊断：VS Code 问题面板\""},
         // 待翻译 · neutral
-        {"original":"\"Compact before you step away\"","chinese":"","context":"neutral"},
+        {"original":"\"Compact before you step away\"","chinese":"\"离开前先压缩上下文\""},
         // 待翻译 · neutral
-        {"original":"\"Save workflows for big tasks\"","chinese":"","context":"neutral"},
+        {"original":"\"Save workflows for big tasks\"","chinese":"\"大型任务请保存工作流\""},
         // 待翻译 · neutral
-        {"original":"\"Ask an admin if you need it.\"","chinese":"","context":"neutral"},
+        {"original":"\"Ask an admin if you need it.\"","chinese":"\"如有需要请联系管理员。\""},
         // 待翻译 · neutral
-        {"original":"\"Copy the error to see which.\"","chinese":"","context":"neutral"},
+        {"original":"\"Copy the error to see which.\"","chinese":"\"复制错误可查看是哪一项。\""},
         // 待翻译 · neutral
         {"original":"\"M10 16.375L10 4M5 9L10 4L15 9\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2810,97 +2810,97 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"[Request interrupted by user]\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Terminal command error output\"","chinese":"","context":"neutral"},
+        {"original":"\"Terminal command error output\"","chinese":"\"终端命令错误输出\""},
         // 待翻译 · neutral
-        {"original":"\"Removed 1 invisible character\"","chinese":"","context":"neutral"},
+        {"original":"\"Removed 1 invisible character\"","chinese":"\"已移除 1 个不可见字符\""},
         // 待翻译 · neutral
         {"original":"`Couldn't save \"Always deliver`","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The check had a server error.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check had a server error.\"","chinese":"\"检查服务出错。\""},
         // 待翻译 · neutral
-        {"original":"\"This is a folder, not a file.\"","chinese":"","context":"neutral"},
+        {"original":"\"This is a folder, not a file.\"","chinese":"\"这是一个文件夹，不是文件。\""},
         // 待翻译 · neutral
-        {"original":"\"There is nothing to fork yet.\"","chinese":"","context":"neutral"},
+        {"original":"\"There is nothing to fork yet.\"","chinese":"\"还没有可复刻的内容。\""},
         // 待翻译 · neutral
-        {"original":"\"Diagnostics: VS Code problems\"","chinese":"","context":"neutral"},
+        {"original":"\"Diagnostics: VS Code problems\"","chinese":"\"诊断：VS Code 问题面板\""},
         // 待翻译 · neutral
-        {"original":"\"So far, how have you used AI?\"","chinese":"","context":"neutral"},
+        {"original":"\"So far, how have you used AI?\"","chinese":"\"到目前为止你如何使用 AI？\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t clear authentication\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t clear authentication\"","chinese":"\"无法清除认证信息\""},
         // 待翻译 · neutral
-        {"original":"\"Key ignored. History is open.\"","chinese":"","context":"neutral"},
+        {"original":"\"Key ignored. History is open.\"","chinese":"\"按键已忽略。历史面板处于打开状态。\""},
         // 待翻译 · neutral
-        {"original":"\"The sign-in did not complete.\"","chinese":"","context":"neutral"},
+        {"original":"\"The sign-in did not complete.\"","chinese":"\"登录未完成。\""},
         // 待翻译 · neutral
-        {"original":"\"Not saved in a settings file.\"","chinese":"","context":"neutral"},
+        {"original":"\"Not saved in a settings file.\"","chinese":"\"未保存到设置文件。\""},
         // 待翻译 · neutral
-        {"original":"\"Connecting to claude.ai/code…\"","chinese":"","context":"neutral"},
+        {"original":"\"Connecting to claude.ai/code…\"","chinese":"\"正在连接 claude.ai/code…\""},
         // 待翻译 · neutral
         {"original":"\"Couldn't send your request · \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"After editing, restart Claude\"","chinese":"","context":"neutral"},
+        {"original":"\"After editing, restart Claude\"","chinese":"\"编辑后需重启 Claude\""},
         // 待翻译 · neutral
         {"original":"\"M4.625 5.625L9 10L4.625 14.375\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"Created a new Artifact at http\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Buy usage credits on claude.ai\"","chinese":"","context":"neutral"},
+        {"original":"\"Buy usage credits on claude.ai\"","chinese":"\"在 claude.ai 购买用量额度\""},
         // 待翻译 · neutral
-        {"original":"\"Tool permission request failed\"","chinese":"","context":"neutral"},
+        {"original":"\"Tool permission request failed\"","chinese":"\"工具权限请求失败\""},
         // 待翻译 · neutral
-        {"original":"\"The coordinator sent a message\"","chinese":"","context":"neutral"},
+        {"original":"\"The coordinator sent a message\"","chinese":"\"协调者发来一条消息\""},
         // 待翻译 · neutral
-        {"original":"\"Cloud gateway session expired.\"","chinese":"","context":"neutral"},
+        {"original":"\"Cloud gateway session expired.\"","chinese":"\"云端网关会话已过期。\""},
         // 待翻译 · neutral
         {"original":"\"Expected `Fragment` in options\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The URL must be of scheme file\"","chinese":"","context":"neutral"},
+        {"original":"\"The URL must be of scheme file\"","chinese":"\"URL 必须是 file 协议\""},
         // 待翻译 · neutral
         {"original":"\"Failed to load math rendering:\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The check lost its connection.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check lost its connection.\"","chinese":"\"检查失去连接。\""},
         // 待翻译 · neutral
-        {"original":"\"Session ended before an answer\"","chinese":"","context":"neutral"},
+        {"original":"\"Session ended before an answer\"","chinese":"\"会话在回答前已结束\""},
         // 待翻译 · neutral
-        {"original":"\"Couldn’t submit the OAuth code\"","chinese":"","context":"neutral"},
+        {"original":"\"Couldn’t submit the OAuth code\"","chinese":"\"无法提交 OAuth 验证码\""},
         // 待翻译 · neutral
-        {"original":"\"Running UserPromptSubmit hooks\"","chinese":"","context":"neutral"},
+        {"original":"\"Running UserPromptSubmit hooks\"","chinese":"\"正在运行 UserPromptSubmit 钩子\""},
         // 待翻译 · neutral
         {"original":"\"I don’t have code for this yet\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Save max effort for hard tasks\"","chinese":"","context":"neutral"},
+        {"original":"\"Save max effort for hard tasks\"","chinese":"\"把最高投入留给困难任务\""},
         // 待翻译 · neutral
-        {"original":"\"Part of it may not be running.\"","chinese":"","context":"neutral"},
+        {"original":"\"Part of it may not be running.\"","chinese":"\"部分内容可能未在运行。\""},
         // 待翻译 · neutral
-        {"original":"\"This marketplace wasn't added.\"","chinese":"","context":"neutral"},
+        {"original":"\"This marketplace wasn't added.\"","chinese":"\"此市场未被添加。\""},
         // 待翻译 · neutral
-        {"original":"\"Your organization provides it.\"","chinese":"","context":"neutral"},
+        {"original":"\"Your organization provides it.\"","chinese":"\"由你的组织提供。\""},
         // 待翻译 · neutral
-        {"original":"\"Open Claude in Chrome settings\"","chinese":"","context":"neutral"},
+        {"original":"\"Open Claude in Chrome settings\"","chinese":"\"打开 Chrome 中的 Claude 设置\""},
         // 待翻译 · neutral
-        {"original":"\"Open in another VS Code window\"","chinese":"","context":"neutral"},
+        {"original":"\"Open in another VS Code window\"","chinese":"\"在另一个 VS Code 窗口中打开\""},
         // 待翻译 · neutral
-        {"original":"\"Open in another Claude process\"","chinese":"","context":"neutral"},
+        {"original":"\"Open in another Claude process\"","chinese":"\"在另一个 Claude 进程中打开\""},
         // 待翻译 · neutral
         {"original":"\"M5.25 8.25L7.25 10.5L10.75 5.75\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"First argument must be a string\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Base directory for this skill: \"","chinese":"","context":"neutral"},
+        {"original":"\"Base directory for this skill: \"","chinese":"\"此技能的基目录：\""},
         // 待翻译 · neutral
-        {"original":"\"The check had no usable answer.\"","chinese":"","context":"neutral"},
+        {"original":"\"The check had no usable answer.\"","chinese":"\"检查没有可用结果。\""},
         // 待翻译 · neutral
-        {"original":"\"Creates the file or empties it.\"","chinese":"","context":"neutral"},
+        {"original":"\"Creates the file or empties it.\"","chinese":"\"创建文件或清空内容。\""},
         // 待翻译 · neutral
         {"original":"\"Running UserPromptSubmit hooks.\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Copying once the reply finishes\"","chinese":"","context":"neutral"},
+        {"original":"\"Copying once the reply finishes\"","chinese":"\"回复完成后即复制\""},
         // 待翻译 · neutral
-        {"original":"\"Include the coding instructions\"","chinese":"","context":"neutral"},
+        {"original":"\"Include the coding instructions\"","chinese":"\"包含编码指令\""},
         // 待翻译 · neutral
-        {"original":"\"Managed by enterprise settings.\"","chinese":"","context":"neutral"},
+        {"original":"\"Managed by enterprise settings.\"","chinese":"\"由企业设置管理。\""},
         // 待翻译 · neutral
-        {"original":"\"Copying didn't work. Try again.\"","chinese":"","context":"neutral"},
+        {"original":"\"Copying didn't work. Try again.\"","chinese":"\"复制失败，请重试。\""},
         // 待翻译 · neutral
         {"original":"\"Read an index that holds nothing\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2910,31 +2910,31 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"The user doesn't want to proceed\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Invalid data URL format for file\"","chinese":"","context":"neutral"},
+        {"original":"\"Invalid data URL format for file\"","chinese":"\"文件的 data URL 格式无效\""},
         // 待翻译 · neutral
-        {"original":"\"Always deliver was not turned on\"","chinese":"","context":"neutral"},
+        {"original":"\"Always deliver was not turned on\"","chinese":"\"“始终送达”未开启\""},
         // 待翻译 · neutral
-        {"original":"\"✗ Sandbox settings not changed: \"","chinese":"","context":"neutral"},
+        {"original":"\"✗ Sandbox settings not changed: \"","chinese":"\"✗ 沙盒设置未更改：\""},
         // 待翻译 · neutral
-        {"original":"\"The call had invalid parameters.\"","chinese":"","context":"neutral"},
+        {"original":"\"The call had invalid parameters.\"","chinese":"\"调用参数无效。\""},
         // 待翻译 · neutral
-        {"original":"\"Claude is asking you a question.\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude is asking you a question.\"","chinese":"\"Claude 正在向你提问。\""},
         // 待翻译 · neutral
-        {"original":"\"Write a test for a recent change\"","chinese":"","context":"neutral"},
+        {"original":"\"Write a test for a recent change\"","chinese":"\"为近期的更改写一个测试\""},
         // 待翻译 · neutral
-        {"original":"\"Picture not shown in this editor\"","chinese":"","context":"neutral"},
+        {"original":"\"Picture not shown in this editor\"","chinese":"\"此编辑器不显示图片\""},
         // 待翻译 · neutral
-        {"original":"\"Press Up or Down first, or click\"","chinese":"","context":"neutral"},
+        {"original":"\"Press Up or Down first, or click\"","chinese":"\"先按上/下方向键，或点击\""},
         // 待翻译 · neutral
-        {"original":"\"Design-system access authorized.\"","chinese":"","context":"neutral"},
+        {"original":"\"Design-system access authorized.\"","chinese":"\"设计系统访问已授权。\""},
         // 待翻译 · neutral
-        {"original":"\"Hide until you reload the window\"","chinese":"","context":"neutral"},
+        {"original":"\"Hide until you reload the window\"","chinese":"\"重载窗口前保持隐藏\""},
         // 待翻译 · neutral
-        {"original":"\"Claude Code couldn't be started.\"","chinese":"","context":"neutral"},
+        {"original":"\"Claude Code couldn't be started.\"","chinese":"\"无法启动 Claude Code。\""},
         // 待翻译 · neutral
-        {"original":"\"This plugin couldn't be updated.\"","chinese":"","context":"neutral"},
+        {"original":"\"This plugin couldn't be updated.\"","chinese":"\"无法更新此插件。\""},
         // 待翻译 · neutral
-        {"original":"\"Failed to get initial selection:\"","chinese":"","context":"neutral"},
+        {"original":"\"Failed to get initial selection:\"","chinese":"\"获取初始选区失败：\""},
         // 待翻译 · neutral
         {"original":"\"M2.12 12.62L2.12 9.625L5.12 9.625\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2942,31 +2942,31 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"M3.625 10L8.5 15.375L16.375 4.625\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"'Answering your earlier question \"'","chinese":"","context":"neutral"},
+        {"original":"'Answering your earlier question \"'","chinese":"\"正在回答你之前的问题 \\\"\""},
         // 待翻译 · neutral
-        {"original":"\"Answering your earlier questions:\"","chinese":"","context":"neutral"},
+        {"original":"\"Answering your earlier questions:\"","chinese":"\"正在回答你之前的问题：\""},
         // 待翻译 · neutral
-        {"original":"\"Message moved to the message box.\"","chinese":"","context":"neutral"},
+        {"original":"\"Message moved to the message box.\"","chinese":"\"消息已移入输入框。\""},
         // 待翻译 · neutral
-        {"original":"\"Cloud session couldn't switch to \"","chinese":"","context":"neutral"},
+        {"original":"\"Cloud session couldn't switch to \"","chinese":"\"云端会话无法切换到 \""},
         // 待翻译 · neutral
-        {"original":"\"Usage limit reached · wrapping up\"","chinese":"","context":"neutral"},
+        {"original":"\"Usage limit reached · wrapping up\"","chinese":"\"用量已达上限 · 正在收尾\""},
         // 待翻译 · neutral
-        {"original":"\"Update or create a helpful README\"","chinese":"","context":"neutral"},
+        {"original":"\"Update or create a helpful README\"","chinese":"\"更新或创建实用的 README\""},
         // 待翻译 · neutral
-        {"original":"\"Choose one to work on with Claude\"","chinese":"","context":"neutral"},
+        {"original":"\"Choose one to work on with Claude\"","chinese":"\"选择一个与 Claude 一起处理\""},
         // 待翻译 · neutral
         {"original":"\"\\\\[REDACTED\\\\]\\\\.(eyJ[\\\\w-]+\\\\.[\\\\w-]+)\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Tap ignored. Tap elsewhere first.\"","chinese":"","context":"neutral"},
+        {"original":"\"Tap ignored. Tap elsewhere first.\"","chinese":"\"点击已忽略。请先点击其他位置。\""},
         // 待翻译 · neutral
-        {"original":"\"Start fresh when you switch tasks\"","chinese":"","context":"neutral"},
+        {"original":"\"Start fresh when you switch tasks\"","chinese":"\"切换任务时从头开始\""},
         // 待翻译 · neutral
-        {"original":"\"Saving the options took too long.\"","chinese":"","context":"neutral"},
+        {"original":"\"Saving the options took too long.\"","chinese":"\"保存选项耗时过长。\""},
         // 待翻译 · neutral
-        {"original":"\"Its plugin.json isn't valid JSON.\"","chinese":"","context":"neutral"},
+        {"original":"\"Its plugin.json isn't valid JSON.\"","chinese":"\"其 plugin.json 不是有效的 JSON。\""},
         // 待翻译 · neutral
-        {"original":"\"See the notice in the chat first.\"","chinese":"","context":"neutral"},
+        {"original":"\"See the notice in the chat first.\"","chinese":"\"请先查看聊天中的提示。\""},
         // 待翻译 · neutral
         {"original":"\"M8 2.625L8 13.375M2.625 8L13.375 8\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2976,19 +2976,19 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"M8 11.25V8M6.5 9.25 8 7.75l1.5 1.5\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Creates the file or overwrites it.\"","chinese":"","context":"neutral"},
+        {"original":"\"Creates the file or overwrites it.\"","chinese":"\"创建文件或覆盖现有内容。\""},
         // 待翻译 · neutral
-        {"original":"\"The old and new text are the same.\"","chinese":"","context":"neutral"},
+        {"original":"\"The old and new text are the same.\"","chinese":"\"新旧文本完全相同。\""},
         // 待翻译 · neutral
-        {"original":"\"Something went wrong while saving.\"","chinese":"","context":"neutral"},
+        {"original":"\"Something went wrong while saving.\"","chinese":"\"保存时出现问题。\""},
         // 待翻译 · neutral
-        {"original":"\"This plugin can't be updated here.\"","chinese":"","context":"neutral"},
+        {"original":"\"This plugin can't be updated here.\"","chinese":"\"无法在此处更新此插件。\""},
         // 待翻译 · neutral
-        {"original":"\"None of its plugins are installed.\"","chinese":"","context":"neutral"},
+        {"original":"\"None of its plugins are installed.\"","chinese":"\"其依赖的插件均未安装。\""},
         // 待翻译 · neutral
-        {"original":"\"Loading the options took too long.\"","chinese":"","context":"neutral"},
+        {"original":"\"Loading the options took too long.\"","chinese":"\"加载选项耗时过长。\""},
         // 待翻译 · neutral
-        {"original":"\"Failed to create the boot session:\"","chinese":"","context":"neutral"},
+        {"original":"\"Failed to create the boot session:\"","chinese":"\"创建启动会话失败：\""},
         // 待翻译 · neutral
         {"original":"\"M13.88 3.38L13.88 6.375L10.88 6.375\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
@@ -2996,23 +2996,23 @@ module.exports = {
         // 待翻译 · neutral
         {"original":"\"M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"Not signed in to the Cloud gateway.\"","chinese":"","context":"neutral"},
+        {"original":"\"Not signed in to the Cloud gateway.\"","chinese":"\"未登录云端网关。\""},
         // 待翻译 · neutral
-        {"original":"\"Signed in. Send your message again.\"","chinese":"","context":"neutral"},
+        {"original":"\"Signed in. Send your message again.\"","chinese":"\"已登录。请重新发送你的消息。\""},
         // 待翻译 · neutral
         {"original":"\"Your questions have been answered: \"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
-        {"original":"\"The file changed since it was read.\"","chinese":"","context":"neutral"},
+        {"original":"\"The file changed since it was read.\"","chinese":"\"文件在上次读取后已被修改。\""},
         // 待翻译 · neutral
-        {"original":"\"Click to change where this is saved\"","chinese":"","context":"neutral"},
+        {"original":"\"Click to change where this is saved\"","chinese":"\"点击更改保存位置\""},
         // 待翻译 · neutral
-        {"original":"\"Ask for narrower reads and searches\"","chinese":"","context":"neutral"},
+        {"original":"\"Ask for narrower reads and searches\"","chinese":"\"请缩小读取和搜索范围\""},
         // 待翻译 · neutral
-        {"original":"\"You’ve hit your monthly spend limit\"","chinese":"","context":"neutral"},
+        {"original":"\"You’ve hit your monthly spend limit\"","chinese":"\"已达到你的月度消费上限\""},
         // 待翻译 · neutral
-        {"original":"\"Something went wrong while loading.\"","chinese":"","context":"neutral"},
+        {"original":"\"Something went wrong while loading.\"","chinese":"\"加载时出现问题。\""},
         // 待翻译 · neutral
-        {"original":"\"Failed to parse initial auth status\"","chinese":"","context":"neutral"},
+        {"original":"\"Failed to parse initial auth status\"","chinese":"\"解析初始登录状态失败\""},
         // 待翻译 · neutral
         {"original":"\"M16.88 4.375L16.88 8.375L12.88 8.375\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
