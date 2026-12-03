@@ -149,6 +149,12 @@ function hasMeaningfulStatic(texts) {
     return true;
 }
 
+// ---------- 噪声值排除（对所有候选生效，含显示锚点命中的） ----------
+// 噪声形态与跳过类别的判定规则在 scripts/noise-rules.js，
+// 与 check-residual.js（残留扫描）共享同一份定义（单一事实来源）。
+
+const { isNoiseText, isSkipCategory } = require('./noise-rules');
+
 // ---------- 语序风险分级 ----------
 //
 // 不是每条动态正则都有语序问题。按可静态计算的信号分三档：
@@ -366,6 +372,7 @@ class Extractor {
         if (this.captured.has(node)) return;
         this.captured.add(node);
         const value = node.value;
+        if (isNoiseText(value) || isSkipCategory(value)) return;
         const context = ctx.display ? `prop:${ctx.prop}` : isProseLike(value) ? 'neutral' : null;
         if (!context) return;
         this.static.push({
@@ -387,6 +394,7 @@ class Extractor {
         if (exprs.length === 0) {
             // 无占位符，按静态处理
             const value = quasis.map((q) => q.cooked).join('');
+            if (isNoiseText(value) || isSkipCategory(value)) return;
             const context = ctx.display ? `prop:${ctx.prop}` : isProseLike(value) ? 'neutral' : null;
             if (!context) return;
             this.static.push({ original: '`' + quasis.map((q) => q.raw).join('') + '`', value, chinese: '', context, span: [node.span.start, node.span.end] });
@@ -580,6 +588,17 @@ function todayStr(offsetDays = 0) {
 }
 
 /** 加载现有目录（JS 模块，由本脚本生成并随仓库维护） */
+function stripQuotes(s) {
+    return s.length >= 2 && (['"', "'", '`'].includes(s[0]) && s[0] === s[s.length - 1])
+        ? s.slice(1, -1)
+        : s;
+}
+
+/** ${xxx} 归一化：minifier 每版都改变量名，比对前统一成 ${}（与 check-residual 同规则） */
+function normalizePlaceholders(s) {
+    return s.replace(/\$\{[^{}]*\}/g, '${}');
+}
+
 function loadExistingCatalog(catalogPath) {
     if (fs.existsSync(catalogPath)) {
         const absPath = path.resolve(catalogPath);
@@ -655,7 +674,7 @@ function renderRule(rule, comments) {
 }
 
 /** 渲染整个 built-in.js（注释是数据的投影） */
-function renderCatalog({ existing, active, deprecated, drafts, version, bundleVersion }) {
+function renderCatalog({ existing, active, deprecated, drafts, scanIgnore, version, bundleVersion }) {
     const total = active.length + deprecated.length + drafts.length;
     const L = [];
     L.push(`/*!`);
@@ -664,7 +683,7 @@ function renderCatalog({ existing, active, deprecated, drafts, version, bundleVe
     L.push(` * 但 chinese 字段的人工填写会被保留，请放心编辑翻译内容。`);
     L.push(` *`);
     L.push(` * 提取来源: Claude Code ${bundleVersion} webview/index.js（AST 语义锚点提取）`);
-    L.push(` * 目录版本: ${version}    规则总数: ${total}`);
+    L.push(` * 目录版本: ${version}    规则总数: ${total}    刻意不翻(scanIgnore): ${scanIgnore.length}`);
     L.push(` *   生效: ${active.length}    保留期(未命中): ${deprecated.length}    待翻译: ${drafts.length}`);
     L.push(` *`);
     L.push(` * 生命周期说明：`);
@@ -672,11 +691,16 @@ function renderCatalog({ existing, active, deprecated, drafts, version, bundleVe
     L.push(` *     到期自动移除并写入 scripts/out/expired.json 审计清单。`);
     L.push(` *   - 保留期内旧版本 Claude Code 仍可命中这些规则，不会因升级汉化包而漏翻。`);
     L.push(` *   - 若原文在到期前重新出现，规则自动回到"生效"区。`);
+    L.push(` *   - scanIgnore 为判读过决定不翻的条目（标识符/键码/模型指令/库错误等），`);
+    L.push(` *     残留扫描会过滤它们；日后要翻译某条，直接在 translations 添加规则即可。`);
     L.push(` */`);
     L.push(`module.exports = {`);
     L.push(`    version: ${JSON.stringify(version)},`);
     L.push(`    description: ${JSON.stringify(existing.description || '')},`);
     L.push(`    updatedAt: ${JSON.stringify(todayStr())},`);
+    L.push(`    scanIgnore: [`);
+    for (const s of scanIgnore) L.push(`        ${JSON.stringify(s)},`);
+    L.push(`    ],`);
     L.push(`    translations: [`);
 
     L.push(`        // ================= 生效规则（${active.length} 条） =================`);
@@ -852,6 +876,27 @@ function main() {
         }
     }
 
+    // 清理：历史草稿中的噪声值与模型指令/库内部错误类目——
+    // 提取器已不会再次产生它们，存量为一次性清理移除
+    const beforeCleanup = merged.drafts.length;
+    merged.drafts = merged.drafts.filter((r) => {
+        const v = stripQuotes(r.original);
+        return !isNoiseText(v) && !isSkipCategory(v);
+    });
+    const cleanedDrafts = beforeCleanup - merged.drafts.length;
+
+    // scanIgnore 分诊：清理后仍无译文的草稿 = 判读过决定不翻的条目
+    // （属性名标识符、技术短词、剩余模型指令等）→ 移入 scanIgnore 字段，
+    // 供残留扫描过滤；日后如需翻译其中某条，直接在 translations 加规则即可。
+    merged.scanIgnore = [
+        ...new Set([
+            ...(existing.scanIgnore || []).map(normalizePlaceholders),
+            ...merged.drafts.map((r) => normalizePlaceholders(stripQuotes(r.original)).trim()),
+        ]),
+    ];
+    const scanIgnored = merged.drafts.length;
+    merged.drafts = [];
+
     // 过期条目审计清单
     if (merged.expired.length > 0) {
         fs.mkdirSync(args.outDir, { recursive: true });
@@ -866,6 +911,7 @@ function main() {
         active: merged.active,
         deprecated: merged.deprecated,
         drafts: merged.drafts,
+        scanIgnore: merged.scanIgnore,
         version: existing.version || '1.0.0',
         bundleVersion: version,
     });
@@ -891,6 +937,8 @@ function main() {
     console.log(`  未命中:        ${newlyDeprecated} 条本次进入保留期（保留期共 ${merged.deprecated.length} 条，${args.retentionDays} 天后到期移除）`);
     console.log(`  过期移除:      ${merged.expired.length} 条${merged.expired.length ? `（审计清单: ${path.join(args.outDir, 'expired.json')}）` : ''}`);
     console.log(`  待翻译草稿:    ${merged.drafts.length} 条累计`);
+    console.log(`  scanIgnore:    ${merged.scanIgnore.length} 条（判读过决定不翻，残留扫描自动过滤）`);
+    if (cleanedDrafts > 0) console.log(`  噪声清理:      ${cleanedDrafts} 条草稿移除（SVG/CSS 哈希/标识符/模型指令/库错误等，提取器已源头排除）`);
     console.log(`\n输出: ${outPath}`);
     console.log(`      ${args.catalog}`);
 }

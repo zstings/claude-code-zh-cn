@@ -24,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { parseSync } = require('@swc/core');
+const { isNoiseText, isSkipCategory, normalizePlaceholders } = require('./noise-rules');
 
 // ---------- CLI ----------
 
@@ -99,14 +100,10 @@ function applyCatalog(src, rules) {
 
 // ---------- 残留文案判定 ----------
 
-/** ${xxx} 归一化：minifier 每版都改变量名，比对前统一成 ${} */
-function normalizePlaceholders(s) {
-    return s.replace(/\$\{[^{}]*\}/g, '${}');
-}
-
 /**
  * 残留候选：形似"给人看的英文"的字符串。
- * 已翻译的含中日韩字符，天然排除；再滤掉标识符/路径/代码形态。
+ * 已翻译的含中日韩字符，天然排除；再滤掉标识符/路径/代码形态，
+ * 以及噪声/跳过类别（与提取器共用 noise-rules.js 的同一套判定）。
  */
 function isResidualText(s) {
     if (typeof s !== 'string') return false;
@@ -194,6 +191,7 @@ function main() {
         if (!t || seen.has(t)) return;
         seen.add(t);
         if (!isResidualText(t)) return;
+        if (isNoiseText(t) || isSkipCategory(t)) return;
         residuals.push(t);
     }
     scan(ast);
