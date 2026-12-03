@@ -125,6 +125,12 @@ const UI_CALLS = new Set([
 /** IPC 函数：其参数子树中的字符串一律是协议值，绝不翻译 */
 const IPC_CALLS = new Set(['sendRequest', 'postMessage']);
 
+/** 结构性属性：id/class 等纯标识用途，值永远不是文案，整棵子树直接跳过 */
+const CODE_PROPS = new Set([
+    'id', 'class', 'className', 'key', 'ref', 'style',
+    'testId', 'testid', 'data-testid', 'data-test-id',
+]);
+
 /** 比较运算符：两侧的字符串是逻辑值，不翻译 */
 const CMP_OPS = new Set(['==', '===', '!=', '!==', '<', '>', '<=', '>=', 'in', 'instanceof']);
 
@@ -250,6 +256,11 @@ class Extractor {
                 // key 位置是代码；value 若挂在 UI 属性下则继承显示上下文
                 this.markCode(node.key);
                 const keyName = node.key && (node.key.value ?? node.key.name);
+                if (CODE_PROPS.has(keyName)) {
+                    // id/class 等结构性属性：值整棵子树跳过，永不作为文案候选
+                    this.markSubtreeCode(node.value);
+                    return;
+                }
                 const childCtx = UI_PROPS.has(keyName) ? { display: true, prop: keyName } : ctx;
                 this.walk(node.key, node, { code: true });
                 this.walk(node.value, node, childCtx);
