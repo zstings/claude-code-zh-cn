@@ -161,7 +161,8 @@
     "pretest": "pnpm run lint",
     "test": "vscode-test",
     "build": "pnpm vsce package --no-dependencies",
-    "extract": "node scripts/extract-ast.js"
+    "extract": "node scripts/extract-ast.js",
+    "check": "node scripts/check-residual.js"
   },
   "devDependencies": {
     "@swc/core": "^1.16.22",
