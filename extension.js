@@ -106,8 +106,47 @@ async function activate(context) {
  * @param {boolean} forceReapply - 强制重新汉化（重新加载命令使用）
  */
 async function applyTranslation(locator, translator, backup, config, silent = false, forceReapply = false) {
+    let result;
     try {
+        // 进度通知在回调返回后立即关闭；成功/失败提示在进度结束后再弹出，
+        // 避免对话框 await 用户点击期间进度通知一直滞留
+        result = await vscode.window.withProgress(
+            {
+                location: vscode.ProgressLocation.Notification,
+                title: 'Claude Code 汉化',
+                cancellable: false,
+            },
+            async (progress) => {
+                const report = (message, increment) => {
+                    progress.report({ message, increment });
+                    console.log('[汉化进度]', message);
+                };
+                return applyTranslationInner(locator, translator, backup, config, silent, forceReapply, report);
+            }
+        );
+    } catch (error) {
+        vscode.window.showErrorMessage(
+            `汉化应用失败：${error.message}`
+        );
+        console.error(error);
+        return;
+    }
+
+    // 通知用户（进度已结束）
+    if (result && config.get('showNotifications') && !silent) {
+        const choice = await vscode.window.showInformationMessage(
+            '汉化应用成功！需要重新打开新的聊天窗口或者重新加载窗口以生效。',
+            '立即重新加载', '稍后'
+        );
+        if (choice === '立即重新加载') {
+            vscode.commands.executeCommand('workbench.action.reloadWindow');
+        }
+    }
+}
+
+async function applyTranslationInner(locator, translator, backup, config, silent, forceReapply, report) {
         // 定位 Claude Code 扩展
+        report('正在定位 Claude Code 扩展…');
         const claudePath = await locator.findClaudeCodeExtension();
         if (!claudePath) {
             vscode.window.showErrorMessage(
@@ -117,6 +156,7 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
         }
 
         // 找到 webview 文件
+        report('正在读取 webview 文件…');
         const mainFilePath = locator.findMainFile(claudePath);
         if (!mainFilePath) {
             vscode.window.showErrorMessage(
@@ -138,12 +178,14 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
             if (forceReapply) {
                 // 强制重新汉化：先还原备份，再重新汉化
                 console.log('强制重新汉化：先还原备份');
+                report('正在还原备份…');
                 await backup.restoreBackup(mainFilePath);
             }
         }
 
         // 创建备份（如果没有现有备份）
         if (config.get('createBackup') && !hasExistingBackup) {
+            report('正在创建备份…');
             const backupCreated = await backup.createBackup(mainFilePath);
             if (!backupCreated) {
                 const choice = await vscode.window.showWarningMessage(
@@ -157,15 +199,18 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
         // 读取文件内容
         let content = fs.readFileSync(mainFilePath, 'utf8');
 
-        // 应用三阶段汉化
-        content = await translator.translate(content);
+        // 应用三阶段汉化（onProgress 细粒度上报：每 150 条规则一次）
+        report('正在应用翻译规则…');
+        content = await translator.translate(content, (message) => report(message));
 
         // 写入文件（原子写入：临时文件 + rename，防止中途失败导致文件损坏）
+        report('正在写入 webview 文件…');
         atomicWriteSync(mainFilePath, content);
 
         // 翻译 package.json 中的设置面板文本
         const packageJsonPath = locator.findPackageJson(claudePath);
         if (packageJsonPath) {
+            report('正在翻译设置面板…');
             const hasPkgBackup = backup.hasBackup(packageJsonPath);
             if (forceReapply && hasPkgBackup) {
                 await backup.restoreBackup(packageJsonPath);
@@ -179,23 +224,8 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
             console.log('package.json 汉化完成');
         }
 
-        // 通知用户
-        if (config.get('showNotifications') && !silent) {
-            const choice = await vscode.window.showInformationMessage(
-                '汉化应用成功！需要重新打开新的聊天窗口或者重新加载窗口以生效。',
-                '立即重新加载', '稍后'
-            );
-            if (choice === '立即重新加载') {
-                vscode.commands.executeCommand('workbench.action.reloadWindow');
-            }
-        }
-    } catch (error) {
-        vscode.window.showErrorMessage(
-            `汉化应用失败：${error.message}`
-        );
-        console.error(error);
+        return true;
     }
-}
 
 /**
  * 还原原版
