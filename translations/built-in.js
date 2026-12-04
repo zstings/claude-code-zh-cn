@@ -4,8 +4,8 @@
  * 但 chinese 字段的人工填写会被保留，请放心编辑翻译内容。
  *
  * 提取来源: Claude Code 2.1.335 webview/index.js（AST 语义锚点提取）
- * 目录版本: 1.0.0    规则总数: 1660
- *   生效: 1351    保留期(未命中): 169    待翻译: 140
+ * 目录版本: 1.0.0    规则总数: 1668
+ *   生效: 1360    保留期(未命中): 169    待翻译: 139
  *
  * 生命周期说明：
  *   - 规则在扫描中未命中时进入"保留期"（默认 30 天），注释中标注标记日期与到期日期；
@@ -18,7 +18,14 @@ module.exports = {
     description: "Claude Code 内置汉化规则",
     updatedAt: "2026-12-04",
     translations: [
-        // ================= 生效规则（1351 条） =================
+        // ================= 生效规则（1360 条） =================
+        {"original":"`\\$\\{([^}]+)\\} input, \\$\\{([^}]+)\\} output, \\$\\{([^}]+)\\} cache read, \\$\\{([^}]+)\\} cache write`","chinese":"`$1 输入，$2 输出，$3 缓存读取，$4 缓存写入`","regex":true,"flags":"g"},
+        {"original":"\"Skills and agents\"","chinese":"\"技能与智能体\""},
+        {"original":"\"What Claude sees\"","chinese":"\"Claude 看到的内容\""},
+        {"original":"\"Security\"","chinese":"\"安全\""},
+        {"original":"\"Background\"","chinese":"\"后台\""},
+        {"original":"\"Notices\"","chinese":"\"通知\""},
+        {"original":"\"Interface\"","chinese":"\"界面\""},
         {"original":"Tired of repeating yourself? Tell Claude to remember what you’ve told it using CLAUDE.md.","chinese":"无需重复指令。通过 CLAUDE.md 记录已知信息，让 Claude 拥有持久记忆。"},
         {"original":"\"Ready to code?\"","chinese":"\"准备好开始写代码了吗？\""},
         {"original":"\"Let's write something worth deploying.\"","chinese":"\"别写烂代码了，写点能跑上线的吧。\""},
@@ -1370,6 +1377,8 @@ module.exports = {
         {"original":"\"Select text in a reply first.\"","chinese":"\"请先选中回复中的文本。\"","context":"prop:showNotification"},
         {"original":"\"Hold Shift while dragging to drop files into Claude Code\"","chinese":"\"拖拽时按住 Shift 可将文件放入 Claude Code\"","context":"prop:showNotification"},
         {"original":"\"The usage fix wasn’t fully sent. Open usage and try again.\"","chinese":"\"用量修复未完全发送。请打开用量页面重试。\"","context":"prop:showNotification"},
+        {"original":"\"Session\"","chinese":"\"会话\"","context":"prop:children"},
+        {"original":", \\$\\{([^}]+)\\} web search","chinese":"，$1 次网页搜索","regex":true,"flags":"g"},
 
         // ================= 保留期（169 条，未命中，到期自动移除） =================
         // ⚠ 未命中 Claude Code 2.1.335，标记于 2026-12-04，2027-01-03 到期后移除
@@ -1880,7 +1889,7 @@ module.exports = {
         // 保留期内旧版本客户端仍可命中本条
         {"original":"\"@@@2016-12-02 更新@@@\"","chinese":"\"\"","deprecatedSince":"2026-12-03","expiresAt":"2027-01-02","missedIn":"2.1.334"},
 
-        // ================= 待翻译草稿（140 条，chinese 为空不生效） =================
+        // ================= 待翻译草稿（139 条，chinese 为空不生效） =================
         // 待翻译 · prop:label
         {"original":"\"Tab\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
@@ -2049,8 +2058,6 @@ module.exports = {
         {"original":"\"/memory\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:children
         {"original":"\"Enabled\"","chinese":"","context":"prop:children"},
-        // 待翻译 · prop:children
-        {"original":"\"Session\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"\"unfocus\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children

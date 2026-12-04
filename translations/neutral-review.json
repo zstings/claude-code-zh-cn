@@ -1,6 +1,8 @@
 {
   "reviewed": {
     "Show more": "ui",
-    "Q~": "ignore"
+    "Q~": "ignore",
+    "What Claude sees": "ui",
+    "Skills and agents": "ui"
   }
 }
