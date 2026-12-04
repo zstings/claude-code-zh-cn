@@ -19,7 +19,7 @@ module.exports = {
     updatedAt: "2026-12-04",
     translations: [
         // ================= 生效规则（1939 条） =================
-        {"original":"`\\$\\{([^}]+)\\} input, \\$\\{([^}]+)\\} output, \\$\\{([^}]+)\\} cache read, \\$\\{([^}]+)\\} cache write`","chinese":"`$1 输入，$2 输出，$3 缓存读取，$4 缓存写入`","regex":true,"flags":"g"},
+        {"original":"`\\$\\{([^}]+)\\} input, \\$\\{([^}]+)\\} output, \\$\\{([^}]+)\\} cache read, \\$\\{([^}]+)\\} cache write`","chinese":"`${$1} 输入，${$2} 输出，${$3} 缓存读取，${$4} 缓存写入`","regex":true,"flags":"g"},
         {"original":"\"Skills and agents\"","chinese":"\"技能与智能体\""},
         {"original":"\"What Claude sees\"","chinese":"\"Claude 看到的内容\""},
         {"original":"\"Security\"","chinese":"\"安全\""},
@@ -1378,7 +1378,7 @@ module.exports = {
         {"original":"\"Hold Shift while dragging to drop files into Claude Code\"","chinese":"\"拖拽时按住 Shift 可将文件放入 Claude Code\"","context":"prop:showNotification"},
         {"original":"\"The usage fix wasn’t fully sent. Open usage and try again.\"","chinese":"\"用量修复未完全发送。请打开用量页面重试。\"","context":"prop:showNotification"},
         {"original":"\"Session\"","chinese":"\"会话\"","context":"prop:children"},
-        {"original":", \\$\\{([^}]+)\\} web search","chinese":"，$1 次网页搜索","regex":true,"flags":"g"},
+        {"original":", \\$\\{([^}]+)\\} web search","chinese":"，${$1} 次网页搜索","regex":true,"flags":"g"},
         {"original":"\" (1M)\"","chinese":"\"（1M）\"","context":"neutral"},
         {"original":"\"(MCP)\"","chinese":"\"（MCP）\"","context":"neutral"},
         {"original":"\"Task ID\"","chinese":"\"任务 ID\"","context":"neutral"},
