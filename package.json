@@ -168,7 +168,6 @@
     "@swc/core": "^1.16.22",
     "@types/vscode": "1.94.0",
     "@vscode/vsce": "^3.7.1",
-    "acorn": "^8.19.0",
     "eslint": "^9.18.0"
   },
   "pnpm": {
