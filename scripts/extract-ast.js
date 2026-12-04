@@ -3,24 +3,34 @@
  * AST 版字符串提取器（全新实现，基于 @swc/core，不依赖旧规则）
  *
  * 扫描全部基于 AST 进行，不使用正则启发式扫描：
- *   1. 语义上下文判定代替英文句子启发式——只有确认是"显示文案"位置的字符串才入选：
- *      - UI 属性值：label: / title: / children: / placeholder: 等
+ *   1. 在 AST 上重建渲染树语义——只有确认是"显示文案"位置的字符串才入选：
+ *      - 元素构造调用（minified 后形如 d("div",{...}, child) / Ee("svg", Object.assign(...), ...)）：
+ *        标签名永远不翻译；props 只按 UI_PROPS 判定；children 实参仅文本容器标签才是文案
+ *      - 显示上下文不跨元素/非 UI 属性边界继承，避免 children: d("svg",{d:"M..."}) 污染
+ *      - UI 属性值：label / title / children / placeholder / alt / aria-label 等
  *      - UI 函数参数：showNotification(...) 等
- *      - 比较（=== / case）、对象 key、成员属性、IPC 消息字段（sendRequest/postMessage）一律排除
+ *      - 比较（=== / case）、对象 key、成员属性、SVG/图形属性、IPC 消息字段一律排除
+ *   1.5 作用域感知的常量引用解析——UI 位置引用的变量会追到它的字符串/对象定义：
+ *      - description: oHe / children: titleVar / d(Comp, propsVar) / config.label
+ *      - 系统提示词、tool result 不是 UI 锚点，因此不会被常量解析升级
  *   2. 动态字符串自动生成正则规则（本项目此前完全依赖人工归纳）：
  *      - 模板字面量 `Run ${x} in terminal`  → `Run ([\w$…]+) in terminal`
  *      - '+' 拼接链  "msg "+n+" end"        → "msg "\+([\w$…]+)\+" end"
  *      - 数组混合元素 children:["a",x,"b"]  → "a",([^,\[\]]+),"b"
  *      捕获组按占位符表达式形态自动选择匹配器，并对每条候选做编译与实测命中校验。
- *   3. 输出全新目录草稿（chinese 留空，供人工/LLM 填写），格式与现有 translator 兼容。
+ *   3. 输出分层：
+ *      - 有 UI 锚点的候选 → catalog-draft.json，并合并进 translations/built-in.js
+ *      - 中性兜底候选（无结构化锚点，可能含系统提示词/tool result）→ neutral-candidates.json
+ *        默认不进入翻译目录，供人工分诊；--include-neutral 可恢复旧行为
  *
  * 已知实现细节：
- *   - SWC span 是 UTF-8 字节偏移，脚本内做了字节→字符映射（bundle 含 emoji 时必须）
+ *   - SWC span 是 1-based 的 UTF-8 字节偏移，脚本内做了字节→字符映射
  *   - 逗号拼接的通用匹配器较保守，复杂表达式会让候选命中数为 0——这些进入"需人工"清单
  *
  * 用法：
  *   node scripts/extract-ast.js                # 自动定位本机最新版 bundle（已汉化时自动改用 .bak）
  *   node scripts/extract-ast.js --file <path>  # 指定文件
+ *   node scripts/extract-ast.js --include-neutral  # 把中性候选也并入目录（不推荐）
  */
 
 const fs = require('fs');
@@ -41,6 +51,7 @@ function parseArgs(argv) {
         catalog: path.join(__dirname, '..', 'translations', 'built-in.js'),
         retentionDays: 30,
         noMerge: false,
+        includeNeutral: false,
     };
     for (let i = 2; i < argv.length; i++) {
         const a = argv[i];
@@ -50,6 +61,7 @@ function parseArgs(argv) {
         else if (a === '--catalog') args.catalog = argv[++i];
         else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
         else if (a === '--no-merge') args.noMerge = true;
+        else if (a === '--include-neutral') args.includeNeutral = true;
         else if (a === '--help' || a === '-h') {
             console.log(fs.readFileSync(__filename, 'utf8').split('/**')[1].split('*/')[0]);
             process.exit(0);
@@ -113,7 +125,23 @@ function byteToChar(byteStart, byte) {
 const UI_PROPS = new Set([
     'label', 'title', 'subtitle', 'description', 'placeholder', 'text',
     'heading', 'tooltip', 'children', 'message', 'detail', 'summary',
-    'header', 'hint', 'emptyText', 'confirmation', 'aria-label',
+    'header', 'hint', 'emptyText', 'confirmation', 'aria-label', 'alt',
+    'aria-description', 'aria-valuetext',
+]);
+
+/**
+ * 组件自定义 props / 配置对象中承载文案的 key（从实际 bundle 观察归纳）：
+ * 这些对象常经运行时参数流动，静态追不到引用，按 key 名以 soft 语义升级。
+ * soft 语义（isProseLike + isSoftText）负责把关内容，误报只会落入待翻译草稿
+ * （chinese 为空不生效），不会影响已生效规则。
+ */
+const SOFT_UI_KEYS = new Set([
+    'action', 'sentence', 'signInLabel', 'closeTooltip', 'emptyMessage',
+    'displayName', 'busyLabel', 'shortLabel', 'confirmLabel', 'confirmText',
+    'caution', 'warning', 'errorNote', 'words', 'word', 'value', 'run',
+    'uncounted', 'resizeLabel', 'lead',
+    'help', 'empty', 'note', 'problem', 'button',
+    'edit', 'send', 'close', 'remove', 'running', 'waiting', 'failed',
 ]);
 
 /** UI 函数：参数位置上的字符串视为文案 */
@@ -125,16 +153,119 @@ const UI_CALLS = new Set([
 /** IPC 函数：其参数子树中的字符串一律是协议值，绝不翻译 */
 const IPC_CALLS = new Set(['sendRequest', 'postMessage']);
 
-/** 结构性属性：id/class 等纯标识用途，值永远不是文案，整棵子树直接跳过 */
+/**
+ * 字符串/数组处理方法：参数是代码值（"Line |" 这类解析标记、颜色值、格式化片段）。
+ * 这些方法的返回值不渲染，调用点上下文不作为文案依据。
+ */
+const CODE_METHODS = new Set([
+    'indexOf', 'lastIndexOf', 'includes', 'startsWith', 'endsWith',
+    'replace', 'replaceAll', 'split', 'join', 'slice', 'substring', 'substr',
+    'toLowerCase', 'toUpperCase', 'trim', 'trimStart', 'trimEnd',
+    'padStart', 'padEnd', 'charAt', 'charCodeAt', 'match', 'matchAll',
+    'search', 'test', 'exec', 'concat', 'normalize', 'localeCompare',
+]);
+
+/**
+ * 结构性属性：值永远不是文案，整棵子树直接跳过。
+ *
+ * 只放“确定不会承载文案”的 key。像 name / step / type / value 这类
+ * 既可能是 DOM 属性、又可能是 UI 命名空间对象（name:{label,placeholder}），
+ * 不能整棵跳过，否则会把里面的真实文案一起误杀——它们的叶子值会由
+ * 中性兜底的“无空格标识符”规则自然过滤掉。
+ */
 const CODE_PROPS = new Set([
     'id', 'class', 'className', 'key', 'ref', 'style',
     'testId', 'testid', 'data-testid', 'data-test-id',
+    // SVG path / 字体栈 / 内联 HTML：值可能像人话，但属于代码
+    'd', 'fontFamily',
+    'innerHTML', 'dangerouslySetInnerHTML',
+    // SWC / 运行时包装字段
+    'ctxt', 'optional', 'spread',
+]);
+
+/** 渲染元素标签：minified 后构造器名不可靠，用“首参是标签 + props 对象”的形状识别 */
+const ELEMENT_TAGS = new Set([
+    // HTML
+    'a', 'abbr', 'address', 'article', 'aside', 'audio', 'b', 'base', 'bdi', 'bdo',
+    'blockquote', 'body', 'br', 'button', 'canvas', 'caption', 'cite', 'code', 'col',
+    'colgroup', 'data', 'dd', 'del', 'details', 'dfn', 'dialog', 'div', 'dl', 'dt',
+    'em', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3',
+    'h4', 'h5', 'h6', 'head', 'header', 'hr', 'html', 'i', 'iframe', 'img', 'input',
+    'ins', 'kbd', 'label', 'legend', 'li', 'link', 'main', 'map', 'mark', 'menu',
+    'meta', 'meter', 'nav', 'noscript', 'object', 'ol', 'optgroup', 'option', 'output',
+    'p', 'picture', 'pre', 'progress', 'q', 'rp', 'rt', 'ruby', 's', 'samp', 'script',
+    'section', 'select', 'slot', 'small', 'source', 'span', 'strong', 'style', 'sub',
+    'summary', 'sup', 'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th',
+    'thead', 'time', 'title', 'tr', 'track', 'u', 'ul', 'var', 'video', 'wbr', 'xhtml',
+    // SVG
+    'svg', 'g', 'defs', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline',
+    'polygon', 'text', 'tspan', 'textPath', 'use', 'mask', 'clipPath',
+    'linearGradient', 'radialGradient', 'pattern', 'image', 'marker', 'symbol',
+    'filter', 'stop', 'animate', 'desc', 'foreignObject',
+]);
+
+/** 文本容器标签：其直接字符串子节点是界面文案；图形容器（svg/path 等）则不是 */
+const TEXT_TAGS = new Set([
+    'a', 'abbr', 'address', 'article', 'aside', 'b', 'bdi', 'bdo', 'blockquote',
+    'button', 'caption', 'cite', 'dd', 'del', 'details', 'dfn', 'dialog',
+    'div', 'dl', 'dt', 'em', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'i', 'ins', 'label', 'legend',
+    'li', 'main', 'mark', 'menu', 'nav', 'ol', 'optgroup', 'option', 'output', 'p',
+    'q', 'rp', 'rt', 'ruby', 's', 'section', 'small', 'span', 'strong',
+    'sub', 'summary', 'sup', 'table', 'tbody', 'td', 'th', 'thead', 'tfoot', 'time',
+    'tr', 'u', 'ul',
+    // 代码/键盘类标签（code/pre/kbd/samp/var）的内容是代码，不是文案，故意排除
+    // SVG 文本节点（title/desc 是 tooltip/描述，text 是可见文本）
+    'text', 'tspan', 'textPath', 'title', 'desc', 'foreignObject',
 ]);
 
 /** 比较运算符：两侧的字符串是逻辑值，不翻译 */
 const CMP_OPS = new Set(['==', '===', '!=', '!==', '<', '>', '<=', '>=', 'in', 'instanceof']);
 
 const escRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** 动态/结构性 key：值整棵子树都不是文案 */
+function isCodePropKey(keyName) {
+    if (!keyName || typeof keyName !== 'string') return false;
+    if (CODE_PROPS.has(keyName)) return true;
+    if (/^data-/i.test(keyName)) return true;
+    return false;
+}
+
+/**
+ * SVG path 数据形态：以路径命令字母开头，且只含命令字母/数字/空格/逗号/小数点/负号。
+ * 例：M4 6L8 10L12 6、M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18
+ * 普通英文（Moving on）含有命令字母之外的字符，不会命中。
+ */
+const PATH_DATA_RE = /^[MmLlHhVvCcSsQqTtAaZz][0-9.,\sMmLlHhVvCcSsQqTtAaZz-]*$/;
+
+function isPathData(text) {
+    return typeof text === 'string' && PATH_DATA_RE.test(text.trim());
+}
+
+/** CSS Module 生成的类名：children_iHnHpw、text_qR_Jng、label_z-uRTA */
+const CSS_MODULE_RE = /^[A-Za-z][\w-]*_[A-Za-z0-9_-]{1,}$/;
+
+/** 是否可能是可翻译文案：有字母、非空、非纯符号、非标签名、非 path/CSS 类名 */
+function isTranslatableText(text) {
+    if (typeof text !== 'string') return false;
+    const s = text.trim();
+    if (s.length < 2) return false;
+    if (!/[A-Za-z]/.test(s)) return false;
+    if (isPathData(s) || CSS_MODULE_RE.test(s)) return false;
+    if (/^(?:https?:\/\/|www\.)/i.test(s)) return false; // URL 不翻译
+    if (/^#[0-9a-fA-F]{3,8}$/.test(s)) return false; // 颜色值
+    if (/^(?:null|true|false|undefined|NaN|Infinity)$/.test(s)) return false; // JS 字面量
+    if (!/\s/.test(s)) {
+        if (ELEMENT_TAGS.has(s)) return false;
+        if (/^\d+[A-Za-z]{1,3}$/.test(s)) return false; // 7d / 24h 这类格式化片段
+        if (s.includes('_')) return false; // CSS module / 标识符
+        if ((s.match(/-/g) || []).length >= 2) return false; // kebab-case 代码
+        if ((s.match(/\./g) || []).length >= 2) return false; // meta.diff.header
+        if ((s.match(/[\[\]{}()\\|^$*+?]/g) || []).length >= 6) return false; // 正则源码
+    }
+    return true;
+}
 
 /**
  * 动态候选的静态段中必须存在"有效文案"：
@@ -143,7 +274,7 @@ const escRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  */
 function hasMeaningfulStatic(texts) {
     const joined = texts.filter(Boolean).join('');
-    if (!/[A-Za-z]{2}/.test(joined)) return false;
+    if (!isTranslatableText(joined)) return false;
     if (/[:/\\]/.test(joined) && !/[A-Za-z]{3}\s/.test(joined)) return false; // 路径/URL 形态
     if (/^(?:https?:|www\.|\/|\.\/|file:|data:)/i.test(joined)) return false;
     return true;
@@ -186,13 +317,62 @@ function classifyRisk(segments) {
 // ---------- 文案形态判定（用于中性位置的兜底过滤） ----------
 
 function isProseLike(t) {
-    if (typeof t !== 'string') return false;
+    if (!isTranslatableText(t)) return false;
     const s = t.trim();
-    if (s.length < 2 || s.length > 300) return false;
-    if (!/[A-Za-z]/.test(s)) return false;
-    if (/^[a-z0-9_$\-./\\:]+$/i.test(s)) return false; // 标识符/路径形态
+    if (s.length > 300) return false;
+    if (/^[a-z0-9_$\-./\\:]+$/i.test(s)) return false; // 标识符/路径形态（无空格）
     const first = s.match(/[A-Za-z]/);
     return first && (first[0] === first[0].toUpperCase() || /^[A-Z][a-z]{1,20}$/.test(s));
+}
+
+/**
+ * soft 容器（组件自定义 props / 配置对象）里的安全护栏：
+ * 多行文本、以 [ / # 开头的协议标记仍视为非文案。
+ * 硬锚点（children/label 等）不受此限制。
+ */
+function isSoftText(text) {
+    if (typeof text !== 'string') return false;
+    const s = text.trim();
+    return !text.includes('\n') && !/^[\[#]/.test(s);
+}
+
+// ---------- 作用域（常量引用解析用） ----------
+
+class Scope {
+    constructor(parent) {
+        this.parent = parent;
+        this.bindings = new Map(); // name -> { defs: Node[] }
+    }
+
+    lookup(name) {
+        let scope = this;
+        while (scope) {
+            const binding = scope.bindings.get(name);
+            if (binding) return binding;
+            scope = scope.parent;
+        }
+        return null;
+    }
+
+    define(name, def) {
+        if (!name) return;
+        let binding = this.bindings.get(name);
+        if (!binding) {
+            binding = { defs: [] };
+            this.bindings.set(name, binding);
+        }
+        if (def) binding.defs.push(def);
+    }
+
+    defineFunction(name, fnNode) {
+        if (!name) return;
+        let binding = this.bindings.get(name);
+        if (!binding) {
+            binding = { defs: [] };
+            this.bindings.set(name, binding);
+        }
+        binding.fn = fnNode;
+    }
 }
 
 // ---------- 主提取逻辑 ----------
@@ -203,15 +383,385 @@ class Extractor {
         this.byteStart = buildByteMap(source);
         this.codeNodes = new Set(); // 逻辑上下文中的节点（不翻译）
         this.captured = new Set(); // 已被某条候选收编的顶层节点（避免重复）
+        this.resolving = new Set(); // 正在解析的常量定义节点（防循环引用）
+        this.resolvingFunctions = new Set(); // 正在追踪返回值的函数（防递归）
+        this.tracedReturns = new Set(); // 已追踪过返回值的函数（避免重复遍历）
+        this.walkedContainers = new Set(); // 已按 display 上下文展开过的对象/数组（避免重复遍历）
+        this.componentFunctions = new Set(); // 自身包含元素构造的函数 = UI 组件
+        this.nodeScope = null; // 每个 AST 节点所在的作用域（buildScopes 填充）
         this.static = []; // { original, value, context }
         this.dynamic = []; // { regex, flags, hits, segments, context, span, excerpt }
+        this.elementCalls = 0; // 识别出的元素构造调用数（渲染树重建规模）
+        this.constantRefs = 0; // 显示位置通过常量引用解析命中的次数
         this.markCode = (n) => this.codeNodes.add(n);
     }
 
+    // ---------- 作用域构建（常量引用解析的基础） ----------
+
+    paramPattern(param) {
+        return param && param.type === 'Parameter' ? param.pat : param;
+    }
+
+    collectPatternNames(pat, out = []) {
+        if (!pat) return out;
+        switch (pat.type) {
+            case 'Identifier':
+                out.push(pat.value);
+                break;
+            case 'AssignmentPattern':
+                this.collectPatternNames(pat.left, out);
+                break;
+            case 'RestElement':
+                this.collectPatternNames(pat.argument, out);
+                break;
+            case 'ArrayPattern':
+                for (const e of pat.elements || []) this.collectPatternNames(e, out);
+                break;
+            case 'ObjectPattern':
+                for (const p of pat.properties || []) {
+                    if (p.type === 'KeyValuePatternProperty') this.collectPatternNames(p.value, out);
+                    else if (p.type === 'AssignmentPatternProperty') out.push(p.key && p.key.value);
+                    else if (p.type === 'RestElement') this.collectPatternNames(p.argument, out);
+                }
+                break;
+        }
+        return out;
+    }
+
+    bindParam(param, scope) {
+        const pat = this.paramPattern(param);
+        if (!pat) return;
+        if (pat.type === 'Identifier') {
+            scope.define(pat.value, null);
+        } else if (pat.type === 'AssignmentPattern' && pat.left && pat.left.type === 'Identifier') {
+            scope.define(pat.left.value, pat.right || null);
+        } else {
+            for (const name of this.collectPatternNames(pat)) scope.define(name, null);
+        }
+    }
+
+    /** 构建作用域树：槽位绑定 + 每个节点的所属作用域 */
+    buildScopes(root) {
+        this.nodeScope = new Map();
+        const moduleScope = new Scope(null);
+        this.walkScopes(root, moduleScope, moduleScope);
+        this.markComponentFunctions(root);
+    }
+
+    /**
+     * 标记 UI 组件函数：只在 return 位置（或箭头函数表达式体）创建元素节点。
+     * 组件体内的字符串大多是状态消息/回调文案；系统提示词逻辑不在组件里。
+     * 用 return 位置而不是函数体任意位置，避免把大量辅助函数误判为组件。
+     */
+    markComponentFunctions(root) {
+        this.componentFunctions = new Set();
+        const isFn = (n) => n.type === 'FunctionDeclaration' ||
+            n.type === 'FunctionExpression' || n.type === 'ArrowFunctionExpression';
+        const containsElementCall = (expr) => {
+            const stack = [expr];
+            while (stack.length) {
+                const n = stack.pop();
+                if (!n || typeof n !== 'object') continue;
+                if (!n.type) {
+                    if (n.expression) stack.push(n.expression);
+                    if (n.arguments) stack.push(n.arguments);
+                    continue;
+                }
+                if (isFn(n)) continue; // 不穿透嵌套函数
+                if (n.type === 'CallExpression') {
+                    const args = n.arguments || [];
+                    const first = args[0] && (args[0].expression ?? args[0]);
+                    if (first && first.type === 'StringLiteral' && ELEMENT_TAGS.has(first.value)) return true;
+                }
+                for (const k of Object.keys(n)) {
+                    if (k === 'span') continue;
+                    const v = n[k];
+                    if (Array.isArray(v)) stack.push(...v);
+                    else if (v && typeof v === 'object') stack.push(v);
+                }
+            }
+            return false;
+        };
+        const visit = (n, currentFn) => {
+            if (!n || typeof n !== 'object') return;
+            if (!n.type) {
+                if (n.expression) visit(n.expression, currentFn);
+                if (n.arguments) visit(n.arguments, currentFn);
+                return;
+            }
+            if (isFn(n)) {
+                currentFn = n;
+                if (n.type === 'ArrowFunctionExpression' &&
+                    n.body && n.body.type !== 'FunctionBody' && n.body.type !== 'BlockStatement' &&
+                    containsElementCall(n.body)) {
+                    this.componentFunctions.add(n);
+                }
+            } else if (n.type === 'ReturnStatement' && currentFn && containsElementCall(n.argument)) {
+                this.componentFunctions.add(currentFn);
+            }
+            for (const k of Object.keys(n)) {
+                if (k === 'span') continue;
+                const v = n[k];
+                if (Array.isArray(v)) for (const x of v) visit(x, currentFn);
+                else if (v && typeof v === 'object') visit(v, currentFn);
+            }
+        };
+        visit(root, null);
+    }
+
+    walkScopes(node, scope, fnScope) {
+        if (!node || typeof node !== 'object') return;
+        // SWC 的 Argument / 元素包装对象没有 type
+        if (!node.type) {
+            if (node.expression) this.walkScopes(node.expression, scope, fnScope);
+            return;
+        }
+        this.nodeScope.set(node, scope);
+
+        switch (node.type) {
+            case 'FunctionDeclaration':
+            case 'FunctionExpression':
+            case 'ArrowFunctionExpression': {
+                const inner = new Scope(scope);
+                if (node.type === 'FunctionDeclaration' && node.identifier) {
+                    scope.defineFunction(node.identifier.value, node); // 记录函数定义，供显示位置追踪返回值
+                }
+                if (node.type === 'FunctionExpression' && node.identifier) {
+                    inner.define(node.identifier.value, null);
+                }
+                for (const p of node.params || []) this.bindParam(p, inner);
+                if (node.body) this.walkScopes(node.body, inner, inner);
+                return;
+            }
+            case 'ClassMethod': {
+                const inner = new Scope(scope);
+                const fn = node.function || {};
+                for (const p of fn.params || []) this.bindParam(p, inner);
+                if (fn.body) this.walkScopes(fn.body, inner, inner);
+                return;
+            }
+            case 'FunctionBody':
+            case 'BlockStatement': {
+                const inner = new Scope(scope);
+                for (const st of node.stmts || []) this.walkScopes(st, inner, fnScope);
+                return;
+            }
+            case 'VariableDeclaration': {
+                const target = node.kind === 'var' ? fnScope : scope;
+                for (const d of node.declarations || []) {
+                    if (!d) continue;
+                    if (d.id && d.id.type === 'Identifier') {
+                        target.define(d.id.value, d.init || null);
+                    } else if (d.id) {
+                        // 解构声明只登记名字（用于遮蔽），不解析初始化对象
+                        for (const name of this.collectPatternNames(d.id)) target.define(name, null);
+                    }
+                    if (d.init) this.walkScopes(d.init, scope, fnScope);
+                }
+                return;
+            }
+            case 'AssignmentExpression': {
+                if (node.left && node.left.type === 'Identifier' && node.right) {
+                    const binding = scope.lookup(node.left.value);
+                    if (binding) binding.defs.push(node.right);
+                }
+                this.walkScopes(node.right, scope, fnScope);
+                return;
+            }
+            case 'ForStatement':
+            case 'ForInStatement':
+            case 'ForOfStatement': {
+                // let/const 循环变量只在循环内可见
+                const inner = new Scope(scope);
+                for (const k of Object.keys(node)) {
+                    if (k === 'span') continue;
+                    const v = node[k];
+                    if (Array.isArray(v)) for (const x of v) this.walkScopes(x, inner, fnScope);
+                    else if (v && typeof v === 'object') this.walkScopes(v, inner, fnScope);
+                }
+                return;
+            }
+            case 'SwitchStatement': {
+                const inner = new Scope(scope);
+                for (const k of Object.keys(node)) {
+                    if (k === 'span') continue;
+                    const v = node[k];
+                    if (Array.isArray(v)) for (const x of v) this.walkScopes(x, inner, fnScope);
+                    else if (v && typeof v === 'object') this.walkScopes(v, inner, fnScope);
+                }
+                return;
+            }
+            case 'CatchClause': {
+                const inner = new Scope(scope);
+                for (const name of this.collectPatternNames(node.param)) inner.define(name, null);
+                if (node.body) this.walkScopes(node.body, inner, fnScope);
+                return;
+            }
+            case 'ClassDeclaration':
+            case 'ClassExpression': {
+                const inner = node.type === 'ClassExpression' ? new Scope(scope) : scope;
+                if (node.identifier) inner.define(node.identifier.value, null);
+                for (const k of Object.keys(node)) {
+                    if (k === 'span' || k === 'identifier') continue;
+                    const v = node[k];
+                    if (Array.isArray(v)) for (const x of v) this.walkScopes(x, inner, fnScope);
+                    else if (v && typeof v === 'object') this.walkScopes(v, inner, fnScope);
+                }
+                return;
+            }
+            case 'ImportDeclaration': {
+                for (const s of node.specifiers || []) {
+                    if (s.local && s.local.value) scope.define(s.local.value, null);
+                }
+                return;
+            }
+        }
+
+        for (const k of Object.keys(node)) {
+            if (k === 'span') continue;
+            const v = node[k];
+            if (Array.isArray(v)) for (const x of v) this.walkScopes(x, scope, fnScope);
+            else if (v && typeof v === 'object') this.walkScopes(v, scope, fnScope);
+        }
+    }
+
+    // ---------- 常量引用解析 ----------
+
+    lookupBinding(idNode) {
+        if (!this.nodeScope) return null;
+        let scope = this.nodeScope.get(idNode);
+        while (scope) {
+            const binding = scope.bindings.get(idNode.value);
+            if (binding) return binding;
+            scope = scope.parent;
+        }
+        return null;
+    }
+
+    /** 沿作用域链查找标识符的定义（未找到返回 null；空数组表示找到但无初值） */
+    lookupDefs(idNode) {
+        const binding = this.lookupBinding(idNode);
+        return binding ? binding.defs : null;
+    }
+
+    /** 解析被调用的函数定义，用于在显示位置追踪其 return 文案 */
+    resolveCalleeFunction(callee) {
+        if (!callee || callee.type !== 'Identifier') return null;
+        const binding = this.lookupBinding(callee);
+        if (!binding) return null;
+        if (binding.fn) return binding.fn;
+        const defs = binding.defs || [];
+        if (defs.length === 1 && (defs[0].type === 'FunctionExpression' || defs[0].type === 'ArrowFunctionExpression')) {
+            return defs[0];
+        }
+        return null;
+    }
+
+    /** 显示位置调用的函数：把它的 return 表达式按当前 UI 上下文重新解析 */
+    traceFunctionReturns(fn, ctx) {
+        if (!fn || this.resolvingFunctions.has(fn) || this.tracedReturns.has(fn)) return;
+        this.tracedReturns.add(fn);
+        this.resolvingFunctions.add(fn);
+        try {
+            if (fn.type === 'ArrowFunctionExpression' &&
+                fn.body && fn.body.type !== 'FunctionBody' && fn.body.type !== 'BlockStatement') {
+                this.walk(fn.body, fn, ctx);
+                return;
+            }
+            const stack = [fn.body];
+            while (stack.length) {
+                const n = stack.pop();
+                if (!n || typeof n !== 'object') continue;
+                if (!n.type) {
+                    if (n.expression) stack.push(n.expression);
+                    if (n.arguments) stack.push(n.arguments);
+                    continue;
+                }
+                if (n !== fn.body &&
+                    (n.type === 'FunctionDeclaration' || n.type === 'FunctionExpression' || n.type === 'ArrowFunctionExpression')) {
+                    continue; // 不穿透嵌套函数
+                }
+                if (n.type === 'ReturnStatement') {
+                    if (n.argument) this.walk(n.argument, n, ctx);
+                    continue;
+                }
+                for (const k of Object.keys(n)) {
+                    if (k === 'span') continue;
+                    const v = n[k];
+                    if (Array.isArray(v)) stack.push(...v);
+                    else if (v && typeof v === 'object') stack.push(v);
+                }
+            }
+        } finally {
+            this.resolvingFunctions.delete(fn);
+        }
+    }
+
+    /** 带循环保护地按新的上下文重新访问常量定义节点 */
+    walkResolved(defNode, parent, ctx) {
+        if (!defNode || this.resolving.has(defNode)) return;
+        if (ctx && ctx.display &&
+            (defNode.type === 'ObjectExpression' || defNode.type === 'ArrayExpression') &&
+            this.walkedContainers.has(defNode)) return;
+        this.resolving.add(defNode);
+        if (ctx && ctx.display &&
+            (defNode.type === 'ObjectExpression' || defNode.type === 'ArrayExpression')) {
+            this.walkedContainers.add(defNode);
+        }
+        try {
+            this.walk(defNode, parent, ctx);
+        } finally {
+            this.resolving.delete(defNode);
+        }
+    }
+
+    /**
+     * 把表达式解析到它指向的字面量/对象节点：
+     *   const s = "text";  description: s        → "text"
+     *   const cfg = { label: "Name" };  cfg.label → "Name"
+     * 只在唯一确定的情况下解析；多定义/循环引用返回 null。
+     */
+    resolveValueNode(expr, depth = 0) {
+        if (!expr || depth > 8) return null;
+        if (expr.type === 'Identifier') {
+            const defs = this.lookupDefs(expr);
+            if (!defs || defs.length !== 1) return null;
+            return this.resolveValueNode(defs[0], depth + 1);
+        }
+        if (expr.type === 'MemberExpression' && !expr.computed) {
+            const obj = this.resolveValueNode(expr.object, depth + 1);
+            if (!obj || obj.type !== 'ObjectExpression') return null;
+            const key = expr.property && (expr.property.value ?? expr.property.name);
+            for (const p of obj.properties || []) {
+                if (p.type !== 'KeyValueProperty') continue;
+                const k = p.key && (p.key.value ?? p.key.name);
+                if (k === key) return this.resolveValueNode(p.value, depth + 1);
+            }
+            return null;
+        }
+        return expr;
+    }
+
+    /** 元素/组件调用的 props 实参：允许传一个指向对象字面量的变量 */
+    resolvePropsValue(expr) {
+        const resolved = this.resolveValueNode(expr);
+        if (resolved && resolved !== expr) this.constantRefs++;
+        return resolved || expr;
+    }
+
+    /** 解析目标是对象/数组时，按 UI 容器展开（配置对象里的兄弟字段也应视为文案来源） */
+    containerCtx(target, ctx) {
+        if (target && (target.type === 'ObjectExpression' || target.type === 'ArrayExpression')) {
+            return { display: true, prop: ctx.prop, uiContainer: true, soft: true };
+        }
+        return ctx;
+    }
+
     toChar(span) {
+        // SWC span 是 1-based 的 UTF-8 字节偏移，映射到 char 索引前需要 -1
         return {
-            start: byteToChar(this.byteStart, span.start),
-            end: byteToChar(this.byteStart, span.end),
+            start: byteToChar(this.byteStart, Math.max(0, span.start - 1)),
+            end: byteToChar(this.byteStart, Math.max(0, span.end - 1)),
         };
     }
 
@@ -225,7 +775,12 @@ class Extractor {
         const stack = [node];
         while (stack.length) {
             const n = stack.pop();
-            if (!n || typeof n !== 'object' || !n.type) continue;
+            if (!n || typeof n !== 'object') continue;
+            // SWC 的 CallExpression 实参是 { spread, expression } 包装对象，没有 type
+            if (!n.type) {
+                if (n.expression) stack.push(n.expression);
+                continue;
+            }
             this.markCode(n);
             for (const k of Object.keys(n)) {
                 if (k === 'span') continue;
@@ -245,28 +800,189 @@ class Extractor {
         return '';
     }
 
+    /** 第二个实参是否是 Object.assign(...)（webview 里常见：Ee("svg", Object.assign({...}, n))） */
+    isObjectAssignCall(expr) {
+        return expr && expr.type === 'CallExpression' &&
+            expr.callee && expr.callee.type === 'MemberExpression' &&
+            this.calleeName(expr.callee) === 'assign' &&
+            expr.callee.object && (expr.callee.object.value || expr.callee.object.name) === 'Object';
+    }
+
+    /**
+     * 识别元素构造调用并重建渲染树语义：
+     *   d("div", { children: "文案", className: ... }, "更多文案")
+     *   Ee("svg", Object.assign({...}, props), Ee("title", { id }, child))
+     *
+     * - 标签名本身永远不翻译
+     * - props 只按 UI_PROPS 判定文案；其余 key 不继承外层 display
+     * - props 之后的 children 实参：文本容器标签下是文案，图形容器下是代码
+     *
+     * @returns {boolean} 是否按元素调用处理
+     */
+    handleElementCall(node) {
+        const args = (node.arguments || []).map((a) => a.expression ?? a);
+        const first = args[0];
+        if (!first || first.type !== 'StringLiteral' || !ELEMENT_TAGS.has(first.value)) return false;
+
+        // 必须带 props 形态的第二实参，避免把 querySelector("span") / closest("li")
+        // 这类“首参也是标签串”的 DOM 方法误判为元素构造。
+        // props 允许通过变量传入：d("div", propsVar)
+        const second = this.resolvePropsValue(args[1]);
+        const hasProps = args.length >= 2 && second && (
+            second.type === 'ObjectExpression' ||
+            second.type === 'NullLiteral' ||
+            this.isObjectAssignCall(second)
+        );
+        if (!hasProps) return false;
+
+        const tag = first.value;
+        const textChildren = TEXT_TAGS.has(tag);
+        this.elementCalls++;
+        this.markCode(first); // 标签名是代码
+        this.captured.add(first);
+
+        // props 携带标签信息：决定 props.children 是否可能是文案
+        const propsCtx = { tag, textChildren, uiContainer: true };
+        if (second.type === 'ObjectExpression') {
+            this.walk(second, node, propsCtx);
+        } else if (this.isObjectAssignCall(second)) {
+            // Ee("svg", Object.assign({...}, props))：逐个实参按 props 上下文走
+            for (const a of second.arguments || []) {
+                this.walk(a.expression ?? a, second, propsCtx);
+            }
+        }
+
+        for (let i = 2; i < args.length; i++) {
+            // children 实参可以是字符串/数组/嵌套元素。
+            // 图形容器的直接字符串不是文案；但嵌套元素（svg 里的 <title>/foreignObject）
+            // 仍按自己的标签重建，不能整棵标代码。
+            if (textChildren) {
+                this.walk(args[i], node, { display: true, prop: 'children' });
+            } else if (args[i].type === 'StringLiteral' || args[i].type === 'TemplateLiteral') {
+                this.markCode(args[i]);
+            } else {
+                this.walk(args[i], node, {});
+            }
+        }
+        return true;
+    }
+
+    /**
+     * 组件调用：d(SomeComponent, {children:"..."}, ...) / g(MyComp, {...})
+     * 首参不是标签字符串，但同样是渲染树节点。组件 children 按文案处理，
+     * 避免把普通对象里的 children（如 CSS Module 映射表）误判为文案。
+     */
+    handleComponentCall(node) {
+        const args = (node.arguments || []).map((a) => a.expression ?? a);
+        const first = args[0];
+        if (!first || (first.type !== 'Identifier' && first.type !== 'MemberExpression')) return false;
+        // 只认裸别名或显式 createElement，排除 obj.method(handler, {...}, "str") 这类普通方法调用
+        const callee = node.callee;
+        if (!callee || (callee.type !== 'Identifier' && this.calleeName(callee) !== 'createElement')) return false;
+
+        const second = this.resolvePropsValue(args[1]);
+        const hasProps = args.length >= 2 && second && (
+            second.type === 'ObjectExpression' ||
+            second.type === 'NullLiteral' ||
+            this.isObjectAssignCall(second)
+        );
+        if (!hasProps) return false;
+
+        this.markCode(first);
+        const propsCtx = { componentProps: true, textChildren: true, uiContainer: true };
+        if (second.type === 'ObjectExpression') {
+            this.walk(second, node, propsCtx);
+        } else if (this.isObjectAssignCall(second)) {
+            for (const a of second.arguments || []) {
+                this.walk(a.expression ?? a, second, propsCtx);
+            }
+        }
+        for (let i = 2; i < args.length; i++) {
+            this.walk(args[i], node, { display: true, prop: 'children' });
+        }
+        return true;
+    }
+
     /**
      * 第一遍：标记代码上下文节点，收集显示上下文锚点
      */
     walk(node, parent, ctx) {
-        if (!node || typeof node !== 'object' || !node.type) return;
+        if (!node || typeof node !== 'object') return;
+        // SWC 的包装对象（ExprOrSpread 等，如 new Map([[...]]) 的实参）没有 type：
+        // 必须穿透到实际表达式，否则 new表达式/数组字面量里的文案整体丢失
+        if (!node.type) {
+            if (node.expression) this.walk(node.expression, parent, ctx);
+            return;
+        }
+        if (ctx && ctx.code) {
+            // 代码上下文整棵子树跳过，不再深入寻找 UI 属性
+            this.markSubtreeCode(node);
+            return;
+        }
 
         switch (node.type) {
             case 'KeyValueProperty': {
-                // key 位置是代码；value 若挂在 UI 属性下则继承显示上下文
+                // key 位置是代码；只有 key 本身是 UI 属性时才进入显示上下文
                 this.markCode(node.key);
                 const keyName = node.key && (node.key.value ?? node.key.name);
-                if (CODE_PROPS.has(keyName)) {
-                    // id/class 等结构性属性：值整棵子树跳过，永不作为文案候选
+                if (isCodePropKey(keyName)) {
+                    // id/class/SVG 属性等结构性属性：值整棵子树跳过，永不作为文案候选
                     this.markSubtreeCode(node.value);
                     return;
                 }
-                const childCtx = UI_PROPS.has(keyName) ? { display: true, prop: keyName } : ctx;
+                // 显示上下文不向下继承：非 UI 属性的值回到中性，避免
+                // `children: d("svg", {d:"M..."})` 里的 SVG 属性被当成 children 文案
+                let childCtx;
+                if (UI_PROPS.has(keyName)) {
+                    if (keyName === 'children') {
+                        // 只有元素/组件 props、且标签是文本容器时，children 才是文案。
+                        // 普通对象（如 CSS Module 的 {children:"children_x1y2z"}）直接跳过；
+                        // 图形容器（svg/path）和代码标签（code/pre）同样跳过。
+                        if (ctx.componentProps || (ctx.tag && ctx.textChildren)) {
+                            childCtx = { display: true, prop: keyName };
+                        } else if (ctx.tag) {
+                            childCtx = { code: true };
+                        } else {
+                            childCtx = { display: false };
+                        }
+                    } else {
+                        childCtx = { display: true, prop: keyName };
+                    }
+                } else if (SOFT_UI_KEYS.has(keyName)) {
+                    // 配置对象/组件自定义 props 的文案 key：对象常经参数流动，
+                    // 静态追不到引用，按 soft 语义升级（内容由 isProseLike 把关）
+                    childCtx = { display: true, prop: keyName, soft: true, uiContainer: true };
+                } else if (ctx.uiContainer) {
+                    // UI 容器里的非标准 key（组件自定义 props / 配置对象字段）：
+                    // 保守地按“像人话”判定，避免把 variant:"primary" 这类枚举当成文案
+                    childCtx = { display: true, prop: keyName, uiContainer: true, soft: true };
+                } else {
+                    childCtx = ctx.display ? { display: false, prop: ctx.prop } : ctx;
+                }
                 this.walk(node.key, node, { code: true });
                 this.walk(node.value, node, childCtx);
                 return;
             }
             case 'MemberExpression': {
+                // 显示位置的 cfg.label / configs.name.placeholder → 解析到常量字面量
+                if (ctx.display) {
+                    const target = this.resolveValueNode(node);
+                    if (target &&
+                        target.type !== 'FunctionDeclaration' &&
+                        target.type !== 'FunctionExpression' &&
+                        target.type !== 'ArrowFunctionExpression') {
+                        this.constantRefs++;
+                        this.markCode(node.property);
+                        // cfg.label 在 UI 位置出现 → 整个 cfg（或 cfg.name 子对象）视为 UI 容器，
+                        // 兄弟字段 help/empty 等一并纳入；提示词对象通常没有这种显示成员。
+                        const root = this.resolveValueNode(node.object);
+                        const container = root && (root.type === 'ObjectExpression' || root.type === 'ArrayExpression')
+                            ? root
+                            : target;
+                        this.walkResolved(container, node, this.containerCtx(container, ctx));
+                        return;
+                    }
+                }
                 this.markCode(node.property);
                 this.walk(node.object, node, { code: true });
                 this.walk(node.property, node, { code: true });
@@ -287,8 +1003,24 @@ class Extractor {
                 }
                 return;
             }
+            case 'FunctionDeclaration':
+            case 'FunctionExpression':
+            case 'ArrowFunctionExpression': {
+                const fnCtx = this.componentFunctions.has(node)
+                    ? { display: true, uiContainer: true, soft: true, prop: 'component' }
+                    : ctx;
+                for (const p of node.params || []) this.walk(p, node, fnCtx);
+                this.walk(node.body, node, fnCtx);
+                return;
+            }
             case 'CallExpression': {
                 this.markCode(node.callee);
+                // receiver 下钻：[{label:"Move up"}].flat() 这类"字面量.方法"的
+                // receiver 里可能就有文案（label/children 等锚点会命中）。
+                // 用中性上下文走一遍：有锚点的进目录，其余进分诊清单。
+                if (node.callee.type === 'MemberExpression' && node.callee.object) {
+                    this.walk(node.callee.object, node, {});
+                }
                 const name = this.calleeName(node.callee);
                 if (IPC_CALLS.has(name)) {
                     // IPC 参数子树整体标记为代码
@@ -297,9 +1029,39 @@ class Extractor {
                     }
                     return;
                 }
-                const argCtx = UI_CALLS.has(name)
-                    ? { display: true, prop: name }
-                    : ctx;
+                // 元素构造调用：按“首参是标签 + props 对象”的形状识别，
+                // 不依赖 minified 后的构造器名（d/g/Ee/createElement 都适用）
+                if (this.handleElementCall(node)) return;
+                if (node.callee && node.callee.type === 'MemberExpression' && CODE_METHODS.has(name)) {
+                    // e.indexOf("Line |") / s.replace("Auth","auth")：参数是代码标记
+                    //（receiver 已在上方统一下钻）
+                    for (const a of node.arguments || []) this.markSubtreeCode(a.expression ?? a);
+                    return;
+                }
+                if (UI_CALLS.has(name)) {
+                    for (const a of node.arguments || []) {
+                        // uiCall 标记：showNotification(i(a||"another session")) 这类
+                        // 参数内部的辅助调用仍属于文案上下文
+                        this.walk(a.expression ?? a, node, { ...ctx, display: true, prop: name, uiCall: true });
+                    }
+                    return;
+                }
+                if (this.handleComponentCall(node)) return;
+                // 显示位置调用的 helper：它的 return 文案也属于 UI。
+                // 但 return 常是语句片段（"now"/"done"），用 soft 语义避免拆句碎片与代码值。
+                if (ctx.display) {
+                    this.traceFunctionReturns(this.resolveCalleeFunction(node.callee), { ...ctx, soft: true });
+                }
+                // 显示上下文不向普通函数调用参数继承：children 里的 icon("CaretRight")、
+                // replace("Auth","auth") 等参数是代码值。但 UI 调用参数链内部（uiCall）例外。
+                let argCtx = ctx;
+                if (ctx.display && !ctx.uiCall) {
+                    // UI 容器内部的辅助调用（如保存成功后的回调 X("Hook saved")）
+                    // 仍属于文案上下文；普通 children 里的 icon("X") 则重置。
+                    argCtx = ctx.uiContainer
+                        ? { display: true, prop: ctx.prop, uiContainer: true, soft: true }
+                        : { display: false, prop: ctx.prop };
+                }
                 for (const a of node.arguments || []) {
                     this.walk(a.expression ?? a, node, argCtx);
                 }
@@ -325,10 +1087,44 @@ class Extractor {
                 for (const s of node.consequent || []) this.walk(s, node, ctx);
                 return;
             }
+            case 'Identifier': {
+                // 显示位置引用的常量：description: oHe / children: titleVar
+                if (ctx.display) {
+                    const defs = this.lookupDefs(node);
+                    if (defs && defs.length) {
+                        this.constantRefs += defs.length;
+                        for (const def of defs) {
+                            // 引用到函数本身时不展开函数体（只在调用点通过 return 追踪）
+                            if (def.type === 'FunctionDeclaration' || def.type === 'FunctionExpression' || def.type === 'ArrowFunctionExpression') continue;
+                            this.walkResolved(def, node, this.containerCtx(def, ctx));
+                        }
+                    }
+                }
+                return;
+            }
+            case 'SpreadElement': {
+                // props 展开：d(Comp, {...cfg}) / children:[...items]
+                if (ctx.display || ctx.uiContainer) {
+                    const target = this.resolveValueNode(node.arguments);
+                    if (target && (target.type === 'ObjectExpression' || target.type === 'ArrayExpression')) {
+                        this.walkResolved(target, node, this.containerCtx(target, ctx));
+                        return;
+                    }
+                }
+                this.walk(node.arguments, node, ctx);
+                return;
+            }
             case 'ArrayExpression': {
                 // children:[图标, "文案", x, "文案2"] —— 混合数组整体作为动态候选
                 if (ctx.display) {
                     this.handleMixedArray(node, ctx);
+                    // 同时下钻非字符串元素：children 数组里的嵌套元素仍需重建，
+                    // 否则 d("span",{children:"..."}) 这类元素会被整个漏掉
+                    for (const el of node.elements || []) {
+                        if (!el) continue;
+                        const e = el.expression ?? el;
+                        if (e.type !== 'StringLiteral') this.walk(e, node, ctx);
+                    }
                     return;
                 }
                 for (const el of node.elements || []) {
@@ -364,10 +1160,15 @@ class Extractor {
 
     handleString(node, ctx) {
         if (this.captured.has(node)) return;
-        this.captured.add(node);
         const value = node.value;
-        const context = ctx.display ? `prop:${ctx.prop}` : isProseLike(value) ? 'neutral' : null;
+        const context = ctx.display
+            ? (ctx.soft
+                ? ((isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null)
+                : (isTranslatableText(value) ? `prop:${ctx.prop}` : null))
+            : (ctx.soft ? null : (isProseLike(value) ? 'neutral' : null));
+        // 只有真正入选项才标记 captured；否则后续常量解析仍可把它升级为 display
         if (!context) return;
+        this.captured.add(node);
         this.static.push({
             original: node.raw, // 原始字节（含引号和转义），与现有 translator 的替换形态一致
             value,
@@ -383,21 +1184,34 @@ class Extractor {
         const quasis = node.quasis || [];
         const exprs = node.expressions || [];
         if (this.captured.has(node)) return;
-        this.captured.add(node);
         if (exprs.length === 0) {
             // 无占位符，按静态处理
             const value = quasis.map((q) => q.cooked).join('');
-            const context = ctx.display ? `prop:${ctx.prop}` : isProseLike(value) ? 'neutral' : null;
+            const context = ctx.display
+                ? (ctx.soft
+                    ? ((isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null)
+                    : (isTranslatableText(value) ? `prop:${ctx.prop}` : null))
+                : (ctx.soft ? null : (isProseLike(value) ? 'neutral' : null));
             if (!context) return;
+            this.captured.add(node);
             this.static.push({ original: '`' + quasis.map((q) => q.raw).join('') + '`', value, chinese: '', context, span: [node.span.start, node.span.end] });
             return;
         }
+        // 占位符表达式永远下钻（无论本模板最终是否成为候选）：
+        // ${...} 里的三元分支、嵌套模板、常量引用都可能含文案，
+        // 早退路径若不遍历会把这些内容整体吞掉（如 aria-label 模板里的 "New file"）。
+        const phCtx = ctx.display ? { ...ctx, display: true } : {};
+        for (const e of exprs) this.walk(e, node, phCtx);
         // 有占位符且首段是文案形态才生成（避免 `a${b}c` 这类纯代码模板）
         const firstText = (quasis.find((q) => q.cooked && q.cooked.trim()) || {}).cooked || '';
-        const isDisplay = ctx.display || isProseLike(firstText);
+        const isDisplay = ctx.display
+            ? (!ctx.soft || isProseLike(firstText))
+            : isProseLike(firstText);
         if (!isDisplay) return;
         if (!hasMeaningfulStatic(quasis.map((q) => q.cooked))) return;
+        if (ctx.soft && !isSoftText(quasis.map((q) => q.cooked).join(''))) return;
 
+        this.captured.add(node);
         const segs = [];
         let pattern = '`';
         for (let i = 0; i < quasis.length; i++) {
@@ -427,7 +1241,6 @@ class Extractor {
         })(top);
 
         if (this.captured.has(top)) return;
-        this.captured.add(top);
         // 下钻其余非字符串部分（防止内部还有漏网节点）
         for (const p of parts) {
             if (p.type !== 'StringLiteral') this.walk(p, top, ctx);
@@ -437,9 +1250,14 @@ class Extractor {
         const dynParts = parts.filter((p) => p.type !== 'StringLiteral');
         if (strParts.length < 2 || dynParts.length === 0) return;
         const firstText = strParts.map((p) => p.value).join(' ');
-        if (!(ctx.display || isProseLike(firstText))) return;
+        const displayOk = ctx.display
+            ? (!ctx.soft || isProseLike(firstText))
+            : isProseLike(firstText);
+        if (!displayOk) return;
         if (!hasMeaningfulStatic(strParts.map((p) => p.value))) return;
+        if (ctx.soft && !isSoftText(strParts.map((p) => p.value).join(''))) return;
 
+        this.captured.add(top);
         const segs = [];
         let pattern = '';
         parts.forEach((p, i) => {
@@ -468,11 +1286,15 @@ class Extractor {
             for (const e of strEls) this.handleString(e, ctx);
             return;
         }
-        this.captured.add(node);
         const firstText = strEls.map((e) => e.value).join(' ');
-        if (!(ctx.display || isProseLike(firstText))) return;
+        const displayOk = ctx.display
+            ? (!ctx.soft || isProseLike(firstText))
+            : isProseLike(firstText);
+        if (!displayOk) return;
         if (!hasMeaningfulStatic(strEls.map((e) => e.value))) return;
+        if (ctx.soft && !isSoftText(strEls.map((e) => e.value).join(''))) return;
 
+        this.captured.add(node);
         const segs = [];
         let pattern = '';
         els.forEach((e, i) => {
@@ -756,7 +1578,9 @@ function main() {
     const parseMs = Date.now() - t0;
 
     const ex = new Extractor(src);
+    ex.buildScopes(ast);
     ex.walk(ast, null, {});
+    ex.neutralPass(ast);
 
     // 去重静态条目（同一原文多次出现）
     const seenStatic = new Map();
@@ -775,6 +1599,50 @@ function main() {
     }
     const dynList = [...seenDyn.values()].sort((a, b) => b.hits - a.hits);
 
+    // 结构化分桶：带 UI 锚点的候选直接进目录；中性兜底没有语义锚点，
+    // 单列成人工分诊清单，避免系统提示词/tool result 混入翻译目录。
+    const displayStatic = staticList.filter((s) => s.context !== 'neutral');
+    const neutralStatic = staticList.filter((s) => s.context === 'neutral');
+    const displayDynamic = dynList.filter((d) => d.context !== 'neutral');
+    const neutralDynamic = dynList.filter((d) => d.context === 'neutral');
+
+    // 分诊结论持久化（translations/neutral-review.json）：
+    //   { "reviewed": { "<original>": "ui" | "ignore" } }
+    // 分诊是一次性工作，结论随仓库保存。每次扫描只对"未分诊"的新条目出清单；
+    // 判定为 ui 的条目自动并入目录草稿（与其他草稿一样走 chinese 填写流程）。
+    // 扫描流程本身不依赖任何 AI/人工步骤——已分诊条目永远不再出现。
+    const reviewPath = path.join(__dirname, '..', 'translations', 'neutral-review.json');
+    let reviewed = {};
+    if (fs.existsSync(reviewPath)) {
+        try {
+            reviewed = JSON.parse(fs.readFileSync(reviewPath, 'utf8')).reviewed || {};
+        } catch (e) {
+            console.error(`⚠ neutral-review.json 解析失败，忽略分诊数据: ${e.message}`);
+        }
+    }
+    const classifyNeutral = (items, verdictOf) => {
+        const ui = [], ignored = [], open = [];
+        for (const it of items) {
+            const verdict = verdictOf(it);
+            if (verdict === 'ui') ui.push(it);
+            else if (verdict === 'ignore') ignored.push(it);
+            else open.push(it);
+        }
+        return { ui, ignored, open };
+    };
+    // review key 支持两种形态：original 原始字节（含引号），或直接写 value 纯文本。
+    // 手写分诊时用 value 形态最省事；同一 value 的多种原始形态（双引号/反引号）一起生效。
+    const staticVerdictOf = (s) => reviewed[s.original] ?? reviewed[s.value];
+    const dynamicVerdictOf = (d) => reviewed[d.regex];
+    const neutralS = classifyNeutral(neutralStatic, staticVerdictOf);
+    const neutralD = classifyNeutral(
+        neutralDynamic.filter((d) => d.hits > 0 && d.compileOk),
+        dynamicVerdictOf
+    );
+
+    const mergeStatic = args.includeNeutral ? staticList : [...displayStatic, ...neutralS.ui];
+    const mergeDynamic = args.includeNeutral ? dynList : [...displayDynamic, ...neutralD.ui];
+
     fs.mkdirSync(args.outDir, { recursive: true });
     const out = {
         source: bundlePath,
@@ -783,8 +1651,17 @@ function main() {
         generator: 'scripts/extract-ast.js (@swc/core)',
         note: '全新 AST 提取：static.original 为原始字节形态可直接替换；dynamic.regex 已含捕获组与转义，hits 为全文件实测命中数。chinese 全部留空待填写。',
         stats: {
+            elementCalls: ex.elementCalls,
+            constantRefs: ex.constantRefs,
             staticCount: staticList.length,
+            displayStaticCount: displayStatic.length,
+            neutralStaticCount: neutralStatic.length,
             dynamicCount: dynList.length,
+            displayDynamicCount: displayDynamic.length,
+            neutralDynamicCount: neutralDynamic.length,
+            neutralOpenStatic: neutralS.open.length,
+            neutralReviewedUi: neutralS.ui.length + neutralD.ui.length,
+            neutralReviewedIgnore: neutralS.ignored.length + neutralD.ignored.length,
             dynamicZeroHit: dynList.filter((d) => d.hits === 0).length,
         },
         static: staticList,
@@ -792,6 +1669,26 @@ function main() {
     };
     const outPath = path.join(args.outDir, 'catalog-draft.json');
     fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
+
+    // 中性候选单独输出：有真实 UI 文案，也有系统提示词/tool result。
+    // 它们没有结构化锚点，默认不合并进翻译目录，避免脆弱的内容规则。
+    // 已分诊条目不再出现在本清单（结论存于 translations/neutral-review.json）。
+    const excerptOf = (span) => {
+        const { start, end } = ex.toChar({ start: span[0], end: span[1] });
+        return ex.src.slice(Math.max(0, start - 80), Math.min(ex.src.length, end + 80));
+    };
+    const neutralPath = path.join(args.outDir, 'neutral-candidates.json');
+    fs.writeFileSync(neutralPath, JSON.stringify({
+        source: bundlePath,
+        version,
+        generatedAt: new Date().toISOString(),
+        generator: 'scripts/extract-ast.js (@swc/core)',
+        note: '未分诊的中性候选：没有 UI 结构化锚点（非 UI 属性/元素/UI 调用，也未被常量/容器/返回值/key 升级命中），默认不进入翻译目录。excerpt 为源码上下文，供分诊；结论写入 translations/neutral-review.json（key 可用本条 value 纯文本或 original 原始形态，值 "ui"|"ignore"）后本清单不再列出该条。',
+        reviewedUi: neutralS.ui.length + neutralD.ui.length,
+        reviewedIgnore: neutralS.ignored.length + neutralD.ignored.length,
+        static: neutralS.open.map((s) => ({ ...s, excerpt: excerptOf(s.span) })),
+        dynamic: neutralD.open,
+    }, null, 2) + '\n');
 
     const good = dynList.filter((d) => d.hits > 0);
     if (good.length > 0) {
@@ -824,8 +1721,8 @@ function main() {
         if (isDynamic) newDynamicDrafts++;
         else newStaticDrafts++;
     };
-    for (const s of staticList) addDraft({ original: s.original, chinese: '', context: s.context }, false);
-    for (const d of dynList) {
+    for (const s of mergeStatic) addDraft({ original: s.original, chinese: '', context: s.context }, false);
+    for (const d of mergeDynamic) {
         if (d.hits > 0 && d.compileOk) {
             addDraft({
                 original: d.regex,
@@ -839,6 +1736,16 @@ function main() {
             }, true);
         }
     }
+
+    // 清理陈旧草稿：无译文的历史草稿若本次扫描已不再出现，直接移除。
+    // 已翻译规则不走这里（它们在 active/deprecated 区，保留期机制另管）。
+    const currentDraftOriginals = new Set([
+        ...mergeStatic.map((s) => s.original),
+        ...mergeDynamic.filter((d) => d.hits > 0 && d.compileOk).map((d) => d.regex),
+    ]);
+    const draftsBeforePrune = merged.drafts.length;
+    merged.drafts = merged.drafts.filter((r) => r.chinese || currentDraftOriginals.has(r.original));
+    const prunedDrafts = draftsBeforePrune - merged.drafts.length;
 
     // 回填：历史草稿缺 risk 字段的，用本次扫描的 segments 补算
     const segMap = new Map(ex.dynamic.map((d) => [d.regex, d.segments]));
@@ -872,14 +1779,17 @@ function main() {
     fs.writeFileSync(args.catalog, rendered);
 
     // ---------- 汇总诊断 ----------
-    const staticAnchored = staticList.filter((s) => s.context.startsWith('prop:')).length;
     const zeroHit = dynList.filter((d) => d.hits === 0).length;
     const newlyDeprecated = merged.deprecated.filter((r) => !prevDeprecated.has(r.original)).length;
 
     console.log('\n========== 扫描与目录统计 ==========');
     console.log(`扫描: Claude Code ${version} · ${(src.length / 1024 / 1024).toFixed(1)}MB · SWC 解析 ${parseMs}ms`);
-    console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${staticAnchored} / 中性兜底 ${staticList.length - staticAnchored}）`);
-    console.log(`        动态候选 ${dynList.length} 条（有命中 ${dynList.length - zeroHit} / 零命中需人工 ${zeroHit}，见 catalog-draft.json）`);
+    console.log(`渲染树: 识别元素构造调用 ${ex.elementCalls} 处（标签名与图形属性已排除）`);
+    console.log(`常量解析: 命中 ${ex.constantRefs} 处（显示位置引用的常量已升级为锚点候选）`);
+    console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${displayStatic.length} / 中性待分诊 ${neutralStatic.length}）`);
+    console.log(`        动态候选 ${dynList.length} 条（显示锚点 ${displayDynamic.length} / 中性待分诊 ${neutralDynamic.length}；有命中 ${dynList.length - zeroHit}，零命中 ${zeroHit}）`);
+    console.log(`中性清单: 未分诊 静态 ${neutralS.open.length} / 动态有命中 ${neutralD.open.length} 条 → ${neutralPath}`);
+    console.log(`          已分诊: UI ${neutralS.ui.length + neutralD.ui.length} / 忽略 ${neutralS.ignored.length + neutralD.ignored.length}（translations/neutral-review.json）`);
     console.log(`目录: ${path.relative(process.cwd(), args.catalog)}`);
     console.log(`  生效规则:      ${merged.active.length} 条（上次 ${beforeActive} 条）`);
     console.log(`  新增待翻译:    ${newStaticDrafts + newDynamicDrafts} 条（静态 ${newStaticDrafts} / 动态正则 ${newDynamicDrafts}）——chinese 为空不生效`);
@@ -890,9 +1800,13 @@ function main() {
     console.log(`  语序风险分布:  🟢直译安全 ${riskLow} / 🟡需复核 ${riskMid} / 🔴必须人工 ${riskHigh}（动态正则草稿 ${draftRegex.length} 条）`);
     console.log(`  未命中:        ${newlyDeprecated} 条本次进入保留期（保留期共 ${merged.deprecated.length} 条，${args.retentionDays} 天后到期移除）`);
     console.log(`  过期移除:      ${merged.expired.length} 条${merged.expired.length ? `（审计清单: ${path.join(args.outDir, 'expired.json')}）` : ''}`);
+    console.log(`  清理陈旧草稿:  ${prunedDrafts} 条（无译文且本次扫描未出现的条目）`);
     console.log(`  待翻译草稿:    ${merged.drafts.length} 条累计`);
     console.log(`\n输出: ${outPath}`);
     console.log(`      ${args.catalog}`);
 }
 
-main();
+if (require.main === module) {
+    main();
+}
+module.exports = { Extractor, isTranslatableText, isProseLike };

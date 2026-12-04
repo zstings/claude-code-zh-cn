@@ -102,6 +102,21 @@ pnpm run build
 - 更新前运行 `pnpm run lint` 检查代码质量
 - 打包扩展前确保测试通过：`pnpm run test`
 
+### 中性候选分诊工作流
+
+AST 提取器只把**有结构化 UI 锚点**的候选（UI 属性/元素构造/UI 调用/常量引用解析命中）自动合并进 `built-in.js`。没有锚点的字符串（配置对象、运行时才流入节点的常量，可能含系统提示词/tool result）输出到 `scripts/out/neutral-candidates.json`（带 `excerpt` 源码上下文），**默认不进目录**。
+
+分诊是一次性工作，结论持久化在 `translations/neutral-review.json`：
+
+```json
+{ "reviewed": { "Show more": "ui", "Q~": "ignore" } }
+```
+
+- 判定 `"ui"` 的条目下次 `pnpm run extract` 时自动并入目录待翻译草稿（走正常 chinese 填写流程）
+- 判定 `"ignore"` 的条目从清单移除，不再出现
+- `pnpm run extract` 不会重置已分诊条目；每次扫描清单里只有新增未分诊条目
+- key 优先用 `neutral-candidates.json` 里的 `value` 纯文本（如 `"Show more"`），也接受 `original` 原始字节形态（含引号，如 `"\"Show more\""`）
+
 ### 设置面板翻译规范（重要！踩坑记录）
 
 设置面板的翻译目标是 Claude Code 扩展的 `package.json` 中的 `contributes.configuration.properties`。
