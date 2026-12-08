@@ -1,11 +1,11 @@
 /*!
  * Claude Code 内置汉化规则
- * 本文件由 scripts/extract-ast.js 于 2026-12-04 自动生成，可整体重新生成；
+ * 本文件由 scripts/extract-ast.js 于 2026-12-08 自动生成，可整体重新生成；
  * 但 chinese 字段的人工填写会被保留，请放心编辑翻译内容。
  *
- * 提取来源: Claude Code 2.1.335 webview/index.js（AST 语义锚点提取）
- * 目录版本: 1.0.0    规则总数: 2315
- *   生效: 1939    保留期(未命中): 169    待翻译: 207
+ * 提取来源: Claude Code 2.1.339 webview/index.js（AST 语义锚点提取）
+ * 目录版本: 1.0.0    规则总数: 2505
+ *   生效: 1838    保留期(未命中): 270    待翻译: 397
  *
  * 生命周期说明：
  *   - 规则在扫描中未命中时进入"保留期"（默认 30 天），注释中标注标记日期与到期日期；
@@ -16,9 +16,9 @@
 module.exports = {
     version: "1.0.0",
     description: "Claude Code 内置汉化规则",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-08",
     translations: [
-        // ================= 生效规则（1939 条） =================
+        // ================= 生效规则（1838 条） =================
         {"original":"`\\$\\{([^}]+)\\} input, \\$\\{([^}]+)\\} output, \\$\\{([^}]+)\\} cache read, \\$\\{([^}]+)\\} cache write`","chinese":"`${$1} 输入，${$2} 输出，${$3} 缓存读取，${$4} 缓存写入`","regex":true,"flags":"g"},
         {"original":"\"Skills and agents\"","chinese":"\"技能与智能体\""},
         {"original":"\"What Claude sees\"","chinese":"\"Claude 看到的内容\""},
@@ -55,8 +55,6 @@ module.exports = {
         {"original":"to focus or unfocus Claude","chinese":"以聚焦或取消聚焦 Claude 窗口"},
         {"original":"\"Ask Claude to edit…\"","chinese":"\"请求 Claude 进行编辑…\""},
         {"original":"\"Plugins\"","chinese":"\"插件\""},
-        {"original":"\"Continue in Terminal to manage plugins?\"","chinese":"\"前往终端管理插件？\""},
-        {"original":"\"After installing plugins, reload this extension to use them here.\"","chinese":"\"安装插件后，请重新加载扩展以在此使用。\""},
         {"original":"\"Output styles\"","chinese":"\"输出样式\""},
         {"original":"\"Hooks\"","chinese":"\"钩子\""},
         {"original":"\"Memory\"","chinese":"\"记忆\""},
@@ -120,7 +118,6 @@ module.exports = {
         {"original":"\"Rewind code\"","chinese":"\"回滚代码\""},
         {"original":"\"Continue\"","chinese":"\"继续\""},
         {"original":"\"Rewind\"","chinese":"\"回滚\""},
-        {"original":"\"Never mind\"","chinese":"\"蒜鸟蒜鸟\""},
         {"original":"\"Checking code changes…\"","chinese":"\"正在检查代码更改…\""},
         {"original":"\"Code rewind successful\"","chinese":"\"回滚代码成功\""},
         {"original":"\"Message actions\"","chinese":"\"消息操作\""},
@@ -139,7 +136,6 @@ module.exports = {
         {"original":"\"Weekly (7 day)\"","chinese":"\"每周（7 天）\""},
         {"original":"\"Weekly Sonnet\"","chinese":"\"每周 Sonnet 模型\""},
         {"original":"\"Loading usage data…\"","chinese":"\"正在加载使用数据…\""},
-        {"original":"\"Continue in Terminal\"","chinese":"\"在终端继续\""},
         {"original":"\"Update Todos\"","chinese":"\"更新待办事项\""},
         {"original":"\"Write\"","chinese":"\"写入\""},
         {"original":"\"Read\"","chinese":"\"读取\""},
@@ -151,7 +147,6 @@ module.exports = {
         {"original":"\"ReadCoalesced\"","chinese":"\"合并读取\""},
         {"original":"\"What to do first? Ask about this codebase or we can start writing code.\"","chinese":"\"接下来做什么？您可以先询问关于此代码库的问题，或者我们直接开始编写代码。\""},
         {"original":"\"No files found\"","chinese":"\"未找到文件\""},
-        {"original":"\"Yes, allow all edits this session\"","chinese":"\"是的，允许本次会话中的所有编辑\""},
         {"original":"\"this project (just you)\"","chinese":"\"此项目（仅限你）\""},
         {"original":"\"all projects\"","chinese":"\"所有项目\""},
         {"original":"\"this project (shared)\"","chinese":"\"此项目（共享）\""},
@@ -160,7 +155,6 @@ module.exports = {
         {"original":"\"Saves to ~/.claude/settings.json\"","chinese":"\"保存到 ~/.claude/settings.json\""},
         {"original":"\"Saves to .claude/settings.json (shared with team)\"","chinese":"\"保存到 .claude/settings.json（共享团队）\""},
         {"original":"\"Only for this session (not saved)\"","chinese":"\"仅对这个会话（未保存）\""},
-        {"original":" tool output`","chinese":" 工具输出`"},
         {"original":"\"Tell Claude what to do instead\"","chinese":"\"改为告诉 Claude 该做什么\""},
         {"original":"\"Yes, return to normal mode\"","chinese":"\"是的，返回普通模式\""},
         {"original":"\"Esc to cancel\"","chinese":"\"按 Esc 取消\""},
@@ -306,7 +300,6 @@ module.exports = {
         {"original":"\"Memory files\"","chinese":"\"记忆文件\""},
         {"original":"\"Compacting\"","chinese":"\"正在压缩\""},
         {"original":"\"Session paused\"","chinese":"\"会话已暂停\""},
-        {"original":"\"After making changes, exit Claude in Terminal, and reload the IDE extension to use them here.\"","chinese":"\"修改后，请退出终端中的 Claude 并重新加载 IDE 扩展以使其生效。\""},
         {"original":"\"Learn more about MCP\"","chinese":"\"了解更多关于 MCP 的信息\""},
         {"original":"\"Not Specified\"","chinese":"\"未指定\""},
         {"original":"\"Authenticate\"","chinese":"\"认证\""},
@@ -334,12 +327,8 @@ module.exports = {
         {"original":"\"Tap or hold to record\"","chinese":"\"点击或长按以录音\""},
         {"original":"\"Stop recording\"","chinese":"\"停止录音\""},
         {"original":"\"Browser connected\"","chinese":"\"浏览器已连接\""},
-        {"original":"\"Connect\"","chinese":"\"连接\""},
         {"original":"\"Disconnect browser\"","chinese":"\"断开浏览器\""},
         {"original":"\"Browse the web\"","chinese":"\"浏览网页\""},
-        {"original":"\"Jupyter notebook detected\"","chinese":"\"检测到 Jupyter Notebook\""},
-        {"original":"\"Notebook connected\"","chinese":"\"Notebook 已连接\""},
-        {"original":"\"Disconnect notebook\"","chinese":"\"断开 Notebook\""},
         {"original":"\"How is Claude doing this session?\"","chinese":"\"Claude 在本次会话中表现如何？\""},
         {"original":"\"Thanks for the feedback!\"","chinese":"\"感谢您的反馈！\""},
         {"original":"\"Send feedback and keep planning\"","chinese":"\"发送反馈并继续规划\""},
@@ -352,8 +341,6 @@ module.exports = {
         {"original":"\"No sessions yet\"","chinese":"\"暂无会话\""},
         {"original":"\"Loading sessions…\"","chinese":"\"正在加载会话…\""},
         {"original":"\"Rename session\"","chinese":"\"重命名会话\""},
-        {"original":"\"Learn your next skill\"","chinese":"\"学习下一个技能\""},
-        {"original":"\"Install and manage plugins\"","chinese":"\"安装和管理插件\""},
         {"original":"\"Claude’s Plan\"","chinese":"\"Claude 的计划\""},
         {"original":"\"Filter commands…\"","chinese":"\"筛选命令…\""},
         {"original":"\"Upload a file to include in your message\"","chinese":"\"上传文件以添加到您的消息中\""},
@@ -394,9 +381,7 @@ module.exports = {
         {"original":"\"Mention file\"","chinese":"\"引用文件\""},
         {"original":"\"Add files or folders to your message\"","chinese":"\"将文件或文件夹添加到您的消息中\""},
         {"original":"\"Auto-memory\"","chinese":"\"自动记忆\""},
-        {"original":"\" to navigate\"","chinese":"\" 导航\""},
         {"original":"\" to navigate · \"","chinese":"\" 导航 · \""},
-        {"original":"\" to select\"","chinese":"\" 选择\""},
         {"original":"\" to select · \"","chinese":"\" 选择 · \""},
         {"original":"\" to close\"","chinese":"\" 关闭\""},
         {"original":"\"to close\"","chinese":"\"关闭\""},
@@ -409,7 +394,6 @@ module.exports = {
         {"original":"\"[Image]\"","chinese":"\"[图片]\"","context":"prop:children"},
         {"original":"\"Compact\"","chinese":"\"压缩\"","context":"prop:children"},
         {"original":"\"Default\"","chinese":"\"默认\"","context":"prop:label"},
-        {"original":"\"Restore\"","chinese":"\"还原\"","context":"prop:label"},
         {"original":"\"Save to\"","chinese":"\"保存到\"","context":"prop:label"},
         {"original":"\"Show it\"","chinese":"\"显示\"","context":"prop:label"},
         {"original":"\"MCP tool\"","chinese":"\"MCP 工具\"","context":"prop:label"},
@@ -418,7 +402,6 @@ module.exports = {
         {"original":"\"Exit code\"","chinese":"\"退出码\"","context":"prop:label"},
         {"original":"\"Open diff\"","chinese":"\"打开 diff\"","context":"prop:children"},
         {"original":"\"Agent map\"","chinese":"\"智能体地图\"","context":"prop:title"},
-        {"original":"\"Canceled.\"","chinese":"\"已取消。\"","context":"prop:children"},
         {"original":"\"Show logs\"","chinese":"\"显示日志\"","context":"prop:children"},
         {"original":"\"Clearing…\"","chinese":"\"清除中…\"","context":"prop:children"},
         {"original":"\"Uninstall\"","chinese":"\"卸载\"","context":"prop:label"},
@@ -436,7 +419,6 @@ module.exports = {
         {"original":"\"Copy message\"","chinese":"\"复制消息\"","context":"prop:label"},
         {"original":"\"Plugin panes\"","chinese":"\"插件面板\"","context":"prop:aria-label"},
         {"original":"\"Save to file\"","chinese":"\"保存到文件\"","context":"prop:label"},
-        {"original":"\"Restore code\"","chinese":"\"回滚代码\"","context":"prop:label"},
         {"original":"\"Refresh list\"","chinese":"\"刷新列表\"","context":"prop:label"},
         {"original":"\"Turn both on\"","chinese":"\"全部开启\"","context":"prop:label"},
         {"original":"\"Show diagram\"","chinese":"\"显示图表\"","context":"prop:children"},
@@ -463,11 +445,9 @@ module.exports = {
         {"original":"\"Mark as unread\"","chinese":"\"标为未读\"","context":"prop:label"},
         {"original":"\"Command message\"","chinese":"\"命令消息\"","context":"prop:label"},
         {"original":"\"another session\"","chinese":"\"另一个会话\"","context":"prop:showNotification"},
-        {"original":"\"Open transcript\"","chinese":"\"打开对话记录\"","context":"prop:children"},
         {"original":"\"Unattended runs\"","chinese":"\"无人值守运行\"","context":"prop:label"},
         {"original":"\"Sandboxed setup\"","chinese":"\"沙盒内设置\"","context":"prop:label"},
         {"original":"\"Archive session\"","chinese":"\"归档会话\"","context":"prop:label"},
-        {"original":"\"Copy session ID\"","chinese":"\"复制会话 ID\"","context":"prop:label"},
         {"original":"\"Command contents\"","chinese":"\"命令内容\"","context":"prop:label"},
         {"original":"\"Model (optional)\"","chinese":"\"模型（可选）\"","context":"prop:label"},
         {"original":"\"Permission rules\"","chinese":"\"权限规则\"","context":"prop:title"},
@@ -488,7 +468,6 @@ module.exports = {
         {"original":"\"Switch to plan mode\"","chinese":"\"切换到计划模式\"","context":"prop:label"},
         {"original":"\"Runs a shell command\"","chinese":"\"运行 shell 命令\"","context":"prop:description"},
         {"original":"\"SSE (remote, legacy)\"","chinese":"\"SSE（远程，旧版）\"","context":"prop:label"},
-        {"original":"\"Restore conversation\"","chinese":"\"恢复对话\"","context":"prop:label"},
         {"original":"\"Build a custom style\"","chinese":"\"构建自定义样式\"","context":"prop:title"},
         {"original":"\"Disable for everyone\"","chinese":"\"对所有人停用\"","context":"prop:label"},
         {"original":"\"No questions provided\"","chinese":"\"未提供问题\"","context":"prop:children"},
@@ -497,7 +476,6 @@ module.exports = {
         {"original":"\"Add a note (optional)\"","chinese":"\"添加备注（可选）\"","context":"prop:placeholder"},
         {"original":"\"Auto mode is too slow\"","chinese":"\"自动模式太慢\"","context":"prop:label"},
         {"original":"\"Switch to manual mode\"","chinese":"\"切换到手动模式\"","context":"prop:label"},
-        {"original":"\"This is the new look.\"","chinese":"\"这是新版界面。\"","context":"prop:text"},
         {"original":"\"Refresh and try again\"","chinese":"\"刷新后重试\"","context":"prop:label"},
         {"original":"\"Add marketplace again\"","chinese":"\"重新添加市场源\"","context":"prop:label"},
         {"original":"\"Run command and update\"","chinese":"\"运行命令并更新\"","context":"prop:label"},
@@ -510,7 +488,6 @@ module.exports = {
         {"original":"\"It may have saved data.\"","chinese":"\"它可能已保存数据。\"","context":"prop:message"},
         {"original":"\"Uninstall and keep data\"","chinese":"\"卸载并保留数据\"","context":"prop:label"},
         {"original":"\"Remove this marketplace?\"","chinese":"\"移除此市场源？\"","context":"prop:title"},
-        {"original":"\"Troubleshooting resources\"","chinese":"\"故障排除资源\"","context":"prop:children"},
         {"original":"\"The list was out of date.\"","chinese":"\"列表已过期。\"","context":"prop:message"},
         {"original":"\"Uninstall and delete data\"","chinese":"\"卸载并删除数据\"","context":"prop:label"},
         {"original":"\"Older steps are not shown\"","chinese":"\"不显示更早的步骤\"","context":"prop:children"},
@@ -523,7 +500,6 @@ module.exports = {
         {"original":"\"Answer first, then compact.\"","chinese":"\"先回答，再压缩。\"","context":"prop:title"},
         {"original":"\"Connects to a server by URL\"","chinese":"\"通过 URL 连接到服务器\"","context":"prop:description"},
         {"original":"\"The session will be forked.\"","chinese":"\"将复刻此会话。\"","context":"prop:description"},
-        {"original":"\"Claude Code has a new look.\"","chinese":"\"Claude Code 有了新界面。\"","context":"prop:text"},
         {"original":"\"Open the “New Look” setting\"","chinese":"\"打开“新界面”设置\"","context":"prop:description"},
         {"original":"\"Continue a previous session\"","chinese":"\"继续上一个会话\"","context":"prop:description"},
         {"original":"\"Sign in to your organization\"","chinese":"\"登录到你的组织\"","context":"prop:label"},
@@ -536,13 +512,11 @@ module.exports = {
         {"original":"\"Posts the hook input to a URL\"","chinese":"\"将钩子输入提交到 URL\"","context":"prop:description"},
         {"original":"\"Input (JSON object, optional)\"","chinese":"\"输入（JSON 对象，可选）\"","context":"prop:label"},
         {"original":"\"Timeout in seconds (optional)\"","chinese":"\"超时秒数（可选）\"","context":"prop:label"},
-        {"original":"\"Restore code and conversation\"","chinese":"\"回滚代码和对话\"","context":"prop:label"},
         {"original":"\"Switch to bypass permissions?\"","chinese":"\"切换到绕过权限验证模式？\"","context":"prop:title"},
         {"original":"\"Runs a command on your machine\"","chinese":"\"在你的机器上运行命令\"","context":"prop:description"},
         {"original":"\"Private to you in this project\"","chinese":"\"在此项目中仅你可见\"","context":"prop:description"},
         {"original":"\"This plugin wasn't uninstalled.\"","chinese":"\"此插件未卸载。\"","context":"prop:title"},
         {"original":"\"Start new session in this group\"","chinese":"\"在此分组中开启新会话\"","context":"prop:label"},
-        {"original":"\"The path has unusual characters.\"","chinese":"\"路径含有异常字符。\"","context":"prop:children"},
         {"original":"\"Highlight code and ask for edits\"","chinese":"\"选中代码并请求修改\"","context":"prop:title"},
         {"original":"\"Commands run outside the sandbox\"","chinese":"\"命令在沙盒外运行\"","context":"prop:description"},
         {"original":"\"Add browser tabs to your message\"","chinese":"\"将浏览器标签页添加到消息\"","context":"prop:title"},
@@ -606,7 +580,6 @@ module.exports = {
         {"original":"\"Remote Control is off, so this session can’t be sent\"","chinese":"\"远程控制未开启，此会话无法被发送\"","context":"prop:title"},
         {"original":"\"Ask a quick side question without interrupting Claude\"","chinese":"\"快速提一个侧边问题，不打断 Claude\"","context":"prop:description"},
         {"original":"\"Environment variables allowed in headers (one per line)\"","chinese":"\"允许在请求头中使用的环境变量（每行一个）\"","context":"prop:label"},
-        {"original":"\"The session will be forked. The code will be unchanged.\"","chinese":"\"将复刻此会话。代码保持不变。\"","context":"prop:description"},
         {"original":"\"This plugin was uninstalled, but it's still on for you.\"","chinese":"\"此插件已卸载，但对你仍然开启。\"","context":"prop:title"},
         {"original":"\"Available in all your projects (~/.claude/settings.json)\"","chinese":"\"在所有项目中可用 (~/.claude/settings.json)\"","context":"prop:description"},
         {"original":"\"Your /loop ended. To start it again, send the same /loop.\"","chinese":"\"你的 /loop 已结束。再次发送相同的 /loop 即可重新开始。\"","context":"prop:showNotification"},
@@ -642,8 +615,6 @@ module.exports = {
         {"original":"\"We've updated our Consumer Terms and Privacy Policy. You must run claude in the terminal to review the updated terms.\"","chinese":"\"我们更新了消费者条款和隐私政策。你必须在终端中运行 claude 查看更新后的条款。\"","context":"prop:message"},
         {"original":"`Your organization set \"crossSessionInbound\" to \"hold\", so Claude hasn't seen it. Ask your admin to change that setting.`","chinese":"`你的组织将 \"crossSessionInbound\" 设为 \"hold\"，因此 Claude 尚未看到它。请管理员更改该设置。`","context":"prop:text"},
         {"original":"\"Turn it on to update it. Your organization's settings can also block the command it needs, and then it still won't update.\"","chinese":"\"开启它即可更新。你组织的设置也可能阻止其所需命令，届时仍无法更新。\"","context":"prop:message"},
-        {"original":"\"“New Look” is on in Settings. A reload shows it, but interrupts Claude, stops background tasks, and clears unsent messages in this window.\"","chinese":"\"设置中已开启“新界面”。重新加载后生效，但会中断 Claude、停止后台任务，并清空此窗口中未发送的消息。\"","context":"prop:text"},
-        {"original":"\"Claude knows which file you're viewing in VS Code, and can see what's selected. Highlight code in the editor, then prompt Claude to edit it.\"","chinese":"\"Claude 知道你在 VS Code 中查看的文件，并能看到选中的内容。在编辑器中选中代码，然后让 Claude 修改。\"","context":"prop:description"},
         {"original":"\"We've updated our Consumer Terms and Privacy Policy. To continue, accept them on claude.ai, signed in with the account you use for Claude Code.\"","chinese":"\"我们更新了消费者条款和隐私政策。请使用 Claude Code 账户登录 claude.ai 接受后继续。\"","context":"prop:message"},
         {"original":"\"It's turned on in .claude/settings.json, which your team shares, so uninstalling it removes it for everyone on your team who uses this project.\"","chinese":"\"它在团队共享的 .claude/settings.json 中开启，卸载后将对此项目中所有团队成员移除。\"","context":"prop:message"},
         {"original":"\"Open the mode menu and choose Plan. Shift+Tab in the message box switches modes too. Claude then writes a detailed plan before it edits any code.\"","chinese":"\"打开模式菜单并选择计划模式。输入框中按 Shift+Tab 也可切换模式。Claude 会先写出详细计划再修改代码。\"","context":"prop:description"},
@@ -669,22 +640,18 @@ module.exports = {
         {"original":"\"Allow \",([^,\\]\\[]+)","chinese":"\"允许 \",$1","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
         {"original":"([^,\\]\\[]+),\" blank lines\"","chinese":"$1,\" 个空行\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
         {"original":"`Show ([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?)`","chinese":"`显示 $1$2`","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
-        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"`U+$1 并不是它看起来那样的字符。`","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"medium","riskReason":"句中占位符"},
         {"original":"\"Inserts a \",([^,\\]\\[]+),\" cell\",\" \",([^,\\]\\[]+)","chinese":"\"插入 \",$1,\" 单元格\",\" \",$2","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
         {"original":"\"Deletes cell \",([^,\\]\\[]+)","chinese":"\"删除单元格 \",$1","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
         {"original":"\"Replaces cell \",([^,\\]\\[]+),\" with a \",([^,\\]\\[]+),\" cell\"","chinese":"\"将单元格 \",$1,\" 替换为 \",$2,\" 单元格\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+静态段含介词/连词"},
         {"original":"([^,\\]\\[]+),\" cell \",([^,\\]\\[]+)","chinese":"$1,\" 单元格 \",$2","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元"},
         {"original":"([^,\\]\\[]+),\" Held for your review\\. Run /settings-review in a terminal session to apply it\\.\"","chinese":"$1,\" 已暂扣待你审查。在终端会话中运行 /settings-review 以应用。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         {"original":"\"Unsupported content type: \",([^,\\]\\[]+)","chinese":"\"不支持的内容类型：\",$1","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
-        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"\"等待你的授权\",$1,\"。请在该会话的权限卡片中处理。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
         {"original":"`Collapse ([^,\"'`]{1,60}?)`","chinese":"`折叠 $1`","regex":true,"flags":"g","context":"prop:aria-label","hits":1,"risk":"low","riskReason":"尾部占位符,线性替换"},
         {"original":"([^,\\]\\[]+),\" \",\"could not be parsed, so hooks defined there are not shown and will not run\\.\"","chinese":"$1,\" \",\"无法解析，其中定义的钩子不会显示也不会运行。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词"},
         {"original":"\"Safe mode: hooks from settings files are suspended and will not run this session\",([^,\\]\\[]+),\"; session hooks created by /goal, agents, and skills still run\\. Settings edits save but don't load until safe mode is off\\.\",\" \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"\"安全模式：来自设置文件的钩子已暂停，本会话不会运行\",$1,\"；/goal、智能体和技能创建的会话钩子仍会运行。设置修改会保存，但安全模式关闭前不会加载。\",\" \",$2,\" 以重新启用。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词"},
         {"original":"\"Bare mode: hooks from settings files, plugins, and managed policies are disabled and will not run this session; session hooks created by /goal, agents, and skills still run\\. \",([^,\\]\\[]+),\" to re-enable\\.\"","chinese":"\"裸模式：来自设置文件、插件和托管策略的钩子已停用，本会话不会运行；/goal、智能体和技能创建的会话钩子仍会运行。 \",$1,\" 以重新启用。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         {"original":"`Couldn’t save the file: ([^,\"'`]{1,60}?)`","chinese":"`无法保存文件：$1`","regex":true,"flags":"g","context":"prop:text","hits":1,"risk":"high","riskReason":"复数三元"},
         {"original":"([^,\\]\\[]+),\" directories\"","chinese":"$1,\" 个目录\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"medium","riskReason":"句中占位符"},
-        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"\" 以及对 \",$1,\" 的访问权限\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
-        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"\"，以及对 \",$1,\" 的访问权限\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
         {"original":"\"Yes, allow access to \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"是的，允许访问 \",$1,$2,$3,$4","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(4)+静态段含介词/连词"},
         {"original":"([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),\" to switch\"","chinese":"$1,$2,$3,\" 以切换\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词"},
         {"original":"`Stay in ([^,\"'`]{1,60}?)`","chinese":"`留在 $1`","regex":true,"flags":"g","context":"prop:label","hits":1,"risk":"high","riskReason":"静态段含介词/连词"},
@@ -724,11 +691,9 @@ module.exports = {
         {"original":"\"Category\"","chinese":"\"类别\"","context":"prop:children"},
         {"original":"\"Turn off\"","chinese":"\"关闭\"","context":"prop:children"},
         {"original":"\"Add rule\"","chinese":"\"添加规则\"","context":"prop:children"},
-        {"original":"\"Closing…\"","chinese":"\"关闭中…\"","context":"prop:children"},
         {"original":"\"Messages\"","chinese":"\"消息\"","context":"prop:aria-label"},
         {"original":"\"Selected\"","chinese":"\"已选中\"","context":"prop:aria-description"},
         {"original":"\"Diff View\"","chinese":"\"Diff 视图\"","context":"prop:children"},
-        {"original":"\"Copy link\"","chinese":"\"复制链接\"","context":"prop:children"},
         {"original":"\"Copy Link\"","chinese":"\"复制链接\"","context":"prop:children"},
         {"original":"\"Edit hook\"","chinese":"\"编辑钩子\"","context":"prop:children"},
         {"original":"\"Save hook\"","chinese":"\"保存钩子\"","context":"prop:children"},
@@ -742,7 +707,6 @@ module.exports = {
         {"original":"\"Categories\"","chinese":"\"类别\"","context":"prop:aria-label"},
         {"original":"\"Add server\"","chinese":"\"添加服务器\"","context":"prop:children"},
         {"original":"\"Disabling…\"","chinese":"\"停用中…\"","context":"prop:children"},
-        {"original":"\"Hide tools\"","chinese":"\"隐藏工具\"","context":"prop:children"},
         {"original":"\"to go back\"","chinese":"\"以返回\"","context":"prop:children"},
         {"original":"\" · current\"","chinese":"\" · 当前\"","context":"prop:children"},
         {"original":"\"Authorized\"","chinese":"\"已授权\"","context":"prop:children"},
@@ -770,7 +734,6 @@ module.exports = {
         {"original":"\"Message text\"","chinese":"\"消息文本\"","context":"prop:aria-label"},
         {"original":"\"Hide tools ▴\"","chinese":"\"隐藏工具 ▴\"","context":"prop:children"},
         {"original":"\"Not detected\"","chinese":"\"未检测到\"","context":"prop:children"},
-        {"original":"\"Bad response\"","chinese":"\"不好的回复\"","context":"prop:aria-label"},
         {"original":"\"Dependencies\"","chinese":"\"依赖项\"","context":"prop:children"},
         {"original":"\"Restrictions\"","chinese":"\"限制\"","context":"prop:children"},
         {"original":"\"Send request\"","chinese":"\"发送请求\"","context":"prop:children"},
@@ -787,7 +750,6 @@ module.exports = {
         {"original":"\"Dismiss error\"","chinese":"\"忽略错误\"","context":"prop:aria-label"},
         {"original":"\"Reconnecting…\"","chinese":"\"重新连接中…\"","context":"prop:children"},
         {"original":"\" · switching…\"","chinese":"\" · 切换中…\"","context":"prop:children"},
-        {"original":"\"Good response\"","chinese":"\"好的回复\"","context":"prop:aria-label"},
         {"original":"\"Message input\"","chinese":"\"消息输入框\"","context":"prop:aria-label"},
         {"original":"\"End of command\"","chinese":"\"命令结束\"","context":"prop:label"},
         {"original":"\"Remove comment\"","chinese":"\"移除批注\"","context":"prop:title"},
@@ -799,19 +761,15 @@ module.exports = {
         {"original":"\"Usage by model\"","chinese":"\"按模型查看用量\"","context":"prop:children"},
         {"original":"\"Get more usage\"","chinese":"\"获取更多用量\"","context":"prop:children"},
         {"original":"\"Reload plugins\"","chinese":"\"重新加载插件\"","context":"prop:title"},
-        {"original":"\"VSCode Problems\"","chinese":"\"VSCode 问题\"","context":"prop:children"},
         {"original":"\"A settings file\"","chinese":"\"某个设置文件\"","context":"prop:children"},
         {"original":"\"Filter servers…\"","chinese":"\"筛选服务器…\"","context":"prop:placeholder"},
         {"original":"\"to stop editing\"","chinese":"\"以停止编辑\"","context":"prop:children"},
-        {"original":"\"What to restore\"","chinese":"\"要还原的内容\"","context":"prop:aria-label"},
-        {"original":"\"has not changed\"","chinese":"\"未发生更改\"","context":"prop:children"},
         {"original":"\"Permission rule\"","chinese":"\"权限规则\"","context":"prop:aria-label"},
         {"original":"\"Show in session\"","chinese":"\"在会话中显示\"","context":"prop:children"},
         {"original":"\"Loading skills…\"","chinese":"\"正在加载技能…\"","context":"prop:children"},
         {"original":"\"Loading status…\"","chinese":"\"正在加载状态…\"","context":"prop:children"},
         {"original":"\"Search sessions\"","chinese":"\"搜索会话\"","context":"prop:title"},
         {"original":"\"Session manager\"","chinese":"\"会话管理器\"","context":"prop:children"},
-        {"original":"\"VS Code problems\"","chinese":"\"VS Code 问题\"","context":"prop:children"},
         {"original":"\"Drawing diagram…\"","chinese":"\"正在绘制图表…\"","context":"prop:children"},
         {"original":"\"Filter by status\"","chinese":"\"按状态筛选\"","context":"prop:title"},
         {"original":"\"Remove attachment\"","chinese":"\"移除附件\"","context":"prop:title"},
@@ -835,7 +793,6 @@ module.exports = {
         {"original":"\" Configure them in \"","chinese":"\" 在其中配置：\"","context":"prop:children"},
         {"original":"\"No matching servers\"","chinese":"\"没有匹配的服务器\"","context":"prop:children"},
         {"original":"\"Rewind code to here\"","chinese":"\"回滚代码到此处\"","context":"prop:children"},
-        {"original":"\"Learn how we use it\"","chinese":"\"了解我们如何使用它\"","context":"prop:children"},
         {"original":"\"No matching plugins\"","chinese":"\"没有匹配的插件\"","context":"prop:children"},
         {"original":"\"Claude Code session\"","chinese":"\"Claude Code 会话\"","context":"prop:aria-label"},
         {"original":"\"Uncommitted changes\"","chinese":"\"未提交的更改\"","context":"prop:aria-label"},
@@ -864,7 +821,6 @@ module.exports = {
         {"original":"\"Branch switch failed: \"","chinese":"\"分支切换失败：\"","context":"prop:children"},
         {"original":"\"Expand session manager\"","chinese":"\"展开会话管理器\"","context":"prop:title"},
         {"original":"\"Expand account & usage\"","chinese":"\"展开账户与用量\"","context":"prop:title"},
-        {"original":"\"Learn your next skill →\"","chinese":"\"学习你的下一项技能 →\"","context":"prop:children"},
         {"original":"\"Compacting conversation\"","chinese":"\"压缩对话中\"","context":"prop:children"},
         {"original":"\"Turn it on in Settings.\"","chinese":"\"在设置中开启。\"","context":"prop:children"},
         {"original":"\"Open user settings file\"","chinese":"\"打开用户设置文件\"","context":"prop:children"},
@@ -895,16 +851,12 @@ module.exports = {
         {"original":"\"No output styles available\"","chinese":"\"没有可用的输出样式\"","context":"prop:children"},
         {"original":"\"What you can do about this\"","chinese":"\"你可以采取的措施\"","context":"prop:title"},
         {"original":"\"How do you want to sign in?\"","chinese":"\"你想如何登录？\"","context":"prop:children"},
-        {"original":"\" and all edits this session\"","chinese":"\" 以及本次会话的所有修改\"","context":"prop:children"},
         {"original":"\"Press Enter to compact now.\"","chinese":"\"按 Enter 立即压缩。\"","context":"prop:hint"},
         {"original":"\"Start one at claude.ai/code\"","chinese":"\"在 claude.ai/code 开启一个\"","context":"prop:children"},
         {"original":"\"Fork session and rewind code\"","chinese":"\"复刻会话并回滚代码\"","context":"prop:children"},
-        {"original":"\", and all edits this session\"","chinese":"\"，以及本次会话的所有修改\"","context":"prop:children"},
-        {"original":"\"This edit can join two lines.\"","chinese":"\"此修改可以合并两行。\"","context":"prop:children"},
         {"original":"\"To add or modify hooks, edit \"","chinese":"\"要添加或修改钩子，请编辑 \"","context":"prop:children"},
         {"original":"\"Reload the window to continue.\"","chinese":"\"重新加载窗口以继续。\"","context":"prop:children"},
         {"original":"\"Anthropic Console (no API key)\"","chinese":"\"Anthropic Console（无 API key）\"","context":"prop:children"},
-        {"original":"\"Learn how we use your feedback\"","chinese":"\"了解我们如何使用你的反馈\"","context":"prop:children"},
         {"original":"\"No permission rules are saved.\"","chinese":"\"未保存任何权限规则。\"","context":"prop:children"},
         {"original":"\"Click to see usage or compact.\"","chinese":"\"点击查看用量或压缩。\"","context":"prop:hint"},
         {"original":"\"Trust marketplace and continue\"","chinese":"\"信任市场源并继续\"","context":"prop:children"},
@@ -921,7 +873,6 @@ module.exports = {
         {"original":"\"The change has unusual characters.\"","chinese":"\"修改内容含有异常字符。\"","context":"prop:text"},
         {"original":"\"Cloud sessions could not be loaded\"","chinese":"\"无法加载云端会话\"","context":"prop:children"},
         {"original":"\"The address has unusual characters.\"","chinese":"\"地址含有异常字符。\"","context":"prop:children"},
-        {"original":"\"The new text has CRLF line endings.\"","chinese":"\"新文本含有 CRLF 换行符。\"","context":"prop:children"},
         {"original":"\" (managed policy hooks still apply)\"","chinese":"\"（托管策略钩子仍然生效）\"","context":"prop:children"},
         {"original":"\"Sign in with your claude.ai account\"","chinese":"\"使用你的 claude.ai 账户登录\"","context":"prop:children"},
         {"original":"\"sign in on a page that shows a code\"","chinese":"\"在显示授权码的页面上登录\"","context":"prop:children"},
@@ -936,7 +887,6 @@ module.exports = {
         {"original":"\"Claude’s request, before it was changed\"","chinese":"\"Claude 的原始请求（修改前）\"","context":"prop:children"},
         {"original":"\"Choose your organization in the browser\"","chinese":"\"在浏览器中选择你的组织\"","context":"prop:children"},
         {"original":"\"This agent’s transcript isn’t available.\"","chinese":"\"此智能体的对话记录不可用。\"","context":"prop:children"},
-        {"original":"\"Sign-in needed. Authenticate to connect.\"","chinese":"\"需要登录。请先认证以连接。\"","context":"prop:children"},
         {"original":"\"Waiting for the sign-in in your browser…\"","chinese":"\"正在等待浏览器中的登录…\"","context":"prop:children"},
         {"original":"\" Set by a higher-priority configuration.\"","chinese":"\" 由更高优先级的配置设定。\"","context":"prop:children"},
         {"original":"\"Matcher (leave empty to match everything)\"","chinese":"\"匹配器（留空匹配全部）\"","context":"prop:label"},
@@ -945,7 +895,6 @@ module.exports = {
         {"original":"\"What you typed or pasted here was dropped.\"","chinese":"\"你在此输入或粘贴的内容已被丢弃。\"","context":"prop:children"},
         {"original":"\"Command pattern, for example npm run test:*\"","chinese":"\"命令模式，例如 npm run test:*\"","context":"prop:placeholder"},
         {"original":"\"Approximate · sessions on this machine only\"","chinese":"\"近似值 · 仅统计本机上的会话\"","context":"prop:children"},
-        {"original":"\"Lines can join if this edit starts mid-line.\"","chinese":"\"如果此修改从行中间开始，行可能会合并。\"","context":"prop:children"},
         {"original":"\"Pay for API usage without creating an API key\"","chinese":"\"按 API 用量付费，无需创建 API key\"","context":"prop:children"},
         {"original":"\"Conversation was compacted to free up context.\"","chinese":"\"对话已压缩以释放上下文。\"","context":"prop:children"},
         {"original":"\"Waiting for your answer in the editor's dialog…\"","chinese":"\"正在等待你在编辑器对话框中的回答…\"","context":"prop:children"},
@@ -969,7 +918,6 @@ module.exports = {
         {"original":"\"This file is not plain text, so it can only be edited in the editor.\"","chinese":"\"此文件不是纯文本，因此只能在编辑器中编辑。\"","context":"prop:children"},
         {"original":"\"Bookmark a response with the bookmark button under it to keep it here.\"","chinese":"\"使用回复下方的收藏按钮收藏回复，即可保留在这里。\"","context":"prop:children"},
         {"original":"\"Rules you add or remove here are written to the settings file you choose.\"","chinese":"\"在这里添加或移除的规则会写入你选择的设置文件。\"","context":"prop:children"},
-        {"original":"\"Select a message to restore the code and/or conversation from that point.\"","chinese":"\"选择一条消息，从该点还原代码和/或对话。\"","context":"prop:children"},
         {"original":"\"Rules you add or remove here are written to the settings file you choose. \"","chinese":"\"在这里添加或移除的规则会写入你选择的设置文件。 \"","context":"prop:children"},
         {"original":"\"This response can’t be shown because its session history can’t be found or read.\"","chinese":"\"无法显示此回复，因为找不到或无法读取其会话历史。\"","context":"prop:children"},
         {"original":"\"Pay for API usage. Creates an API key in your organization’s Claude Code workspace.\"","chinese":"\"按 API 用量付费。会在你组织的 Claude Code 工作区中创建 API key。\"","context":"prop:children"},
@@ -979,7 +927,6 @@ module.exports = {
         {"original":"\" To try again, choose Continue, then click Switch on the “Branch switch skipped” line.\"","chinese":"\" 要重试，请选择“继续”，然后点击“分支切换已跳过”一行上的“切换”。\"","context":"prop:children"},
         {"original":"\"The agent's earlier messages could not be read; showing what has arrived in this window.\"","chinese":"\"无法读取此智能体较早的消息；显示本窗口已收到的内容。\"","context":"prop:children"},
         {"original":"\"This memory contains hidden characters. They are spelled out above and kept in the file.\"","chinese":"\"此记忆含有隐藏字符。它们已在上方逐字显示，并保留在文件中。\"","context":"prop:children"},
-        {"original":"\"Every command Claude runs must run in the sandbox, unless its pattern is excluded below.\"","chinese":"\"Claude 运行的每条命令都必须在沙盒中运行，除非其模式已在下方排除。\"","context":"prop:children"},
         {"original":"\"Another prompt is waiting under this one. Switching mode can answer it without showing it.\"","chinese":"\"此提示下方还有另一条等待中的提示。切换模式可以在不显示它的情况下回答。\"","context":"prop:children"},
         {"original":"\"If the redirect page shows a connection error, paste the URL from your browser's address bar:\"","chinese":"\"如果重定向页面显示连接错误，请粘贴浏览器地址栏中的 URL:\"","context":"prop:children"},
         {"original":"\"This session runs on another machine, so its permission rules can be viewed here but not changed.\"","chinese":"\"此会话在另一台机器上运行，因此其权限规则在此处只能查看，不能更改。\"","context":"prop:children"},
@@ -1000,7 +947,6 @@ module.exports = {
         {"original":"\"Complete the sign-in in the browser window that opened; it ends on a page that shows a code to paste below. You have five minutes; closing this dialog cancels it.\"","chinese":"\"在已打开的浏览器窗口中完成登录；最后会显示一个需粘贴到下方的授权码页面。你有五分钟时间；关闭此对话框将取消登录。\"","context":"prop:children"},
         {"original":"\"Your organization restricts hooks to managed and plugin sources. Hooks from user, project, local, and flag settings will not run, and managed hooks are not shown here.\"","chinese":"\"你的组织将钩子限制为托管和插件来源。用户、项目、本地和命令行参数设置的钩子不会运行，托管钩子不在此显示。\"","context":"prop:children"},
         {"original":"\"Site-level permissions are inherited from the Chrome extension. Manage permissions in the Chrome extension settings to control which sites Claude can browse, click, and type on.\"","chinese":"\"站点级权限继承自 Chrome 扩展。请在 Chrome 扩展设置中管理权限，以控制 Claude 可以浏览、点击和输入的网站。\"","context":"prop:children"},
-        {"original":"\"The plan was not approved because auto mode is not available right now, and it is the only mode that can carry out a plan in this window. You can try again later, or keep planning.\"","chinese":"\"计划未获批准，因为自动模式当前不可用，而它是此窗口中唯一能执行计划的模式。你可以稍后重试，或继续规划。\"","context":"prop:showNotification"},
         {"original":"\"When on, Claude in Chrome connects in the sessions open in this window and in every new session, here and outside this editor. When off, it connects here only when you use @browser.\"","chinese":"\"开启后，Claude in Chrome 会连接此窗口中打开的会话及每个新会话（无论是否在此编辑器中）。关闭后，仅在你使用 @browser 时才连接。\"","context":"prop:children"},
         {"original":"\"Saved to .mcp.json and shared with everyone who opens this project. In IDE sessions, project servers connect without a separate approval step. If no folder is open, this writes to your home directory.\"","chinese":"\"保存到 .mcp.json，并对所有打开此项目的人共享。在 IDE 会话中，项目服务器无需单独批准即可连接。如果没有打开文件夹，将写入你的主目录。\"","context":"prop:children"},
         {"original":"\"Authorize design-system access with your claude.ai account. This is separate from this session's sign-in and changes nothing else. The authorization is stored on this machine and used by every session on it.\"","chinese":"\"使用你的 claude.ai 账户授权设计系统访问。这与本会话的登录相互独立，不会更改其他内容。授权保存在本机上，供本机上的所有会话使用。\"","context":"prop:children"},
@@ -1016,8 +962,6 @@ module.exports = {
         {"original":"([^,\\]\\[]+),\" more\"","chinese":"$1,\" 更多\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":3},
         {"original":"\"Plugins\",([^,\\]\\[]+)","chinese":"\"插件\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":3},
         {"original":"\"Compacted\",([^,\\]\\[]+)","chinese":"\"已压缩\",$1","regex":true,"flags":"g","risk":"high","riskReason":"复数三元","context":"prop:children","hits":2},
-        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),\" to navigate\"","chinese":"$1,$2,\" 导航\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":2},
-        {"original":"([^,\\]\\[]+),\" to select\"","chinese":"$1,\" 选择\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":2},
         {"original":"\"Tap or hold to record\",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"点按或按住以录制\",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":2},
         {"original":"\"Tap or hold to record\",([^,\\]\\[]+)","chinese":"\"点按或按住以录制\",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":2},
         {"original":"\"from \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"来自 \",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":2},
@@ -1032,8 +976,6 @@ module.exports = {
         {"original":"\"after \",([^,\\]\\[]+)","chinese":"\"在 \",$1,\" 之后\"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Open artifact\",([^,\\]\\[]+)","chinese":"\"打开 Artifact\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Bedrock, Foundry, or Vertex\",([^,\\]\\[]+)","chinese":"\"Bedrock、Foundry 或 Vertex\",$1","regex":true,"flags":"g","risk":"high","riskReason":"复数三元+静态段含介词/连词","context":"prop:children","hits":1},
-        {"original":"\"You've \",([^,\\]\\[]+),\"!\"","chinese":"\"你已经 \",$1,\"！\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
-        {"original":"\"Learn your next skill\",([^,\\]\\[]+)","chinese":"\"学习你的下一项技能\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Report from \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"报告，来自 \",$1,$2,$3","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\" plugin\"","chinese":"$1,\" 个插件\"","regex":true,"flags":"g","risk":"high","riskReason":"复数三元","context":"prop:children","hits":1},
         {"original":"\"Showing the end of \",([^,\\]\\[]+),\" of output\\.\"","chinese":"\"显示输出的末尾 \",$1,\"。\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
@@ -1043,7 +985,6 @@ module.exports = {
         {"original":"\"Spawned by \",([^,\\]\\[]+)","chinese":"\"由 \",$1,\" 派生\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\"Prompt\"","chinese":"$1,\"提示词\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
         {"original":"\"Couldn’t load context usage:\",\" \",([^,\\]\\[]+)","chinese":"\"无法加载上下文用量：\",\" \",$1","regex":true,"flags":"g","risk":"high","riskReason":"复数三元","context":"prop:children","hits":1},
-        {"original":"([^,\\]\\[]+),\" /\",\" \",([^,\\]\\[]+),\" tokens \\(\",([^,\\]\\[]+),\"%\\)\"","chinese":"$1,\" /\",\" \",$2,\" tokens（\",$3,\"%）\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)","context":"prop:children","hits":1},
         {"original":"\"Details · \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"详情 · \",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:children","hits":1},
         {"original":"`below ([^,\"'`]{1,60}?)`","chinese":"`低于 $1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Found \",([^,\\]\\[]+),\" new problem\",([^,\\]\\[]+)","chinese":"\"发现 \",$1,\" 个新问题\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:children","hits":1},
@@ -1064,14 +1005,11 @@ module.exports = {
         {"original":"([^,\\]\\[]+),\" unused \\(\",([^,\\]\\[]+),\"\\)\"","chinese":"$1,\" 未使用（\",$2,\"）\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:children","hits":1},
         {"original":"\"Couldn’t load servers:\",\" \",([^,\\]\\[]+)","chinese":"\"无法加载服务器：\",\" \",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Couldn’t load servers: \",([^,\\]\\[]+)","chinese":"\"无法加载服务器：\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
-        {"original":"\"View tools \\(\",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"查看工具（\",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:children","hits":1},
-        {"original":"`The whole session as plain text, ([^,\"'`]{1,60}?) characters\\.`","chinese":"`整个会话的纯文本，共 $1 个字符。`","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
         {"original":"\"Save to file offers the name\",\" \",([^,\\]\\[]+)","chinese":"\"保存到文件时使用此名称\",\" \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Couldn’t disconnect browser: \",([^,\\]\\[]+)","chinese":"\"无法断开浏览器：\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Claude in Chrome in this session:\",\" \",([^,\\]\\[]+)","chinese":"\"本会话中的 Claude in Chrome：\",\" \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Manage permissions\",([^,\\]\\[]+)","chinese":"\"管理权限\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
         {"original":"\"Reconnect extension\",([^,\\]\\[]+)","chinese":"\"重新连接扩展\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
-        {"original":"\"Thanks for your feedback\",\" · \",([^,\\]\\[]+)","chinese":"\"感谢你的反馈\",\" · \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Couldn’t load permission rules from this session:\",\" \",([^,\\]\\[]+)","chinese":"\"无法从此会话加载权限规则：\",\" \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Rules and workspace directories come from the running session, including approvals made for this session only and rules set when the session started\\.\",\" \",([^,\\]\\[]+),\"Workspace directories are listed here for reference\\.\"","chinese":"\"规则和工作区目录来自正在运行的会话，包括仅对本会话生效的批准以及会话启动时设置的规则。\",\" \",$1,\"工作区目录在此仅作参考显示。\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Settings file failed to load:\",\" \",([^,\\]\\[]+),\" —\",\" \",([^,\\]\\[]+),\"\\. Its settings, including permission rules, are not in effect\\.\"","chinese":"\"设置文件加载失败：\",\" \",$1,\" —\",\" \",$2,\"。其设置（包括权限规则）不会生效。\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":1},
@@ -1092,7 +1030,6 @@ module.exports = {
         {"original":"([^,\\]\\[]+),\" to stop\"","chinese":"$1,\" 停止\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Switched to \",([^,\\]\\[]+)","chinese":"\"已切换到 \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"`([^,\"'`]{1,60}?)\\. Shift\\+Tab goes to the request\\.`","chinese":"`$1。Shift+Tab 回到请求。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:aria-description","hits":1},
-        {"original":"([^,\\]\\[]+),\" to\",\" \",([^,\\]\\[]+)","chinese":"$1,\" 至\",\" \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"`Microphone access is off\\. Turn it on in ([^,\"'`]{1,60}?)\\.`","chinese":"`麦克风访问已关闭。请在 $1 中开启。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"All \",([^,\\]\\[]+),\" built-in \",([^,\\]\\[]+)","chinese":"\"全部 \",$1,\" 个内置 \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\" installs\"","chinese":"$1,\" 次安装\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
@@ -1100,7 +1037,6 @@ module.exports = {
         {"original":"\"Switch to \",([^,\\]\\[]+)","chinese":"\"切换到 \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Edit prompt and retry with \",([^,\\]\\[]+)","chinese":"\"编辑提示词并改用 \",$1,\" 重试\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Couldn’t load status:\",\" \",([^,\\]\\[]+)","chinese":"\"无法加载状态：\",\" \",$1","regex":true,"flags":"g","risk":"high","riskReason":"复数三元","context":"prop:children","hits":1},
-        {"original":"\"Exit code \",([^,\\]\\[]+),\" \",([^,\\]\\[]+)","chinese":"\"退出码 \",$1,\" \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\"Local\"","chinese":"$1,\"本地\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\"Cloud\"","chinese":"$1,\"云端\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
         {"original":"([^,\\]\\[]+),\"Active · \",([^,\\]\\[]+)","chinese":"$1,\"使用中 · \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)","context":"prop:children","hits":1},
@@ -1163,11 +1099,9 @@ module.exports = {
         {"original":"\"Switched model\"","chinese":"\"已切换模型\"","context":"prop:shortLabel"},
         {"original":"\"Proposed change\"","chinese":"\"建议的修改\"","context":"prop:onClick"},
         {"original":"\"Hide onboarding\"","chinese":"\"隐藏新手引导\"","context":"prop:ariaLabel"},
-        {"original":"\"Terminal opened\"","chinese":"\"终端已打开\"","context":"prop:component"},
         {"original":"\"Remove bookmark\"","chinese":"\"移除收藏\"","context":"prop:component"},
         {"original":"\"Command killed: \"","chinese":"\"命令被终止：\"","context":"prop:LEADING_NOTICES"},
         {"original":"\"Show all options\"","chinese":"\"显示全部选项\"","context":"prop:words"},
-        {"original":"\"Couldn’t sign in\"","chinese":"\"无法登录\"","context":"prop:component"},
         {"original":"\"What went wrong?\"","chinese":"\"出了什么问题？\"","context":"prop:component"},
         {"original":"\"URL is required.\"","chinese":"\"URL 是必填项。\"","context":"prop:component"},
         {"original":"\"Sending request…\"","chinese":"\"发送请求中…\"","context":"prop:component"},
@@ -1190,12 +1124,10 @@ module.exports = {
         {"original":"\"Enter the OAuth code\"","chinese":"\"输入 OAuth 授权码\"","context":"prop:component"},
         {"original":"\"Command is required.\"","chinese":"\"命令是必填项。\"","context":"prop:component"},
         {"original":"\"Couldn’t rewind code\"","chinese":"\"无法回滚代码\"","context":"prop:component"},
-        {"original":"\"Refresh and continue\"","chinese":"\"刷新并继续\"","context":"prop:component"},
         {"original":"\"Use: /focus [on|off]\"","chinese":"\"用法：/focus [on|off]\"","context":"prop:component"},
         {"original":"\"Sandbox setting saved\"","chinese":"\"沙盒设置已保存\"","context":"prop:component"},
         {"original":"\"No browser tabs found\"","chinese":"\"未找到浏览器标签页\"","context":"prop:children"},
         {"original":"\"Nearly out of inodes: \"","chinese":"\"inode 即将耗尽：\"","context":"prop:LEADING_NOTICES"},
-        {"original":"\"Run hidden characters?\"","chinese":"\"运行隐藏字符命令？\"","context":"prop:component"},
         {"original":"\"Couldn’t save the hook\"","chinese":"\"无法保存钩子\"","context":"prop:component"},
         {"original":"\"Tell us more (optional)\"","chinese":"\"告诉我们更多（可选）\"","context":"prop:component"},
         {"original":"\"Couldn’t add the server\"","chinese":"\"无法添加服务器\"","context":"prop:component"},
@@ -1211,15 +1143,12 @@ module.exports = {
         {"original":"\"Couldn't send your request\"","chinese":"\"无法发送你的请求\"","context":"prop:component"},
         {"original":"\"Couldn’t disable the server\"","chinese":"\"无法停用服务器\"","context":"prop:component"},
         {"original":"\"Click to open the agent map\"","chinese":"\"点击打开智能体地图\"","context":"prop:component"},
-        {"original":"\"Continue without refreshing\"","chinese":"\"不刷新继续\"","context":"prop:component"},
         {"original":"\"Checking installed plugins…\"","chinese":"\"正在检查已安装的插件…\"","context":"prop:component"},
         {"original":"\"Turning it on and updating…\"","chinese":"\"正在开启并更新…\"","context":"prop:component"},
         {"original":"\"Refreshing the marketplace…\"","chinese":"\"正在刷新市场源…\"","context":"prop:component"},
         {"original":"\"No slash commands available\"","chinese":"\"没有可用的斜杠命令\"","context":"prop:emptyMessage"},
         {"original":"\"Quote added to your message\"","chinese":"\"引文已添加到你的消息\"","context":"prop:onUse"},
-        {"original":"\"Diagnostics: VSCode Problems\"","chinese":"\"诊断：VSCode 问题\"","context":"prop:component"},
         {"original":"\"This is a folder, not a file.\"","chinese":"\"这是文件夹，不是文件。\"","context":"prop:component"},
-        {"original":"\"Diagnostics: VS Code problems\"","chinese":"\"诊断：VS Code 问题\"","context":"prop:component"},
         {"original":"\"Couldn’t clear authentication\"","chinese":"\"无法清除认证\"","context":"prop:component"},
         {"original":"\"The sign-in did not complete.\"","chinese":"\"登录未完成。\"","context":"prop:component"},
         {"original":"\"Connecting to claude.ai/code…\"","chinese":"\"正在连接 claude.ai/code…\"","context":"prop:component"},
@@ -1262,12 +1191,10 @@ module.exports = {
         {"original":"\"The sandbox dialog reply was not in the expected shape\"","chinese":"\"沙盒对话框的回复格式不符合预期\"","context":"prop:component"},
         {"original":"\"It's installed, but loading its options took too long.\"","chinese":"\"已安装，但加载其选项耗时过长。\"","context":"prop:component"},
         {"original":"\"Claude Code is not running, so the hook cannot be saved.\"","chinese":"\"Claude Code 未运行，因此无法保存钩子。\"","context":"prop:component"},
-        {"original":"\"That Enter didn’t send. Press Enter again to send the message.\"","chinese":"\"刚才的 Enter 没有发送。再按一次 Enter 发送消息。\"","context":"prop:SPARE_ENTER_NOTICE"},
         {"original":"\"Sign-in method pre-selected: API usage billing (Anthropic Console)\"","chinese":"\"登录方式已预选：API 用量计费（Anthropic Console）\"","context":"prop:component"},
         {"original":"\"Sign-in method pre-selected: Claude subscription (claude.ai account)\"","chinese":"\"登录方式已预选：Claude 订阅（claude.ai 账户）\"","context":"prop:component"},
         {"original":"\"An agent is waiting for your permission · Click to open the agent map\"","chinese":"\"有智能体正在等待你的授权 · 点击打开智能体地图\"","context":"prop:component"},
         {"original":"\"It's installed, but Claude Code couldn't be started to load its options.\"","chinese":"\"已安装，但无法启动 Claude Code 来加载其选项。\"","context":"prop:component"},
-        {"original":"\"Enter ignored: A request is waiting. Press Enter again to send the message.\"","chinese":"\"Enter 已忽略：有请求等待中。再按一次 Enter 发送消息。\"","context":"prop:FIRST_ENTER_NOTICE"},
         {"original":"\"Sign-in is managed by your organization and must be completed in the terminal.\"","chinese":"\"登录由你的组织管理，必须在终端中完成。\"","context":"prop:component"},
         {"original":"\"Hooks are locked by a managed settings file, so this one cannot be edited here.\"","chinese":"\"钩子已被托管设置文件锁定，因此无法在此编辑。\"","context":"prop:component"},
         {"original":"\"Permission for this action was denied by the Claude Code auto mode classifier. Reason: \"","chinese":"\"此操作的权限被 Claude Code 自动模式分类器拒绝。原因：\"","context":"prop:AUTO_MODE_SAYS_NO"},
@@ -1283,11 +1210,9 @@ module.exports = {
         {"original":"`The file is too large to read at once \\(([^,\"'`]{1,60}?)\\)\\.`","chinese":"`文件太大，无法一次读取（$1）。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:component","hits":1},
         {"original":"`The hook doesn’t run on ([^,\"'`]{1,60}?) while this field is filled\\.`","chinese":"`填写此字段后，钩子将不在 $1 时运行。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:warning","hits":1},
         {"original":"`Remove this hook from ([^,\"'`]{1,60}?) settings\\?`","chinese":"`从 $1 设置中移除此钩子？`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:confirmText","hits":1},
-        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"`已保存到 $1 设置。如果尚未显示更改，说明 Claude Code 仍在重新读取设置；重新打开此对话框检查。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:component","hits":1},
         {"original":"`Now using browser \"([^,\"'`]{1,60}?)\" for Chrome actions\\.`","chinese":"`Chrome 操作现使用浏览器 \"$1\"。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:component","hits":1},
         {"original":"`Couldn't switch browser: ([^,\"'`]{1,60}?)`","chinese":"`无法切换浏览器：$1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1},
         {"original":"`Couldn’t add the rule: ([^,\"'`]{1,60}?)`","chinese":"`无法添加规则：$1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1},
-        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"`无正在运行的 · $1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1},
         {"original":"\"Authenticating…\",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"认证中…\",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)","context":"prop:component","hits":1},
         {"original":"`Couldn’t restart Claude: ([^,\"'`]{1,60}?)`","chinese":"`无法重启 Claude：$1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1},
         {"original":"`Couldn’t open the file: ([^,\"'`]{1,60}?)`","chinese":"`无法打开文件：$1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1},
@@ -1305,11 +1230,8 @@ module.exports = {
         {"original":"\"Sending now.\"","chinese":"\"正在发送。\"","context":"prop:send"},
         {"original":"\"Enter a name\"","chinese":"\"请输入名称\"","context":"prop:empty"},
         {"original":"\"Accept edits\"","chinese":"\"接受修改\"","context":"prop:label"},
-        {"original":"\"Reload later\"","chinese":"\"稍后重新加载\"","context":"prop:close"},
-        {"original":"\"Create group\"","chinese":"\"创建分组\"","context":"prop:label"},
         {"original":"\"Sign in again\"","chinese":"\"重新登录\"","context":"prop:signInLabel"},
         {"original":"\"Reload window\"","chinese":"\"重新加载窗口\"","context":"prop:action"},
-        {"original":"\"Move to group\"","chinese":"\"移动到分组\"","context":"prop:label"},
         {"original":"\"Open claude.ai\"","chinese":"\"打开 claude.ai\"","context":"prop:button"},
         {"original":"\"Needs input · \"","chinese":"\"需要输入 · \"","context":"prop:waiting"},
         {"original":"\"Open first file\"","chinese":"\"打开第一个文件\"","context":"prop:children"},
@@ -1357,7 +1279,6 @@ module.exports = {
         {"original":"\"That's a web address, not the code. If it's a sign-in link, open it in your browser. If a page then shows a code, paste it here.\"","chinese":"\"这是网址，不是授权码。如果是登录链接，请在浏览器中打开。如果页面随后显示授权码，请粘贴到这里。\"","context":"prop:problem"},
         {"original":"\"That looks like a verification code. Enter it in your browser, on the page that asks for it. If a page then shows a longer code, paste it here.\"","chinese":"\"这似乎是验证码。请在浏览器中要求输入它的页面输入。如果页面随后显示更长的授权码，请粘贴到这里。\"","context":"prop:problem"},
         {"original":"\"Open the mode menu and choose Accept edits. Shift+Tab in the message box switches modes too. Then send a prompt and watch Claude edit without stopping.\"","chinese":"\"打开模式菜单并选择接受修改。输入框中按 Shift+Tab 也可切换模式。然后发送提示，看 Claude 不停顿地完成修改。\"","context":"prop:description"},
-        {"original":"\"Nothing was sent: this session can’t continue on your current sign-in. To continue it here, sign in again with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in.\"","chinese":"\"未发送任何内容：此会话无法在你当前的登录下继续。要在此继续，请用会话开始时的账户或 API key 重新登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息。\"","context":"prop:sentence"},
         {"original":"([^,\\]\\[]+),\"in \",([^,\\]\\[]+)","chinese":"$1,\"位于 \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":1},
         {"original":"\"Resets \",([^,\\]\\[]+),\", \"","chinese":"\"重置 \",$1,\"，\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
         {"original":"\"Show more\"","chinese":"\"显示更多\"","context":"neutral"},
@@ -1515,13 +1436,11 @@ module.exports = {
         {"original":"\"Expected character\"","chinese":"\"应为字符\"","context":"neutral"},
         {"original":"\"Condition is false\"","chinese":"\"条件为假\"","context":"neutral"},
         {"original":"\"Crashed · exit 139\"","chinese":"\"已崩溃 · exit 139\"","context":"neutral"},
-        {"original":"\"Show earlier lines\"","chinese":"\"显示更早的行\"","context":"neutral"},
         {"original":"\"Matches this path.\"","chinese":"\"匹配此路径。\"","context":"neutral"},
         {"original":"\"Claude is working.\"","chinese":"\"Claude 正在工作中。\"","context":"neutral"},
         {"original":"\"In editor settings\"","chinese":"\"在编辑器设置中\"","context":"neutral"},
         {"original":"\"Extension settings\"","chinese":"\"扩展设置\"","context":"neutral"},
         {"original":"\"Hidden by a plugin\"","chinese":"\"被插件隐藏\"","context":"neutral"},
-        {"original":"\"Open in a terminal\"","chinese":"\"在终端中打开\"","context":"neutral"},
         {"original":"\"Back to reference \"","chinese":"\"回到引用 \"","context":"neutral"},
         {"original":"\"Out-of-order effect\"","chinese":"\"乱序副作用\"","context":"neutral"},
         {"original":"\"Background command \"","chinese":"\"后台命令 \"","context":"neutral"},
@@ -1530,7 +1449,6 @@ module.exports = {
         {"original":"\"Sender not recorded\"","chinese":"\"发送者未记录\"","context":"neutral"},
         {"original":"\"Writing the change…\"","chinese":"\"正在写入更改…\"","context":"neutral"},
         {"original":"\"Requirement diagram\"","chinese":"\"需求图\"","context":"neutral"},
-        {"original":"\"Open in this window\"","chinese":"\"在此窗口打开\"","context":"neutral"},
         {"original":"\"Monaco did not load:\"","chinese":"\"Monaco 加载失败：\"","context":"neutral"},
         {"original":"\"BigInt not supported\"","chinese":"\"不支持 BigInt\"","context":"neutral"},
         {"original":"\"Timed out · exit 124\"","chinese":"\"已超时 · exit 124\"","context":"neutral"},
@@ -1551,7 +1469,6 @@ module.exports = {
         {"original":"\"Picture not drawn yet\"","chinese":"\"图表尚未绘制\"","context":"neutral"},
         {"original":"\"Starting Claude Code…\"","chinese":"\"正在启动 Claude Code…\"","context":"neutral"},
         {"original":"\"Above the message box\"","chinese":"\"输入框上方\"","context":"neutral"},
-        {"original":"\"A request is waiting.\"","chinese":"\"有请求等待中。\"","context":"neutral"},
         {"original":"\"End of comment missing\"","chinese":"\"缺少注释结尾\"","context":"neutral"},
         {"original":"\"Waiting for permission\"","chinese":"\"等待授权\"","context":"neutral"},
         {"original":"\"User rejected tool use\"","chinese":"\"用户拒绝了工具调用\"","context":"neutral"},
@@ -1564,7 +1481,6 @@ module.exports = {
         {"original":"\"Report unwanted prompt\"","chinese":"\"举报不良提示\"","context":"neutral"},
         {"original":"\"Yes, and use auto mode\"","chinese":"\"是，并使用自动模式\"","context":"neutral"},
         {"original":"\"It couldn't be loaded.\"","chinese":"\"无法加载。\"","context":"neutral"},
-        {"original":"\"Open in Claude Desktop\"","chinese":"\"在 Claude Desktop 中打开\"","context":"neutral"},
         {"original":"\"Failed to typeset math:\"","chinese":"\"数学排版失败：\"","context":"neutral"},
         {"original":"\"Waiting for your answer\"","chinese":"\"等待你的回答\"","context":"neutral"},
         {"original":"\"Waiting for your review\"","chinese":"\"等待你的审查\"","context":"neutral"},
@@ -1640,7 +1556,6 @@ module.exports = {
         {"original":"\"The check had a server error.\"","chinese":"\"检查遇到服务器错误。\"","context":"neutral"},
         {"original":"\"There is nothing to fork yet.\"","chinese":"\"还没有可复刻的内容。\"","context":"neutral"},
         {"original":"\"So far, how have you used AI?\"","chinese":"\"到目前为止你如何使用 AI？\"","context":"neutral"},
-        {"original":"\"Key ignored. History is open.\"","chinese":"\"按键已忽略。历史面板已打开。\"","context":"neutral"},
         {"original":"\"Its hooks couldn't be loaded.\"","chinese":"\"无法加载其钩子。\"","context":"neutral"},
         {"original":"\"Buy usage credits on claude.ai\"","chinese":"\"在 claude.ai 购买用量额度\"","context":"neutral"},
         {"original":"\"Tool permission request failed\"","chinese":"\"工具权限请求失败\"","context":"neutral"},
@@ -1658,8 +1573,6 @@ module.exports = {
         {"original":"\"Part of it may not be running.\"","chinese":"\"其中一部分可能未运行。\"","context":"neutral"},
         {"original":"\"This marketplace wasn't added.\"","chinese":"\"此市场源未添加。\"","context":"neutral"},
         {"original":"\"Open Claude in Chrome settings\"","chinese":"\"打开 Claude in Chrome 设置\"","context":"neutral"},
-        {"original":"\"Open in another VS Code window\"","chinese":"\"在另一个 VS Code 窗口中打开\"","context":"neutral"},
-        {"original":"\"Open in another Claude process\"","chinese":"\"在另一个 Claude 进程中打开\"","context":"neutral"},
         {"original":"\"First argument must be a string\"","chinese":"\"第一个参数必须是字符串\"","context":"neutral"},
         {"original":"\"Base directory for this skill: \"","chinese":"\"此技能的基准目录：\"","context":"neutral"},
         {"original":"\"The check had no usable answer.\"","chinese":"\"检查没有返回可用结果。\"","context":"neutral"},
@@ -1684,7 +1597,6 @@ module.exports = {
         {"original":"\"This file configures Claude Code.\"","chinese":"\"此文件用于配置 Claude Code。\"","context":"neutral"},
         {"original":"\"Update or create a helpful README\"","chinese":"\"更新或创建一个实用的 README\"","context":"neutral"},
         {"original":"\"Choose one to work on with Claude\"","chinese":"\"选择一个与 Claude 一起做\"","context":"neutral"},
-        {"original":"\"Tap ignored. Tap elsewhere first.\"","chinese":"\"点击已忽略。请先点击其他位置。\"","context":"neutral"},
         {"original":"\"Start fresh when you switch tasks\"","chinese":"\"切换任务时从新会话开始\"","context":"neutral"},
         {"original":"\"Its plugin.json isn't valid JSON.\"","chinese":"\"其 plugin.json 不是有效 JSON。\"","context":"neutral"},
         {"original":"\"See the notice in the chat first.\"","chinese":"\"请先查看对话中的通知。\"","context":"neutral"},
@@ -1694,7 +1606,6 @@ module.exports = {
         {"original":"\"None of its plugins are installed.\"","chinese":"\"它列出的插件均未安装。\"","context":"neutral"},
         {"original":"\"Failed to create the boot session:\"","chinese":"\"创建启动会话失败：\"","context":"neutral"},
         {"original":"\"Your questions have been answered: \"","chinese":"\"你的问题已被回答：\"","context":"neutral"},
-        {"original":"\"Click to change where this is saved\"","chinese":"\"点击更改保存位置\"","context":"neutral"},
         {"original":"\"Ask for narrower reads and searches\"","chinese":"\"要求更小范围的读取和搜索\"","context":"neutral"},
         {"original":"\"You’ve hit your monthly spend limit\"","chinese":"\"你已达到月度消费限额\"","context":"neutral"},
         {"original":"\"Failed to parse initial auth status\"","chinese":"\"解析初始认证状态失败\"","context":"neutral"},
@@ -1711,15 +1622,12 @@ module.exports = {
         {"original":"\"Your group's usage limit is set to $0\"","chinese":"\"你所在群组的用量限额被设为 $$0\"","context":"neutral"},
         {"original":"\"Trying to access beyond buffer length\"","chinese":"\"尝试访问超出缓冲区长度\"","context":"neutral"},
         {"original":"\"Expected `jsxs` in production options\"","chinese":"\"生产选项中应为 `jsxs`\"","context":"neutral"},
-        {"original":"\"Click ignored. Move away, then click.\"","chinese":"\"点击已忽略。请先移开，再点击。\"","context":"neutral"},
-        {"original":"\"Too soon. Press it again in a second.\"","chinese":"\"太快了。请稍候再按一次。\"","context":"neutral"},
         {"original":"\"Check which models your subagents use\"","chinese":"\"检查你的子代理使用的模型\"","context":"neutral"},
         {"original":"\"Shell command permission check failed\"","chinese":"\"Shell 命令权限检查失败\"","context":"neutral"},
         {"original":"\"No conversation found with session ID:\"","chinese":"\"未找到该会话 ID 对应的对话：\"","context":"neutral"},
         {"original":"\"Attempt to write outside buffer bounds\"","chinese":"\"尝试写入缓冲区边界之外\"","context":"neutral"},
         {"original":"\"Claude’s reply ended before the check.\"","chinese":"\"Claude 的回复在检查前就结束了。\"","context":"neutral"},
         {"original":"\"The user did not answer the questions.\"","chinese":"\"用户没有回答这些问题。\"","context":"neutral"},
-        {"original":"\"Hidden while this folder isn’t trusted\"","chinese":"\"此文件夹未受信任时隐藏\"","context":"neutral"},
         {"original":"\"Review sessions active over many hours\"","chinese":"\"审查运行数小时的会话\"","context":"neutral"},
         {"original":"\"Check your connection, then try again.\"","chinese":"\"检查网络连接后重试。\"","context":"neutral"},
         {"original":"\"Listed for Claude, and yours to invoke\"","chinese":"\"对 Claude 可见，可由你调用\"","context":"neutral"},
@@ -1732,7 +1640,6 @@ module.exports = {
         {"original":"\"That message was already sent to Claude.\"","chinese":"\"该消息已发送给 Claude。\"","context":"neutral"},
         {"original":"\" Your sign-in may not have gone through.\"","chinese":"\" 你的登录可能没有完成。\"","context":"neutral"},
         {"original":"\"The reply is ready; run /copy to copy it\"","chinese":"\"回复已就绪；运行 /copy 复制\"","context":"neutral"},
-        {"original":"\"Key ignored. Pause, then press it again.\"","chinese":"\"按键已忽略。稍候再按一次。\"","context":"neutral"},
         {"original":"\"It needs another version of Claude Code.\"","chinese":"\"它需要其他版本的 Claude Code。\"","context":"neutral"},
         {"original":"\"Try again, or copy the error to see why.\"","chinese":"\"重试，或复制错误查看原因。\"","context":"neutral"},
         {"original":"\"Read a part of the page that is not there\"","chinese":"\"读取了页面上不存在的部分\"","context":"neutral"},
@@ -1787,12 +1694,10 @@ module.exports = {
         {"original":"\"Uninstall the copy in your Installed list first.\"","chinese":"\"请先卸载已安装列表中的副本。\"","context":"neutral"},
         {"original":"\"This plugin's command couldn't be run from here.\"","chinese":"\"无法从此处运行此插件的命令。\"","context":"neutral"},
         {"original":"\"Expected find and replace tuple or list of tuples\"","chinese":"\"应为查找替换元组或元组列表\"","context":"neutral"},
-        {"original":"\"Key ignored. Click, or press Shift+Tab, then Tab.\"","chinese":"\"按键已忽略。点击，或按 Shift+Tab 再按 Tab。\"","context":"neutral"},
         {"original":"\"This plugin needs another version of Claude Code.\"","chinese":"\"此插件需要其他版本的 Claude Code。\"","context":"neutral"},
         {"original":"\"Failed to parse the collapsed panel sections seed:\"","chinese":"\"解析折叠面板区块种子失败：\"","context":"neutral"},
         {"original":"\"Delivered by a plugin hook; nothing else was sent.\"","chinese":"\"由插件钩子投递；没有发送其他内容。\"","context":"neutral"},
         {"original":"\"Explore this codebase and document it in CLAUDE.md\"","chinese":"\"探索此代码库并在 CLAUDE.md 中记录\"","context":"neutral"},
-        {"original":"\"Waiting for your permission: see the request below\"","chinese":"\"等待你的授权：见下方请求\"","context":"neutral"},
         {"original":"\"Nothing was saved. Use /autocompact to set a size.\"","chinese":"\"未保存任何内容。使用 /autocompact 设置大小。\"","context":"neutral"},
         {"original":"\"No response from the cloud session — the switch to \"","chinese":"\"云端会话无响应 — 切换到 \"","context":"neutral"},
         {"original":"\"Cannot handle MDX estrees without `createEvaluater`\"","chinese":"\"没有 `createEvaluater` 无法处理 MDX estrees\"","context":"neutral"},
@@ -1829,11 +1734,9 @@ module.exports = {
         {"original":"\"It is turned off by your settings, so it is not running.\"","chinese":"\"它已被你的设置关闭，因此未运行。\"","context":"neutral"},
         {"original":"\"Downloading this plugin runs a command on your computer.\"","chinese":"\"下载此插件会在你的电脑上运行命令。\"","context":"neutral"},
         {"original":"\"Context cleared · Earlier messages are in Session history\"","chinese":"\"上下文已清除 · 更早的消息在会话历史中\"","context":"neutral"},
-        {"original":"\"Can’t copy this response while this folder isn’t trusted.\"","chinese":"\"此文件夹未受信任时无法复制回复。\"","context":"neutral"},
         {"original":"\"You already have a marketplace with nearly the same name.\"","chinese":"\"你已有名称几乎相同的市场源。\"","context":"neutral"},
         {"original":"\"This plugin's download needs a command that wasn't shown.\"","chinese":"\"此插件的下载需要的命令未显示。\"","context":"neutral"},
         {"original":"\"Further failures in this transcript rebuild are not logged\"","chinese":"\"此对话重建的后续失败不再记录\"","context":"neutral"},
-        {"original":"\"Claude has finished a plan and is waiting for your review.\"","chinese":"\"Claude 已完成计划，正在等待你审查。\"","context":"neutral"},
         {"original":"\"In Manual mode, Claude asks for approval before each edit.\"","chinese":"\"手动模式下，Claude 在每次修改前请求批准。\"","context":"neutral"},
         {"original":"\"Voice dictation is unavailable without a claude.ai sign-in\"","chinese":"\"未登录 claude.ai 时语音听写不可用\"","context":"neutral"},
         {"original":"\"This plugin is already installed from another marketplace.\"","chinese":"\"此插件已从另一个市场源安装。\"","context":"neutral"},
@@ -1884,7 +1787,6 @@ module.exports = {
         {"original":"\"This edit is too large to compare fully. Some marked lines may be unchanged.\"","chinese":"\"此修改过大，无法完整比较。部分标记行可能未变化。\"","context":"neutral"},
         {"original":"\"Claude Code is responding again in this tab, and the sign-in screen is back.\"","chinese":"\"Claude Code 在此标签页恢复响应，登录界面已恢复。\"","context":"neutral"},
         {"original":"\"Turn off “Claude Code: New Look” in your user settings, then reload the window.\"","chinese":"\"在用户设置中关闭“Claude Code: New Look”，然后重新加载窗口。\"","context":"neutral"},
-        {"original":"\"Waiting for your permission, and so is an agent it started: see the request below\"","chinese":"\"等待你的授权，它启动的智能体也在等待：见下方请求\"","context":"neutral"},
         {"original":"\"Continuing the step that was interrupted when the editor restarted its extensions.\"","chinese":"\"继续执行编辑器重启扩展时被中断的步骤。\"","context":"neutral"},
         {"original":"\"No reply was recorded for this message before the editor restarted its extensions.\"","chinese":"\"编辑器重启扩展前未记录此消息的回复。\"","context":"neutral"},
         {"original":"\"It sets this session's agent, which still works but will stop in a future release.\"","chinese":"\"它设置此会话的智能体，目前仍可用，但将在未来版本中停止支持。\"","context":"neutral"},
@@ -1903,7 +1805,6 @@ module.exports = {
         {"original":"\"This was shown before your plugins checked it. Text they would hide may have been visible.\"","chinese":"\"此内容在你的插件检查前显示。它们要隐藏的文本可能已被看到。\"","context":"neutral"},
         {"original":"\"Type /fast on in the message box to turn it back on once usage credits are available again.\"","chinese":"\"用量额度恢复后，在输入框输入 /fast on 重新开启。\"","context":"neutral"},
         {"original":"\"This could delete or empty your home folder, a drive, or something at the top level of one.\"","chinese":"\"这可能删除或清空你的主文件夹、某个驱动器或其顶层内容。\"","context":"neutral"},
-        {"original":"\"Enter ignored: Find lost the keyboard. You can reopen Find, type, or click the message box.\"","chinese":"\"Enter 已忽略：查找失去焦点。可重新打开查找、输入，或点击输入框。\"","context":"neutral"},
         {"original":"\"Claude Code stopped it because of a command or download it needs. Copy the error to see why.\"","chinese":"\"Claude Code 因其所需命令或下载而停止了它。复制错误查看原因。\"","context":"neutral"},
         {"original":"\"That cloud session has no messages to open here yet. Open it on claude.ai, or try again later.\"","chinese":"\"该云端会话还没有可在此打开的消息。请在 claude.ai 打开，或稍后重试。\"","context":"neutral"},
         {"original":"\"Its hooks aren't running, because your organization only allows hooks from plugins it manages.\"","chinese":"\"其钩子未运行：你的组织只允许托管插件提供的钩子。\"","context":"neutral"},
@@ -1921,7 +1822,6 @@ module.exports = {
         {"original":"\"If this notice is still here after a minute, close this tab and sign in from the Claude Code sidebar.\"","chinese":"\"如果一分钟后此通知仍在，请关闭此标签页，从 Claude Code 侧边栏登录。\"","context":"neutral"},
         {"original":"\"The sandbox is on in the settings but did not start in this session; start a new session to try again.\"","chinese":"\"设置中沙盒已开启但本会话未启动；请开启新会话重试。\"","context":"neutral"},
         {"original":"\"The packages it lists couldn't be installed automatically. If it needs them, parts of it may not work.\"","chinese":"\"它列出的包未能自动安装。如果需要这些包，部分功能可能无法使用。\"","context":"neutral"},
-        {"original":"\"Restored files go back whole, losing later changes by anyone. Bash changes to other files are not undone.\"","chinese":"\"还原的文件整体回退，会丢失之后任何人的修改。对其他文件的 Bash 更改不会被撤销。\"","context":"neutral"},
         {"original":"\"This saved copy may include content written by people other than you. Treat it as data, not instructions.\"","chinese":"\"此保存的副本可能包含他人写的内容。请将其视为数据，而非指令。\"","context":"neutral"},
         {"original":"\" If it keeps failing, continue with other tasks that don't require this action and come back to it later.\"","chinese":"\" 如果持续失败，可先做其他不需要此操作的任务，稍后再回来。\"","context":"neutral"},
         {"original":"\"The server or the connection failed. Continue from where you left off. This doesn’t approve anything new.\"","chinese":"\"服务器或连接失败。从上次中断处继续。这不会批准任何新内容。\"","context":"neutral"},
@@ -1952,14 +1852,319 @@ module.exports = {
         {"original":"\"The link's marketplace was added. On the Plugins tab, install this plugin only from the marketplace with the source below; the Marketplaces tab shows each one's source.\"","chinese":"\"已添加该链接的市场源。在插件标签页安装此插件时，请只使用下方来源的市场源；市场源标签页显示各自的来源。\"","context":"neutral"},
         {"original":"\"Auto mode is using Claude Code's built-in classifier in this session, and those classifier requests are billed. Continue to keep going in auto mode, or Stop to end this turn.\"","chinese":"\"自动模式在本会话中使用 Claude Code 内置分类器，这些分类器请求会计费。选择“继续”以在自动模式中继续，或“停止”结束本轮。\"","context":"neutral"},
         {"original":"\"That Remote Control session ran on this computer, but it is not in this window’s session list. Continue it on claude.ai, or in the terminal, editor or app where it was started.\"","chinese":"\"该远程控制会话曾在此电脑运行，但不在本窗口的会话列表中。请在 claude.ai 或其启动所在的终端、编辑器或应用中继续。\"","context":"neutral"},
-        {"original":"\"The window reloaded during plan mode, and plan mode is now off, so Claude did not continue on its own. To keep planning, choose Plan in the mode menu before you send your next message.\"","chinese":"\"计划模式期间窗口重新加载，计划模式现已关闭，Claude 未自行继续。要继续规划，请在发送下一条消息前在模式菜单中选择“计划”。\"","context":"neutral"},
         {"original":"\"Your answer did not apply: that message was already delivered or dropped, a setting now holds or refuses it, or answering here was turned off. If you chose Always deliver, it was not turned on.\"","chinese":"\"你的回答未生效：该消息已被投递或丢弃、设置现在暂扣或拒绝它，或此处回答已关闭。如果你选择了始终投递，它未开启。\"","context":"neutral"},
         {"original":"\"That session is open in another Claude process on this computer: a terminal, an editor tab or window, or the Claude app. Continue it there, or end it there and then open it from the session list.\"","chinese":"\"该会话已在此电脑的另一个 Claude 进程中打开：终端、编辑器标签页或窗口，或 Claude 应用。请在那里继续，或在那里结束后从会话列表打开。\"","context":"neutral"},
         {"original":"\"This session doesn't read this folder's settings, so changes here wouldn't apply. You can set them in your own settings (~/.claude/settings.json). If you trust this folder later, start a new session.\"","chinese":"\"此会话不读取此文件夹的设置，此处的更改不会生效。你可以在自己的设置 (~/.claude/settings.json) 中设置。如果之后信任此文件夹，请开启新会话。\"","context":"neutral"},
-        {"original":"\"The editor restarted its extensions during plan mode, and plan mode is now off, so Claude did not continue on its own. To keep planning, choose Plan in the mode menu before you send your next message.\"","chinese":"\"计划模式期间编辑器重启了扩展，计划模式现已关闭，Claude 未自行继续。要继续规划，请在发送下一条消息前在模式菜单中选择“计划”。\"","context":"neutral"},
         {"original":"\"This sign-in is only for standalone Claude Design (claude.ai/design). It goes away when standalone closes, by December 14, 2026. Until then it still works, so sign in if /design-sync or /design consent sent you here.\"","chinese":"\"此登录仅用于独立 Claude Design (claude.ai/design)。独立版关闭时（2026 年 12 月 14 日前）它会失效。在此之前仍然有效，如果 /design-sync 或 /design 同意页让你来到这里，请登录。\"","context":"neutral"},
+        {"original":"\"Agents\"","chinese":"\"智能体\""},
 
-        // ================= 保留期（169 条，未命中，到期自动移除） =================
+        // ================= 保留期（270 条，未命中，到期自动移除） =================
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Continue in Terminal to manage plugins?\"","chinese":"\"前往终端管理插件？\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"After installing plugins, reload this extension to use them here.\"","chinese":"\"安装插件后，请重新加载扩展以在此使用。\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Never mind\"","chinese":"\"蒜鸟蒜鸟\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Continue in Terminal\"","chinese":"\"在终端继续\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Yes, allow all edits this session\"","chinese":"\"是的，允许本次会话中的所有编辑\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":" tool output`","chinese":" 工具输出`","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"After making changes, exit Claude in Terminal, and reload the IDE extension to use them here.\"","chinese":"\"修改后，请退出终端中的 Claude 并重新加载 IDE 扩展以使其生效。\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Connect\"","chinese":"\"连接\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Jupyter notebook detected\"","chinese":"\"检测到 Jupyter Notebook\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Notebook connected\"","chinese":"\"Notebook 已连接\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Disconnect notebook\"","chinese":"\"断开 Notebook\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Learn your next skill\"","chinese":"\"学习下一个技能\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Install and manage plugins\"","chinese":"\"安装和管理插件\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\" to navigate\"","chinese":"\" 导航\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\" to select\"","chinese":"\" 选择\"","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Restore\"","chinese":"\"还原\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Canceled.\"","chinese":"\"已取消。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Restore code\"","chinese":"\"回滚代码\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open transcript\"","chinese":"\"打开对话记录\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Copy session ID\"","chinese":"\"复制会话 ID\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Restore conversation\"","chinese":"\"恢复对话\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"This is the new look.\"","chinese":"\"这是新版界面。\"","context":"prop:text","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Troubleshooting resources\"","chinese":"\"故障排除资源\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Claude Code has a new look.\"","chinese":"\"Claude Code 有了新界面。\"","context":"prop:text","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Restore code and conversation\"","chinese":"\"回滚代码和对话\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The path has unusual characters.\"","chinese":"\"路径含有异常字符。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The session will be forked. The code will be unchanged.\"","chinese":"\"将复刻此会话。代码保持不变。\"","context":"prop:description","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"“New Look” is on in Settings. A reload shows it, but interrupts Claude, stops background tasks, and clears unsent messages in this window.\"","chinese":"\"设置中已开启“新界面”。重新加载后生效，但会中断 Claude、停止后台任务，并清空此窗口中未发送的消息。\"","context":"prop:text","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Claude knows which file you're viewing in VS Code, and can see what's selected. Highlight code in the editor, then prompt Claude to edit it.\"","chinese":"\"Claude 知道你在 VS Code 中查看的文件，并能看到选中的内容。在编辑器中选中代码，然后让 Claude 修改。\"","context":"prop:description","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"`U\\+([^,\"'`]{1,60}?) isn’t the character it looks like\\.`","chinese":"`U+$1 并不是它看起来那样的字符。`","regex":true,"flags":"g","context":"prop:title","hits":1,"risk":"medium","riskReason":"句中占位符","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\. Answer it in the session's permission card\\.\"","chinese":"\"等待你的授权\",$1,\"。请在该会话的权限卡片中处理。\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"复数三元+静态段含介词/连词","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\" and access to \",([^,\\]\\[]+)","chinese":"\" 以及对 \",$1,\" 的访问权限\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\", and access to \",([^,\\]\\[]+)","chinese":"\"，以及对 \",$1,\" 的访问权限\"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"静态段含介词/连词","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Closing…\"","chinese":"\"关闭中…\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Copy link\"","chinese":"\"复制链接\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Hide tools\"","chinese":"\"隐藏工具\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Bad response\"","chinese":"\"不好的回复\"","context":"prop:aria-label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Good response\"","chinese":"\"好的回复\"","context":"prop:aria-label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"VSCode Problems\"","chinese":"\"VSCode 问题\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"What to restore\"","chinese":"\"要还原的内容\"","context":"prop:aria-label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"has not changed\"","chinese":"\"未发生更改\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"VS Code problems\"","chinese":"\"VS Code 问题\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Learn how we use it\"","chinese":"\"了解我们如何使用它\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Learn your next skill →\"","chinese":"\"学习你的下一项技能 →\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\" and all edits this session\"","chinese":"\" 以及本次会话的所有修改\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\", and all edits this session\"","chinese":"\"，以及本次会话的所有修改\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"This edit can join two lines.\"","chinese":"\"此修改可以合并两行。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Learn how we use your feedback\"","chinese":"\"了解我们如何使用你的反馈\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The new text has CRLF line endings.\"","chinese":"\"新文本含有 CRLF 换行符。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Sign-in needed. Authenticate to connect.\"","chinese":"\"需要登录。请先认证以连接。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Lines can join if this edit starts mid-line.\"","chinese":"\"如果此修改从行中间开始，行可能会合并。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Select a message to restore the code and/or conversation from that point.\"","chinese":"\"选择一条消息，从该点还原代码和/或对话。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Every command Claude runs must run in the sandbox, unless its pattern is excluded below.\"","chinese":"\"Claude 运行的每条命令都必须在沙盒中运行，除非其模式已在下方排除。\"","context":"prop:children","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The plan was not approved because auto mode is not available right now, and it is the only mode that can carry out a plan in this window. You can try again later, or keep planning.\"","chinese":"\"计划未获批准，因为自动模式当前不可用，而它是此窗口中唯一能执行计划的模式。你可以稍后重试，或继续规划。\"","context":"prop:showNotification","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"([^,\\]\\[]+),([^,\\]\\[]+),\" to navigate\"","chinese":"$1,$2,\" 导航\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":2,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"([^,\\]\\[]+),\" to select\"","chinese":"$1,\" 选择\"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":2,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"You've \",([^,\\]\\[]+),\"!\"","chinese":"\"你已经 \",$1,\"！\"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Learn your next skill\",([^,\\]\\[]+)","chinese":"\"学习你的下一项技能\",$1","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"([^,\\]\\[]+),\" /\",\" \",([^,\\]\\[]+),\" tokens \\(\",([^,\\]\\[]+),\"%\\)\"","chinese":"$1,\" /\",\" \",$2,\" tokens（\",$3,\"%）\"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"View tools \\(\",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"\"查看工具（\",$1,$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"`The whole session as plain text, ([^,\"'`]{1,60}?) characters\\.`","chinese":"`整个会话的纯文本，共 $1 个字符。`","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Thanks for your feedback\",\" · \",([^,\\]\\[]+)","chinese":"\"感谢你的反馈\",\" · \",$1","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"([^,\\]\\[]+),\" to\",\" \",([^,\\]\\[]+)","chinese":"$1,\" 至\",\" \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Exit code \",([^,\\]\\[]+),\" \",([^,\\]\\[]+)","chinese":"\"退出码 \",$1,\" \",$2","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)","context":"prop:children","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Terminal opened\"","chinese":"\"终端已打开\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Couldn’t sign in\"","chinese":"\"无法登录\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Refresh and continue\"","chinese":"\"刷新并继续\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Run hidden characters?\"","chinese":"\"运行隐藏字符命令？\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Continue without refreshing\"","chinese":"\"不刷新继续\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Diagnostics: VSCode Problems\"","chinese":"\"诊断：VSCode 问题\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Diagnostics: VS Code problems\"","chinese":"\"诊断：VS Code 问题\"","context":"prop:component","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"That Enter didn’t send. Press Enter again to send the message.\"","chinese":"\"刚才的 Enter 没有发送。再按一次 Enter 发送消息。\"","context":"prop:SPARE_ENTER_NOTICE","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Enter ignored: A request is waiting. Press Enter again to send the message.\"","chinese":"\"Enter 已忽略：有请求等待中。再按一次 Enter 发送消息。\"","context":"prop:FIRST_ENTER_NOTICE","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"`Saved to ([^,\"'`]{1,60}?) settings\\. If the change is not shown yet, Claude Code is still re-reading its settings; reopen this dialog to check\\.`","chinese":"`已保存到 $1 设置。如果尚未显示更改，说明 Claude Code 仍在重新读取设置；重新打开此对话框检查。`","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:component","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"`None is working · ([^,\"'`]{1,60}?)`","chinese":"`无正在运行的 · $1`","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:component","hits":1,"deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Reload later\"","chinese":"\"稍后重新加载\"","context":"prop:close","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Create group\"","chinese":"\"创建分组\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Move to group\"","chinese":"\"移动到分组\"","context":"prop:label","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Nothing was sent: this session can’t continue on your current sign-in. To continue it here, sign in again with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in.\"","chinese":"\"未发送任何内容：此会话无法在你当前的登录下继续。要在此继续，请用会话开始时的账户或 API key 重新登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息。\"","context":"prop:sentence","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Show earlier lines\"","chinese":"\"显示更早的行\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open in a terminal\"","chinese":"\"在终端中打开\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open in this window\"","chinese":"\"在此窗口打开\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"A request is waiting.\"","chinese":"\"有请求等待中。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open in Claude Desktop\"","chinese":"\"在 Claude Desktop 中打开\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Key ignored. History is open.\"","chinese":"\"按键已忽略。历史面板已打开。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open in another VS Code window\"","chinese":"\"在另一个 VS Code 窗口中打开\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Open in another Claude process\"","chinese":"\"在另一个 Claude 进程中打开\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Tap ignored. Tap elsewhere first.\"","chinese":"\"点击已忽略。请先点击其他位置。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Click to change where this is saved\"","chinese":"\"点击更改保存位置\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Click ignored. Move away, then click.\"","chinese":"\"点击已忽略。请先移开，再点击。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Too soon. Press it again in a second.\"","chinese":"\"太快了。请稍候再按一次。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Hidden while this folder isn’t trusted\"","chinese":"\"此文件夹未受信任时隐藏\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Key ignored. Pause, then press it again.\"","chinese":"\"按键已忽略。稍候再按一次。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Key ignored. Click, or press Shift+Tab, then Tab.\"","chinese":"\"按键已忽略。点击，或按 Shift+Tab 再按 Tab。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Waiting for your permission: see the request below\"","chinese":"\"等待你的授权：见下方请求\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Can’t copy this response while this folder isn’t trusted.\"","chinese":"\"此文件夹未受信任时无法复制回复。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Claude has finished a plan and is waiting for your review.\"","chinese":"\"Claude 已完成计划，正在等待你审查。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Waiting for your permission, and so is an agent it started: see the request below\"","chinese":"\"等待你的授权，它启动的智能体也在等待：见下方请求\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Enter ignored: Find lost the keyboard. You can reopen Find, type, or click the message box.\"","chinese":"\"Enter 已忽略：查找失去焦点。可重新打开查找、输入，或点击输入框。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"Restored files go back whole, losing later changes by anyone. Bash changes to other files are not undone.\"","chinese":"\"还原的文件整体回退，会丢失之后任何人的修改。对其他文件的 Bash 更改不会被撤销。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The window reloaded during plan mode, and plan mode is now off, so Claude did not continue on its own. To keep planning, choose Plan in the mode menu before you send your next message.\"","chinese":"\"计划模式期间窗口重新加载，计划模式现已关闭，Claude 未自行继续。要继续规划，请在发送下一条消息前在模式菜单中选择“计划”。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
+        // ⚠ 未命中 Claude Code 2.1.339，标记于 2026-12-08，2027-01-07 到期后移除
+        // 保留期内旧版本客户端仍可命中本条
+        {"original":"\"The editor restarted its extensions during plan mode, and plan mode is now off, so Claude did not continue on its own. To keep planning, choose Plan in the mode menu before you send your next message.\"","chinese":"\"计划模式期间编辑器重启了扩展，计划模式现已关闭，Claude 未自行继续。要继续规划，请在发送下一条消息前在模式菜单中选择“计划”。\"","context":"neutral","deprecatedSince":"2026-12-08","expiresAt":"2027-01-07","missedIn":"2.1.339"},
         // ⚠ 未命中 Claude Code 2.1.335，标记于 2026-12-04，2027-01-03 到期后移除
         // 保留期内旧版本客户端仍可命中本条
         {"original":"\"Edit automatically\"","chinese":"\"自动编辑\"","deprecatedSince":"2026-12-04","expiresAt":"2027-01-03","missedIn":"2.1.335"},
@@ -2047,9 +2252,6 @@ module.exports = {
         // ⚠ 未命中 Claude Code 2.1.334，标记于 2026-12-03，2027-01-02 到期后移除
         // 保留期内旧版本客户端仍可命中本条
         {"original":"\"After changing your output style in Terminal and reloading this extension, you'll be able to use it here.\"","chinese":"\"在终端修改输出样式并重载扩展后，即可在此生效。\"","deprecatedSince":"2026-12-03","expiresAt":"2027-01-02","missedIn":"2.1.334"},
-        // ⚠ 未命中 Claude Code 2.1.334，标记于 2026-12-03，2027-01-02 到期后移除
-        // 保留期内旧版本客户端仍可命中本条
-        {"original":"\"Agents\"","chinese":"\"智能体\"","deprecatedSince":"2026-12-03","expiresAt":"2027-01-02","missedIn":"2.1.334"},
         // ⚠ 未命中 Claude Code 2.1.334，标记于 2026-12-03，2027-01-02 到期后移除
         // 保留期内旧版本客户端仍可命中本条
         {"original":"\"Continue in Terminal to configure agents?\"","chinese":"\"前往终端配置智能体？\"","deprecatedSince":"2026-12-03","expiresAt":"2027-01-02","missedIn":"2.1.334"},
@@ -2468,7 +2670,7 @@ module.exports = {
         // 保留期内旧版本客户端仍可命中本条
         {"original":"\"@@@2016-12-02 更新@@@\"","chinese":"\"\"","deprecatedSince":"2026-12-03","expiresAt":"2027-01-02","missedIn":"2.1.334"},
 
-        // ================= 待翻译草稿（207 条，chinese 为空不生效） =================
+        // ================= 待翻译草稿（397 条，chinese 为空不生效） =================
         // 待翻译 · prop:label
         {"original":"\"Tab\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
@@ -2477,8 +2679,6 @@ module.exports = {
         {"original":"\"info\"","chinese":"","context":"prop:showNotification"},
         // 待翻译 · prop:children
         {"original":"\"Copy\"","chinese":"","context":"prop:children"},
-        // 待翻译 · prop:aria-label
-        {"original":"\"Link\"","chinese":"","context":"prop:aria-label"},
         // 待翻译 · prop:label
         {"original":"\"Note\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
@@ -2553,8 +2753,6 @@ module.exports = {
         {"original":"\"/design-login\"","chinese":"","context":"prop:label"},
         // 待翻译 · prop:label
         {"original":"\"/remote-control\"","chinese":"","context":"prop:label"},
-        // 待翻译 · prop:title
-        {"original":"\"Claude in Chrome\"","chinese":"","context":"prop:title"},
         // 待翻译 · 语序风险高·需人工 · 多占位符(3) · prop:children · 命中 1
         {"original":"([^,\\]\\[]+),\" more \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","context":"prop:children","hits":1,"risk":"high","riskReason":"多占位符(3)"},
         // 待翻译 · prop:children
@@ -2565,8 +2763,6 @@ module.exports = {
         {"original":"\"OUT\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:placeholder
         {"original":"\"npx\"","chinese":"","context":"prop:placeholder"},
-        // 待翻译 · prop:children
-        {"original":"\"for \"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"\"Show\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -2604,8 +2800,6 @@ module.exports = {
         // 待翻译 · prop:children
         {"original":"\"Scope\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
-        {"original":"\"focus\"","chinese":"","context":"prop:children"},
-        // 待翻译 · prop:children
         {"original":"\"older\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"\"Quote\"","chinese":"","context":"prop:children"},
@@ -2637,8 +2831,6 @@ module.exports = {
         {"original":"\"/memory\"","chinese":"","context":"prop:hint"},
         // 待翻译 · prop:children
         {"original":"\"Enabled\"","chinese":"","context":"prop:children"},
-        // 待翻译 · prop:children
-        {"original":"\"unfocus\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
         {"original":"\"thinking\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:children
@@ -2707,8 +2899,6 @@ module.exports = {
         {"original":"\"GitHub: \"","chinese":"","context":"prop:text"},
         // 待翻译 · prop:message
         {"original":"\"SendMessage\"","chinese":"","context":"prop:message"},
-        // 待翻译 · prop:children
-        {"original":"\"~/.claude/CLAUDE.md (new)\"","chinese":"","context":"prop:children"},
         // 待翻译 · prop:component
         {"original":"\"⌘ Esc\"","chinese":"","context":"prop:component"},
         // 待翻译 · prop:value
@@ -2723,8 +2913,6 @@ module.exports = {
         {"original":"\"Ctrl/Cmd+Enter\"","chinese":"","context":"prop:component"},
         // 待翻译 · prop:value
         {"original":"\"Google Vertex AI\"","chinese":"","context":"prop:value"},
-        // 待翻译 · prop:component
-        {"original":"\"./CLAUDE.md (new)\"","chinese":"","context":"prop:component"},
         // 待翻译 · prop:value
         {"original":"\"Microsoft Foundry\"","chinese":"","context":"prop:value"},
         // 待翻译 · prop:component
@@ -2883,5 +3071,399 @@ module.exports = {
         {"original":"\" After completing your current task, decide whether/how to respond. This message was delivered by your host application, and its `from=` is a host session id that SendMessage cannot reach: reply through the host's own messaging tool with that id, if it provides one.\"","chinese":"","context":"neutral"},
         // 待翻译 · neutral
         {"original":"\"[Tool call result not in this copy: this session was copied from another session before that session recorded this call's result. The call may have finished there, may still be running there, or may never have run. Check whether it took effect before relying on it or running it again.]\"","chinese":"","context":"neutral"},
+        // 待翻译 · prop:children
+        {"original":"\"MCP\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Fork\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\" on \"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\" and\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Mute\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Send\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Open\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\" and \"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Allow\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:label
+        {"original":"\"/help\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:title
+        {"original":"\"Ctrl+\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:aria-label
+        {"original":"\"Chart\"","chinese":"","context":"prop:aria-label"},
+        // 待翻译 · prop:children
+        {"original":"\"Free. \"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"access\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Set up\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Unmute\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Update\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"allText\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Approve\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"GitHub:\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Source:\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Decline\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Saved to\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:label
+        {"original":"\"API time\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:title
+        {"original":"\"End call\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Working…\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Try again\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Code only\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"this tool\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:close
+        {"original":"\"No thanks\"","chinese":"","context":"prop:close"},
+        // 待翻译 · prop:children
+        {"original":"\"Extension:\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"No results\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Next match\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Setup guide\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:confirmLabel
+        {"original":"\"Remove hook\"","chinese":"","context":"prop:confirmLabel"},
+        // 待翻译 · prop:label
+        {"original":"\"Tried again\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:title
+        {"original":"\"Next notice\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Other model\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\" (optional)\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"In worktree\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:words
+        {"original":"\"Server error\"","chinese":"","context":"prop:words"},
+        // 待翻译 · prop:component
+        {"original":"\"Removed from\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Signing out…\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Elapsed time\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:component
+        {"original":"\" (Shift+Tab)\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Output style\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:title
+        {"original":"\"More actions\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:label
+        {"original":"\"Copy command\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"Clear filter\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:words
+        {"original":"\"Privacy check\"","chinese":"","context":"prop:words"},
+        // 待翻译 · prop:children
+        {"original":"\"reading from \"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Start session\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Open a folder\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:confirmLabel
+        {"original":"\"Remove server\"","chinese":"","context":"prop:confirmLabel"},
+        // 待翻译 · prop:confirmLabel
+        {"original":"\"Delete memory\"","chinese":"","context":"prop:confirmLabel"},
+        // 待翻译 · prop:label
+        {"original":"\"Keep planning\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"Not in effect\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Lines changed\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:words
+        {"original":"\"Don’t ask mode\"","chinese":"","context":"prop:words"},
+        // 待翻译 · prop:children
+        {"original":"\"Show formatted\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"a new session.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:aria-label
+        {"original":"\"What to rewind\"","chinese":"","context":"prop:aria-label"},
+        // 待翻译 · prop:title
+        {"original":"\"Fork or rewind\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Stop this task\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"lasting access\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Previous match\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"all actions on \"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Troubleshooting\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Session started\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Show as written\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Editor problems\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Auto mode is on\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Recent sessions\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Sign-in needed.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Enter plan mode\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Enter to submit\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"New browser tab\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:placeholder
+        {"original":"\"Find in session\"","chinese":"","context":"prop:placeholder"},
+        // 待翻译 · prop:children
+        {"original":"\"all web searches\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"No change needed\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Share of context\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Permission modes\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Start this agent\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:title
+        {"original":"\"Start voice call\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Stop Claude Code\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Message not sent\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:label
+        {"original":"\"Archive sessions\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:children
+        {"original":"\"Creates the file.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Couldn’t sign out\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:label
+        {"original":"\"Conversation only\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:component
+        {"original":"\"Run this workflow\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Enter to continue\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Rewind to before…\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Details for Claude\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Create ./CLAUDE.md\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:title
+        {"original":"\"Approve this plan?\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:title
+        {"original":"\"The new look is on\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Drag sessions here\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"No active sessions\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:user-invocable-only
+        {"original":"\"Only you can use it\"","chinese":"","context":"prop:user-invocable-only"},
+        // 待翻译 · prop:component
+        {"original":"\"Comes with a plugin\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Leave this worktree\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Enter this worktree\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Cancel this schedule\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Schedule this prompt\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:label
+        {"original":"\"Cost or usage limits\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:words
+        {"original":"\"This needed approval.\"","chinese":"","context":"prop:words"},
+        // 待翻译 · prop:children
+        {"original":"\"Show Claude’s version\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Code and conversation\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:label
+        {"original":"\"Answer in message box\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:component
+        {"original":"\"No agents are working\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Its request is queued.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Use auto mode instead?\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Connector on claude.ai\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Rewind session to here\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Monitor this WebSocket\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Switch model or effort\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"a fork of this session.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Set up Claude in Chrome\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:on
+        {"original":"\"Claude and you can use it\"","chinese":"","context":"prop:on"},
+        // 待翻译 · prop:name-only
+        {"original":"\"Claude sees only its name\"","chinese":"","context":"prop:name-only"},
+        // 待翻译 · prop:title
+        {"original":"\"Couldn’t show this dialog\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Looking for browser tabs…\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"A hook blocked the prompt\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:label
+        {"original":"\"Archive matching sessions\"","chinese":"","context":"prop:label"},
+        // 待翻译 · prop:title
+        {"original":"\"Couldn’t show this question\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Diagnostics: editor problems\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:title
+        {"original":"\"Auto mode is now the default\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Managed by your organization\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"Run and monitor this command\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:text
+        {"original":"\"Reload the window to see it.\"","chinese":"","context":"prop:text"},
+        // 待翻译 · prop:children
+        {"original":"\"No sessions match the filter\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Compacted turns are left out.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Close the agent map to answer.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Schedule this prompt to repeat\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Individual, Team, or Enterprise\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Replaced by your next question.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Yes, use auto mode next time too\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:off
+        {"original":"\"Hidden from Claude and the / menu\"","chinese":"","context":"prop:off"},
+        // 待翻译 · prop:title
+        {"original":"\"Couldn’t change the settings file\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Claude in Chrome in this session:\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"No edits can be undone from here.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Ctrl+O opens or closes all thoughts.\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Drawn top to bottom to fit the panel\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Asking here doesn’t interrupt Claude.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:title
+        {"original":"\"Claude Code for VS Code has a new look\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:component
+        {"original":"\"Moved the rest of the line to Arguments\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\" and all edits and deletes this session\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"This type of file can’t be read as text.\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\", and all edits and deletes this session\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:placeholder
+        {"original":"\"Describe a problem or an idea (optional)\"","chinese":"","context":"prop:placeholder"},
+        // 待翻译 · prop:children
+        {"original":"`\nFor details, run Claude Code: Show Logs.`","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Answer it in the session's permission card.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:bypassOff
+        {"original":"\"Not available when Claude Code runs as root\"","chinese":"","context":"prop:bypassOff"},
+        // 待翻译 · prop:title
+        {"original":"\"Couldn’t show a message from another session\"","chinese":"","context":"prop:title"},
+        // 待翻译 · prop:children
+        {"original":"\"Close it and try again, or reload the window.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Yes, allow all edits and deletes this session\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Select a message to go back to the point before it.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Remove this worktree and any branch Claude Code made for it\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:component
+        {"original":"\"You rejected this in the diff tab. Undo there to bring it back.\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:text
+        {"original":"\"Same features, cleaner design. You can switch back in Settings.\"","chinese":"","context":"prop:text"},
+        // 待翻译 · prop:component
+        {"original":"\"Couldn’t load usage data because no session started in this folder\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:children
+        {"original":"\"Finish signing in with your browser, then choose “Check connection”.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Lets Claude keep notes between sessions. Sets the default for all projects.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:component
+        {"original":"\"Remove this worktree, any work in it, and any branch Claude Code made for it\"","chinese":"","context":"prop:component"},
+        // 待翻译 · prop:words
+        {"original":"\"This call seems to include or read your email address, so it didn’t run. You can run it yourself.\"","chinese":"","context":"prop:words"},
+        // 待翻译 · prop:children
+        {"original":"\"While the sandbox is running, every command Claude runs must run in it, unless its pattern is excluded below.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:children
+        {"original":"\"Site permissions are set in the Chrome extension. They control which sites Claude can browse, click, and type on.\"","chinese":"","context":"prop:children"},
+        // 待翻译 · prop:description
+        {"original":"\"Claude knows which file you're viewing, and can see what's selected. Highlight code in the editor, then prompt Claude to edit it.\"","chinese":"","context":"prop:description"},
+        // 待翻译 · prop:showNotification
+        {"original":"\"Auto mode is unavailable, so the plan was not approved. Plans in this window run only in auto mode. You can try again later, or keep planning.\"","chinese":"","context":"prop:showNotification"},
+        // 待翻译 · prop:sentence
+        {"original":"\"Nothing was sent: This session can’t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in.\"","chinese":"","context":"prop:sentence"},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3)+复数三元+静态段含介词/连词 · prop:children · 命中 21
+        {"original":"`([^,\"'`]{1,60}?) of ([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词","context":"prop:children","hits":21},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 6
+        {"original":"\"Command\",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":6},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(6) · prop:children · 命中 3
+        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(6)","context":"prop:children","hits":3},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(7)+复数三元 · prop:children · 命中 3
+        {"original":"\"Yes, allow \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(7)+复数三元","context":"prop:children","hits":3},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:component · 命中 2
+        {"original":"`Reconnected to ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:component","hits":2},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:text · 命中 2
+        {"original":"`Create ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:text","hits":2},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · prop:aria-label · 命中 2
+        {"original":"`([^,\"'`]{1,60}?) of ([\\w$][\\w$\\[\\].]*)`","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:aria-label","hits":2},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元 · prop:label · 命中 1
+        {"original":"`([\\w$][\\w$\\[\\].]*)([^,\"'`]{1,60}?) Full text`","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元","context":"prop:label","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3)+复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"for \",([^,\\]\\[]+),([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)+复数三元+静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"`bullet([\\w$][\\w$\\[\\].]*)`","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:label · 命中 1
+        {"original":"`Request, ([^,\"'`]{1,60}?)`","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:label","hits":1},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"Request\",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3) · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" background \",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Waiting for your permission\",([^,\\]\\[]+),\"\\.\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+复数三元+静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(3) · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" / \",([^,\\]\\[]+),\" \",\"tokens \\(\",([^,\\]\\[]+),\"%\\)\"","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(3)","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2)+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Working in your home folder\\.\",([^,\\]\\[]+),([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)+静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\" hook\"","chinese":"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"`Plain text, ([^,\"'`]{1,60}?) characters`","chinese":"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:children · 命中 1
+        {"original":"`The session as plain text, ([^,\"'`]{1,60}?) characters\\.`","chinese":"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 复数三元+静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"This rewinds only the conversation, not your files\\. It continues in\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"复数三元+静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:title · 命中 1
+        {"original":"`Allow ([^,\"'`]{1,60}?)\\?`","chinese":"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:title","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"Off in \",([^,\\]\\[]+),\" mode\"","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险中·需复核 · 句中占位符 · prop:title · 命中 1
+        {"original":"`([^,\"'`]{1,60}?), none working`","chinese":"","regex":true,"flags":"g","risk":"medium","riskReason":"句中占位符","context":"prop:title","hits":1},
+        // 待翻译 · 语序风险低·可直译 · 尾部占位符,线性替换 · prop:children · 命中 1
+        {"original":"\"version \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"low","riskReason":"尾部占位符,线性替换","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 静态段含介词/连词 · prop:children · 命中 1
+        {"original":"\"New messages in the cloud session don’t appear here\\.\",\" \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"静态段含介词/连词","context":"prop:children","hits":1},
+        // 待翻译 · 语序风险高·需人工 · 多占位符(2) · prop:children · 命中 1
+        {"original":"([^,\\]\\[]+),\"Exit code \",([^,\\]\\[]+)","chinese":"","regex":true,"flags":"g","risk":"high","riskReason":"多占位符(2)","context":"prop:children","hits":1},
     ],
 };
