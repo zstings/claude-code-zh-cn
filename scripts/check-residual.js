@@ -81,6 +81,7 @@ function applyCatalog(src, rules) {
     let applied = 0;
     for (const rule of rules) {
         if (!rule.original || !rule.chinese) continue;
+        if (rule.logicUse === 'protocol' || rule.logicUse === 'boundary') continue;
         try {
             if (rule.regex) {
                 content = content.replace(new RegExp(rule.original, rule.flags || 'g'), rule.chinese);
