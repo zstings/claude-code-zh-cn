@@ -13,14 +13,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### 开发相关命令
 
 ```bash
-# 代码检查（ESLint）
-pnpm run lint
+# 扫描上游 bundle，生成目录 + 待办队列（开发主入口）
+pnpm run extract
 
-# 运行测试（需要先通过 lint）
+# 套用目录后扫描残留英文（结果安全网）
+pnpm run check
+
+# 全部单元检查（IPC 保护 / 目录不变量）
 pnpm run test
 
-# 开发模式构建（监听文件变化）
-pnpm run dev
+# 代码检查（ESLint）
+pnpm run lint
 
 # 打包 VS Code 扩展
 pnpm run build
@@ -101,7 +104,7 @@ pnpm run build
 - 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）
 - 支持正则表达式：设置 `"regex": true` 和 `"flags": "g"`
 - 更新前运行 `pnpm run lint` 检查代码质量
-- 打包扩展前确保测试通过：`pnpm run test`
+- 打包扩展前确保检查通过：`pnpm run test`
 
 ### 决策账本与待办队列
 
@@ -136,7 +139,8 @@ pnpm run build
 - `pending.json` 是唯一待办队列：`toDecide`（待分诊）/ `toTranslate`（待填译文）/ `logicReview`（UI 与比较/IPC 并存，需定 `logic`）
 - `scripts/out/audit.json` 记录自动忽略/丢弃原因（`code-only`、`weak-anchor`、`no-hit`、陈旧草稿），无需人工
 - 动态候选的静态段只有连接词（`" of "`、`" and"`）时自动忽略（`weak-anchor`），人工可在 decisions 显式覆盖
-- 不变量检查：`pnpm run check:catalog`（空译文 / 重复原文 / 决策字段合法性）
+- 不变量检查：`pnpm run test`（空译文 / 重复原文 / 决策字段合法性）
+- 全量叶子对账：每次 `pnpm run extract` 独立遍历 AST，任何"像人话但提取流程没看见"的字面量都会兜底为中性候选（进 `pending.toDecide`），不依赖手写样例
 
 ### 设置面板翻译规范（重要！踩坑记录）
 

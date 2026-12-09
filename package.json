@@ -157,13 +157,11 @@
     }
   },
   "scripts": {
-    "lint": "eslint .",
-    "pretest": "pnpm run lint",
-    "test": "vscode-test",
-    "build": "pnpm vsce package --no-dependencies",
     "extract": "node scripts/extract-ast.js",
     "check": "node scripts/check-residual.js",
-    "check:catalog": "node test/catalog-invariant.test.js"
+    "test": "node test/ipc-protection.test.js && node test/catalog-invariant.test.js",
+    "lint": "eslint .",
+    "build": "pnpm vsce package --no-dependencies"
   },
   "devDependencies": {
     "@swc/core": "^1.16.22",
