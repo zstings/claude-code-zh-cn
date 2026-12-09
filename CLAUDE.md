@@ -97,25 +97,46 @@ pnpm run build
 ## 开发注意事项
 
 - 修改汉化规则时，编辑 [translations/built-in.js](translations/built-in.js) 中的 `chinese` 字段（`original`/生命周期字段由 `pnpm run extract` 生成维护）
+- 判定某条字符串该不该翻：写 [translations/decisions.json](translations/decisions.json)，不要往 built-in.js 里塞空译文
 - 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）
 - 支持正则表达式：设置 `"regex": true` 和 `"flags": "g"`
 - 更新前运行 `pnpm run lint` 检查代码质量
 - 打包扩展前确保测试通过：`pnpm run test`
 
-### 中性候选分诊工作流
+### 决策账本与待办队列
 
-AST 提取器只把**有结构化 UI 锚点**的候选（UI 属性/元素构造/UI 调用/常量引用解析命中）自动合并进 `built-in.js`。没有锚点的字符串（配置对象、运行时才流入节点的常量，可能含系统提示词/tool result）输出到 `scripts/out/neutral-candidates.json`（带 `excerpt` 源码上下文），**默认不进目录**。
-
-分诊是一次性工作，结论持久化在 `translations/neutral-review.json`：
+**唯一人工决策来源：`translations/decisions.json`。发布目录 `built-in.js` 只装“已决策 translate 且译文非空”的规则。**
 
 ```json
-{ "reviewed": { "Show more": "ui", "Q~": "ignore" } }
+{ "decisions": {
+    "Show more": { "action": "translate", "chinese": "显示更多" },
+    "Q~":        { "action": "ignore", "reason": "artifacts" },
+    "worktree":  { "action": "ignore", "reason": "protocol-token", "logic": "protocol" }
+} }
 ```
 
-- 判定 `"ui"` 的条目下次 `pnpm run extract` 时自动并入目录待翻译草稿（走正常 chinese 填写流程）
-- 判定 `"ignore"` 的条目从清单移除，不再出现
-- `pnpm run extract` 不会重置已分诊条目；每次扫描清单里只有新增未分诊条目
-- key 优先用 `neutral-candidates.json` 里的 `value` 纯文本（如 `"Show more"`），也接受 `original` 原始字节形态（含引号，如 `"\"Show more\""`）
+- `action`: `translate` | `ignore`（ignore 必须带 `reason`）
+- `chinese`: 可选；`translate` 且填写后，`pnpm run extract` 会把它生成进 `built-in.js`（这是给待办条目补译文的唯一入口）
+- `logic`: `internal`（默认，一起翻）| `boundary`（跨边界，不应用）| `protocol`（协议值，不应用）
+  - 标 `protocol` / `boundary` 的规则不会进入发布目录；`translator.js` 也会跳过（防御）
+- key 三种形态都可用：纯文本 `value`、原始字节 `original`（含引号）、动态正则源码
+
+扫描时的路由（`pnpm run extract`）：
+
+```
+候选 → 已有决策？
+  ├─ translate + 有译文 → built-in.js
+  ├─ translate + 无译文 → pending.toTranslate
+  └─ ignore            → 丢弃（reason 记入 audit.json）
+无决策 → 有 UI 锚点 → pending.toTranslate
+        无 UI 锚点 → pending.toDecide
+```
+
+- **`built-in.js` 永远没有空译文草稿**；待定项只在 `scripts/out/pending.json`
+- `pending.json` 是唯一待办队列：`toDecide`（待分诊）/ `toTranslate`（待填译文）/ `logicReview`（UI 与比较/IPC 并存，需定 `logic`）
+- `scripts/out/audit.json` 记录自动忽略/丢弃原因（`code-only`、`weak-anchor`、`no-hit`、陈旧草稿），无需人工
+- 动态候选的静态段只有连接词（`" of "`、`" and"`）时自动忽略（`weak-anchor`），人工可在 decisions 显式覆盖
+- 不变量检查：`pnpm run check:catalog`（空译文 / 重复原文 / 决策字段合法性）
 
 ### 设置面板翻译规范（重要！踩坑记录）
 

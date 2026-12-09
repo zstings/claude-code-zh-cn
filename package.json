@@ -162,7 +162,8 @@
     "test": "vscode-test",
     "build": "pnpm vsce package --no-dependencies",
     "extract": "node scripts/extract-ast.js",
-    "check": "node scripts/check-residual.js"
+    "check": "node scripts/check-residual.js",
+    "check:catalog": "node test/catalog-invariant.test.js"
   },
   "devDependencies": {
     "@swc/core": "^1.16.22",
