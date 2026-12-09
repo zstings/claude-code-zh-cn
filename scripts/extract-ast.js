@@ -52,6 +52,7 @@ function parseArgs(argv) {
         retentionDays: 30,
         noMerge: false,
         includeNeutral: false,
+        debug: false,
     };
     for (let i = 2; i < argv.length; i++) {
         const a = argv[i];
@@ -62,6 +63,7 @@ function parseArgs(argv) {
         else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
         else if (a === '--no-merge') args.noMerge = true;
         else if (a === '--include-neutral') args.includeNeutral = true;
+        else if (a === '--debug') args.debug = true;
         else if (a === '--help' || a === '-h') {
             console.log(fs.readFileSync(__filename, 'utf8').split('/**')[1].split('*/')[0]);
             process.exit(0);
@@ -274,6 +276,7 @@ function isTranslatableText(text) {
  */
 function hasMeaningfulStatic(texts) {
     const joined = texts.filter(Boolean).join('');
+    if (isSystemPromptText(joined)) return false;
     if (!isTranslatableText(joined)) return false;
     if (/[:/\\]/.test(joined) && !/[A-Za-z]{3}\s/.test(joined)) return false; // 路径/URL 形态
     if (/^(?:https?:|www\.|\/|\.\/|file:|data:)/i.test(joined)) return false;
@@ -316,7 +319,19 @@ function classifyRisk(segments) {
 
 // ---------- 文案形态判定（用于中性位置的兜底过滤） ----------
 
+/**
+ * 系统提示词 / tool result 的形态特征：XML 风格标签、协议前缀。
+ * 这些字符串可能出现在 message/text 字段里，但不是界面文案。
+ */
+function isSystemPromptText(t) {
+    if (typeof t !== 'string') return false;
+    if (/<\/?[a-zA-Z_][\w-]*(?:\s[^>]*)?>/.test(t)) return true;
+    if (/^\[(?:Request|Tool|System|Reminder)\b/i.test(t.trim())) return true;
+    return false;
+}
+
 function isProseLike(t) {
+    if (isSystemPromptText(t)) return false;
     if (!isTranslatableText(t)) return false;
     const s = t.trim();
     if (s.length > 300) return false;
@@ -500,6 +515,27 @@ function collectLiteralRoles(ast) {
     return literals.sort((a, b) => a.start - b.start);
 }
 
+/** 收集 AST 中所有字符串字面量节点（全量对账用，独立于提取流程） */
+function collectStringLiteralNodes(ast) {
+    const out = [];
+    (function walk(node) {
+        if (!node || typeof node !== 'object') return;
+        if (!node.type) {
+            if (node.expression) walk(node.expression);
+            if (node.arguments) walk(node.arguments);
+            return;
+        }
+        if (node.type === 'StringLiteral') out.push(node);
+        for (const k of Object.keys(node)) {
+            if (k === 'span' || k === 'loc') continue;
+            const v = node[k];
+            if (Array.isArray(v)) v.forEach(walk);
+            else if (v && typeof v === 'object') walk(v);
+        }
+    })(ast);
+    return out;
+}
+
 // ---------- 作用域（常量引用解析用） ----------
 
 class Scope {
@@ -555,6 +591,14 @@ class Extractor {
         this.nodeScope = null; // 每个 AST 节点所在的作用域（buildScopes 填充）
         this.static = []; // { original, value, context }
         this.dynamic = []; // { regex, flags, hits, segments, context, span, excerpt }
+        // 被复合结构（混合数组/拼接链）收编的字符串叶子。
+        // 复合规则生成失败或不被采纳时，由主流程提升为独立候选——
+        // 叶子永远不会因为父结构失败而消失。
+        this.grouped = []; // { original, value, context, span, groupedBy }
+        this.leafNodes = new Set();
+        // 所有被提取流程"看见过"的字符串字面量。没进这个集合、也没被收编/标代码的
+        // 字面量 = 结构漏网，主流程会兜底成中性候选，不允许静默消失。
+        this.visited = new Set();
         this.elementCalls = 0; // 识别出的元素构造调用数（渲染树重建规模）
         this.constantRefs = 0; // 显示位置通过常量引用解析命中的次数
         this.markCode = (n) => this.codeNodes.add(n);
@@ -1078,6 +1122,7 @@ class Extractor {
             if (node.expression) this.walk(node.expression, parent, ctx);
             return;
         }
+        if (node.type === 'StringLiteral') this.visited.add(node);
         if (ctx && ctx.code) {
             // 代码上下文整棵子树跳过，不再深入寻找 UI 属性
             this.markSubtreeCode(node);
@@ -1323,22 +1368,48 @@ class Extractor {
     // ---- 静态字符串 ----
 
     handleString(node, ctx) {
+        this.visited.add(node);
         if (this.captured.has(node)) return;
-        const value = node.value;
-        const context = ctx.display
-            ? (ctx.soft
-                ? ((isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null)
-                : (isTranslatableText(value) ? `prop:${ctx.prop}` : null))
-            : (ctx.soft ? null : (isProseLike(value) ? 'neutral' : null));
+        const context = this.textContext(node.value, ctx);
         // 只有真正入选项才标记 captured；否则后续常量解析仍可把它升级为 display
         if (!context) return;
         this.captured.add(node);
         this.static.push({
             original: node.raw, // 原始字节（含引号和转义），与现有 translator 的替换形态一致
-            value,
+            value: node.value,
             chinese: '',
             context,
             span: [node.span.start, node.span.end],
+        });
+    }
+
+    /** 字符串在给定上下文中的显示角色（null = 不是文案） */
+    textContext(value, ctx) {
+        if (ctx.display) {
+            if (ctx.soft) return (isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null;
+            return (isTranslatableText(value) && !isSystemPromptText(value)) ? `prop:${ctx.prop}` : null;
+        }
+        return ctx.soft ? null : (isProseLike(value) ? 'neutral' : null);
+    }
+
+    /**
+     * 复合结构里的字符串叶子：单独登记，但不直接进入 static。
+     * 父规则（整句动态正则）被采纳时保持沉默；父规则失败/被忽略时由主流程提升，
+     * 从结构上杜绝“父失败 → 叶子消失”。
+     */
+    registerGroupedLeaf(node, ctx, parent) {
+        if (!node || node.type !== 'StringLiteral') return;
+        if (this.leafNodes.has(node)) return;
+        const context = this.textContext(node.value, ctx);
+        if (!context) return;
+        this.leafNodes.add(node);
+        this.grouped.push({
+            original: node.raw,
+            value: node.value,
+            chinese: '',
+            context,
+            span: [node.span.start, node.span.end],
+            groupedBy: parent,
         });
     }
 
@@ -1351,11 +1422,7 @@ class Extractor {
         if (exprs.length === 0) {
             // 无占位符，按静态处理
             const value = quasis.map((q) => q.cooked).join('');
-            const context = ctx.display
-                ? (ctx.soft
-                    ? ((isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null)
-                    : (isTranslatableText(value) ? `prop:${ctx.prop}` : null))
-                : (ctx.soft ? null : (isProseLike(value) ? 'neutral' : null));
+            const context = this.textContext(value, ctx);
             if (!context) return;
             this.captured.add(node);
             this.static.push({ original: '`' + quasis.map((q) => q.raw).join('') + '`', value, chinese: '', context, span: [node.span.start, node.span.end] });
@@ -1435,6 +1502,10 @@ class Extractor {
             }
         });
         this.addDynamic(pattern, segs, ctx, top.span);
+        for (const p of strParts) {
+            this.visited.add(p);
+            this.registerGroupedLeaf(p, ctx, pattern);
+        }
     }
 
     // ---- 混合数组 children:["a", x, "b"] → 正则候选 ----
@@ -1458,7 +1529,6 @@ class Extractor {
         if (!hasMeaningfulStatic(strEls.map((e) => e.value))) return;
         if (ctx.soft && !isSoftText(strEls.map((e) => e.value).join(''))) return;
 
-        this.captured.add(node);
         const segs = [];
         let pattern = '';
         els.forEach((e, i) => {
@@ -1472,7 +1542,14 @@ class Extractor {
                 segs.push({ type: 'ph', expr: e.type });
             }
         });
+
+        // 登记字符串叶子：整句正则成功时它们保持沉默；失败/被忽略时由主流程提升。
+        this.captured.add(node);
         this.addDynamic(pattern, segs, ctx, node.span);
+        for (const e of strEls) {
+            this.visited.add(e);
+            this.registerGroupedLeaf(e, ctx, pattern);
+        }
     }
 
     // ---- 占位符匹配器：按表达式形态选择 ----
@@ -1535,6 +1612,7 @@ class Extractor {
             if (!insideCaptured && this.captured.has(node)) insideCaptured = true;
             if (!insideCaptured) {
                 if (node.type === 'StringLiteral') {
+                    this.visited.add(node);
                     if (isProseLike(node.value)) this.handleString(node, { display: false });
                 } else if (node.type === 'TemplateLiteral' && (node.expressions || []).length > 0) {
                     this.handleTemplate(node, { display: false });
@@ -1658,7 +1736,7 @@ function renderCatalog({ existing, active, deprecated, version, bundleVersion })
     L.push(` *`);
     L.push(` * 生命周期说明：`);
     L.push(` *   - 规则在扫描中未命中时进入"保留期"（默认 30 天），注释中标注标记日期与到期日期；`);
-    L.push(` *     到期自动移除并写入 scripts/out/expired.json 审计清单。`);
+    L.push(` *     到期自动移除（统计打印在控制台）。`);
     L.push(` *   - 保留期内旧版本 Claude Code 仍可命中这些规则，不会因升级汉化包而漏翻。`);
     L.push(` *   - 若原文在到期前重新出现，规则自动回到"生效"区。`);
     L.push(` */`);
@@ -1734,6 +1812,27 @@ function main() {
     ex.walk(ast, null, {});
     ex.neutralPass(ast);
 
+    // ---------- 全量叶子对账 ----------
+    // 独立遍历 AST，找出"像人话、但提取流程从未看见/收编"的字符串字面量。
+    // 它们会被兜底成中性候选（进 pending 分诊），不允许静默消失。
+    // 这一步不依赖任何手写样例，对所有结构和版本生效。
+    const literalNodes = collectStringLiteralNodes(ast);
+    const unaccountedProse = literalNodes.filter((n) =>
+        isProseLike(n.value) &&
+        !ex.captured.has(n) &&
+        !ex.leafNodes.has(n) &&
+        !ex.codeNodes.has(n) &&
+        !ex.visited.has(n));
+    for (const n of unaccountedProse) {
+        ex.static.push({
+            original: n.raw,
+            value: n.value,
+            chinese: '',
+            context: 'neutral',
+            span: [n.span.start, n.span.end],
+        });
+    }
+
     // 去重静态条目（同一原文多次出现）
     const seenStatic = new Map();
     for (const s of ex.static) {
@@ -1756,6 +1855,8 @@ function main() {
     // 有结构化 UI 锚点 → 默认可翻译（toTranslate，等待填译文）；
     // 无锚点 → 未决策（toDecide）；ignore / protocol / boundary → 不进入发布目录。
     const decisions = loadDecisions();
+    // 有字符串叶子的复合规则：失败时不再让整句进入人工队列，直接提升叶子
+    const groupedParents = new Set(ex.grouped.map((g) => g.groupedBy));
     const displayStatic = staticList.filter((s) => s.context !== 'neutral');
     const neutralStatic = staticList.filter((s) => s.context === 'neutral');
     const displayDynamic = dynList.filter((d) => d.context !== 'neutral');
@@ -1792,8 +1893,19 @@ function main() {
             }
             return { verdict: 'translate', decision: dec };
         }
-        if (!d.compileOk || d.hits === 0) return { verdict: 'ignore', reason: 'no-hit' };
-        if (dynamicWeak(d)) return { verdict: 'ignore', reason: 'weak-anchor' };
+        if (!d.compileOk || d.hits === 0) {
+            // 有字符串叶子的复合规则：不整句丢弃，交给叶子提升
+            if (groupedParents.has(d.regex)) return { verdict: 'ignore', reason: 'decomposed' };
+            // 显示位置 + 有具体静态锚点：交给人工/手工规则，不静默丢弃
+            if (d.context !== 'neutral' && hasStrongStaticAnchor(d.segments || [])) {
+                return { verdict: 'translate', manual: d.compileOk ? 'dynamic-zero-hit' : 'dynamic-compile-failed' };
+            }
+            return { verdict: 'ignore', reason: d.compileOk ? 'no-hit' : 'compile-failed' };
+        }
+        if (dynamicWeak(d)) {
+            if (groupedParents.has(d.regex)) return { verdict: 'ignore', reason: 'decomposed' };
+            return { verdict: 'ignore', reason: 'weak-anchor' };
+        }
         if (d.context === 'neutral' && !args.includeNeutral) return { verdict: 'decide' };
         return { verdict: 'translate' }; // 结构化 UI 锚点（或 --include-neutral）：默认可翻译
     };
@@ -1802,6 +1914,7 @@ function main() {
     const dropped = [];
     // decisions.json 中已填写 chinese 的 translate 决策 → 直接生成发布规则
     const readyRules = [];
+    const dynamicOutcomes = new Map(); // regex → route，供叶子提升判断
 
     const pendingStatic = (s, route) => {
         if (route.verdict === 'translate' && route.decision && route.decision.chinese) {
@@ -1821,6 +1934,7 @@ function main() {
             excerpt: excerptOf(s.span),
         };
         if (route.decision) entry.decision = route.decision;
+        if (route.manual) entry.manualReason = route.manual;
         if (route.verdict === 'translate') entry.needsChinese = true;
         (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
     };
@@ -1849,6 +1963,7 @@ function main() {
             excerpt: d.excerpt,
         };
         if (route.decision) entry.decision = route.decision;
+        if (route.manual) entry.manualReason = route.manual;
         if (route.verdict === 'translate') entry.needsChinese = true;
         (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
     };
@@ -1876,7 +1991,7 @@ function main() {
         dynamic: dynList,
     };
     const outPath = path.join(args.outDir, 'catalog-draft.json');
-    fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
+    if (args.debug) fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
 
     const good = dynList.filter((d) => d.hits > 0);
     if (good.length > 0) {
@@ -1889,7 +2004,7 @@ function main() {
 
     // ---------- 目录合并：生成 translations/built-in.js ----------
     if (args.noMerge) {
-        console.log(`\n输出: ${outPath}`);
+        if (args.debug) console.log(`\n调试输出: ${outPath}`);
         return;
     }
 
@@ -1906,8 +2021,8 @@ function main() {
         ? decisionForDynamic(decisions, rule)
         : decisionForStatic(decisions, { original: rule.original, value: decodeLiteralRaw(rule.original) }));
 
-    // neutral-review 的 ignore 是“候选级”结论，不能据此撤掉一条已有译文；
-    // 只有显式 logic 策略或非 neutral-review 的 ignore 才否决既有规则。
+    // 历史中性分诊（已并入 decisions.json）的 ignore 是“候选级”结论，
+    // 不能据此撤掉一条已有译文；只有显式 logic 策略或其它 ignore 才否决既有规则。
     const isCandidateLevelIgnore = (dec) => dec && dec.action === 'ignore' &&
         (dec.reason === 'neutral-review' || dec.source === 'neutral-review');
     const filterByDecision = (rules, bucket) => rules.filter((rule) => {
@@ -1943,6 +2058,7 @@ function main() {
             const d = dynamicCandidateByRegex.get(rule.original);
             if (!d) { staleDrafts++; continue; }
             const route = dynamicRoute(d);
+            dynamicOutcomes.set(d.regex, route);
             if (route.verdict === 'ignore') {
                 dropped.push({ original: rule.original, reason: route.reason, bucket: 'untranslated' });
                 continue;
@@ -1971,14 +2087,39 @@ function main() {
         pendingStatic(s, route);
     }
     for (const d of dynList) {
-        if (!d.compileOk || d.hits === 0) continue; // 零命中不产生待办
         if (merged.knownOriginals.has(d.regex)) continue;
         const route = dynamicRoute(d);
+        dynamicOutcomes.set(d.regex, route);
         if (route.verdict === 'ignore') {
             dropped.push({ original: d.regex, reason: route.reason, bucket: 'new' });
             continue;
         }
         pendingDynamic(d, route);
+    }
+
+    // ---------- 叶子提升 ----------
+    // 复合规则失败/被忽略时，把收编的字符串叶子提升为独立候选。
+    // 这是结构性兜底：叶子只要登记过，就不会因为父结构失败而消失。
+    const translatedDynamics = new Set(
+        [...merged.active, ...merged.deprecated].filter((r) => r.regex).map((r) => r.original)
+    );
+    const existingStaticOriginals = new Set(staticList.map((s) => s.original));
+    const promotedOriginals = new Set();
+    for (const g of ex.grouped) {
+        if (existingStaticOriginals.has(g.original)) continue;
+        const outcome = dynamicOutcomes.get(g.groupedBy);
+        const parentHandled = translatedDynamics.has(g.groupedBy) ||
+            (outcome && outcome.verdict === 'translate' && !outcome.manual) ||
+            (outcome && outcome.verdict === 'decide');
+        if (parentHandled) continue;
+        if (promotedOriginals.has(g.original)) continue;
+        promotedOriginals.add(g.original);
+        const route = staticRoute(g);
+        if (route.verdict === 'ignore') {
+            dropped.push({ original: g.original, reason: route.reason, bucket: 'grouped' });
+            continue;
+        }
+        pendingStatic(g, route);
     }
 
     // 决策里已填写 chinese 的条目 → 直接进入发布目录（空译文永远不会进目录）
@@ -2113,14 +2254,6 @@ function main() {
         console.log(`\n决策账本: 自动记录 ${added} 条 code-only 忽略决策`);
     }
 
-    // ---------- 过期条目审计清单 ----------
-    if (merged.expired.length > 0) {
-        fs.writeFileSync(
-            path.join(args.outDir, 'expired.json'),
-            JSON.stringify({ generatedAt: new Date().toISOString(), count: merged.expired.length, items: merged.expired }, null, 2) + '\n'
-        );
-    }
-
     // ---------- 唯一待办队列 ----------
     pending.logicReview = logicReview;
     const pendingPath = path.join(args.outDir, 'pending.json');
@@ -2140,16 +2273,6 @@ function main() {
         logicReview: pending.logicReview,
     }, null, 2) + '\n');
 
-    // 审计明细（自动忽略/丢弃原因），不需要人工处理
-    fs.writeFileSync(
-        path.join(args.outDir, 'audit.json'),
-        JSON.stringify({
-            generatedAt: new Date().toISOString(),
-            demoted: Object.entries(autoDemote).map(([key, value]) => ({ key, ...value })),
-            dropped,
-        }, null, 2) + '\n'
-    );
-
     // ---------- 渲染发布目录 ----------
     const rendered = renderCatalog({
         existing,
@@ -2168,6 +2291,7 @@ function main() {
     console.log(`扫描: Claude Code ${version} · ${(src.length / 1024 / 1024).toFixed(1)}MB · SWC 解析 ${parseMs}ms`);
     console.log(`渲染树: 识别元素构造调用 ${ex.elementCalls} 处（标签名与图形属性已排除）`);
     console.log(`常量解析: 命中 ${ex.constantRefs} 处（显示位置引用的常量已升级为锚点候选）`);
+    console.log(`全量叶子对账: 漏网人话字面量 ${unaccountedProse.length} 条（已兜底为中性候选）`);
     console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${displayStatic.length} / 中性 ${neutralStatic.length}）`);
     console.log(`        动态候选 ${dynList.length} 条（显示锚点 ${displayDynamic.length} / 中性 ${neutralDynamic.length}；有命中 ${dynList.length - zeroHit}，零命中 ${zeroHit}）`);
     console.log(`决策账本: ${Object.keys(decisions).length} 条 → ${path.relative(process.cwd(), DECISIONS_PATH)}`);
@@ -2184,10 +2308,11 @@ function main() {
     const riskMid = replyRegex.filter((r) => r.risk === 'medium').length;
     const riskHigh = replyRegex.filter((r) => r.risk === 'high').length;
     console.log(`  动态正则风险:  🟢直译安全 ${riskLow} / 🟡需复核 ${riskMid} / 🔴必须人工 ${riskHigh}`);
-    console.log(`  过期移除:      ${merged.expired.length} 条${merged.expired.length ? `（审计清单: ${path.join(args.outDir, 'expired.json')}）` : ''}`);
-    console.log(`\n输出: ${outPath}`);
-    console.log(`      ${pendingPath}`);
-    console.log(`      ${args.catalog}`);
+    console.log(`  过期移除:      ${merged.expired.length} 条`);
+    if (args.debug) console.log(`调试输出:      ${outPath}`);
+    console.log(`\n输出:`);
+    console.log(`  ${pendingPath}`);
+    console.log(`  ${args.catalog}`);
 }
 
 if (require.main === module) {
