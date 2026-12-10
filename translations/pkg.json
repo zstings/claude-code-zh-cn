@@ -1,0 +1,629 @@
+{
+  "version": "2.1.339",
+  "updatedAt": "2026-12-10",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.339-win32-x64\\package.json",
+  "generator": "scripts/merge-pkg.js",
+  "note": "配置翻译母版（contributes 展示字段，无正则条目）：识别不到的标 expireAt（发现日）与 removeAt（expireAt+40 天到期删除），重新识别自动清除；新条目追加末尾；skip:1 运行时跳过。",
+  "counts": {
+    "total": 113,
+    "markdownDescription": 7,
+    "description": 25,
+    "enumDescriptions": 6,
+    "texts": 75
+  },
+  "translations": [
+    {
+      "field": "markdownDescription",
+      "original": "Set environment variables for sessions in the side bar and in editor tabs. To use them in the terminal too, set `env` in your [Claude Code settings](https://code.claude.com/docs/en/settings) instead.",
+      "chinese": "**环境变量：** 为侧边栏和编辑器标签页中的会话设置环境变量。若终端中也要使用，请改为在 [Claude Code 设置](https://code.claude.com/docs/en/settings) 中设置 `env`。",
+      "key": "claudeCode.environmentVariables"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "Open Claude Code in a terminal instead of the graphical panel when you use its buttons or Alt+Y (Cmd+Escape on macOS, Ctrl+Escape on Linux). Requires the `claude` command on your PATH.",
+      "chinese": "**使用终端：** 让 Claude Code 按钮和 Alt+Y（macOS 为 Cmd+Escape，Linux 为 Ctrl+Escape）在终端中打开 Claude Code。需要 PATH 中有 `claude` 命令。",
+      "key": "claudeCode.useTerminal"
+    },
+    {
+      "field": "description",
+      "original": "Allow the Bypass permissions mode, in which Claude can run dangerous commands without asking. Use it only in a sandbox with no internet access.",
+      "chinese": "允许危险跳过权限：允许使用绕过权限验证模式，Claude 无需询问即可运行危险命令。仅建议在无网络访问的沙盒中使用。",
+      "key": "claudeCode.allowDangerouslySkipPermissions"
+    },
+    {
+      "field": "description",
+      "original": "Start Claude Code through the program at this path, for example to run it in a container. The program gets the path of the bundled Claude Code as its first argument, if there is one. Not used in the terminal.",
+      "chinese": "Claude 进程包装器：通过此路径的程序启动 Claude Code。其第一个参数是内置 Claude Code 的路径（如存在）。终端模式不使用此项。",
+      "key": "claudeCode.claudeProcessWrapper"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "Keep files that `.gitignore` lists out of @-mention suggestions. When off, they’re suggested, and text that you select in them can be added to your messages. `.ignore` files still apply to suggestions.",
+      "chinese": "**遵循 Git 忽略规则：** `.gitignore` 列出的文件不进入 @-提及 建议。关闭后，除非被 `.ignore` 列出，否则仍会建议，且在其中选中的文本可添加到消息。",
+      "key": "claudeCode.respectGitIgnore"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "The permission mode that new sessions start in. `default` is the same as `manual`, not Auto.",
+      "chinese": "**初始权限模式：** 新会话启动时的权限模式。`default` 与 `manual` 相同，不是自动模式。",
+      "key": "claudeCode.initialPermissionMode"
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "The mode you picked last, except Plan and Bypass permissions. Until you pick one, it’s usually Auto.",
+      "chinese": "沿用上次选择的模式（计划模式和绕过权限验证除外）。未选择过时通常是自动模式。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 0
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "Asks before edits and most commands.",
+      "chinese": "编辑和大多数命令执行前询问。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 1
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "Edits and deletes project files without asking.",
+      "chinese": "无需询问即可编辑和删除项目文件。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 2
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "Explores and presents a plan before editing.",
+      "chinese": "修改前先探索并提出计划。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 3
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "Runs even dangerous commands without asking. Requires Allow Dangerously Skip Permissions.",
+      "chinese": "无需询问即可运行甚至危险的命令。需要开启“允许危险跳过权限”。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 4
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "Same as manual.",
+      "chinese": "与手动模式相同。",
+      "key": "claudeCode.initialPermissionMode",
+      "index": 5
+    },
+    {
+      "field": "description",
+      "original": "Never ask to sign in. Use this when you sign in another way, such as through a cloud provider.",
+      "chinese": "禁用登录提示：从不提示登录。通过其他方式（如云服务商）登录时使用。",
+      "key": "claudeCode.disableLoginPrompt"
+    },
+    {
+      "field": "description",
+      "original": "Save a file with unsaved changes before Claude reads or edits it.",
+      "chinese": "自动保存：Claude 读取或编辑文件前，先保存有未保存更改的文件。",
+      "key": "claudeCode.autosave"
+    },
+    {
+      "field": "description",
+      "original": "Show your messages and Claude’s replies, and fold tool calls and other activity into rows that you can open. The Toggle Focus View command (Ctrl+Alt+F) turns this on and off.",
+      "chinese": "专注视图：显示你的消息和 Claude 的回复，并将工具调用和其他活动折叠为可展开的行。切换专注视图命令（Ctrl+Alt+F）可开关此视图。",
+      "key": "claudeCode.focusView"
+    },
+    {
+      "field": "description",
+      "original": "Send messages with Ctrl+Enter (Cmd+Enter on macOS). Enter then starts a new line.",
+      "chinese": "使用 Ctrl+Enter 发送：以 Ctrl+Enter（macOS 为 Cmd+Enter）发送消息。Enter 则用于换行。",
+      "key": "claudeCode.useCtrlEnterToSend"
+    },
+    {
+      "field": "description",
+      "original": "Press Escape to stop Claude while it’s working. When off, use the Stop button. Either way, Escape closes menus and dialogs, and declines permission requests and questions.",
+      "chinese": "Esc 停止 Claude：Claude 工作且 Claude Code 获得焦点时，按 Esc 停止 Claude。关闭后请使用停止按钮。Esc 仍会关闭菜单和对话框，并拒绝权限请求和提问。",
+      "key": "claudeCode.escapeStopsClaude"
+    },
+    {
+      "field": "description",
+      "original": "Where Claude Code opens. The Open in New Tab and Open in Side Bar commands change this.",
+      "chinese": "打开位置：Claude Code 的打开位置。“在新标签页中打开”和“在侧边栏中打开”命令会更改此项。",
+      "key": "claudeCode.preferredLocation"
+    },
+    {
+      "field": "description",
+      "original": "Lock the editor groups that Claude Code starts for its tabs, so that files you open go to another group. When off, files can open next to a Claude Code tab. Groups that are already locked stay locked.",
+      "chinese": "锁定编辑器组：锁定 Claude Code 为其标签页创建的编辑器组，使文件在另一个组打开。关闭后，文件可在 Claude Code 标签页旁边打开。已锁定的组保持锁定。",
+      "key": "claudeCode.lockEditorGroups"
+    },
+    {
+      "field": "description",
+      "original": "Open sessions from the Sessions view in the active editor group instead of a new group. If a group already has Claude Code tabs, sessions open there.",
+      "chinese": "在活动组中打开会话：从会话视图打开会话时，使用当前活动的编辑器组而非新组。若该组已有 Claude Code 标签页，则在其中打开。对在侧边栏打开的会话无效果。",
+      "key": "claudeCode.openSessionsInActiveGroup"
+    },
+    {
+      "field": "description",
+      "original": "Start a new session with Ctrl+N (Cmd+N on macOS) while Claude Code is visible and you aren’t in a text editor or the bottom panel.",
+      "chinese": "新建会话快捷键：Claude Code 可见且光标不在文本编辑器或底部面板时，按 Ctrl+N（macOS 为 Cmd+N）开启新会话。",
+      "key": "claudeCode.enableNewConversationShortcut"
+    },
+    {
+      "field": "description",
+      "original": "Reopen a closed session tab with Ctrl+Shift+T (Cmd+Shift+T on macOS) if it was the last tab you closed. Otherwise, the shortcut works as usual.",
+      "chinese": "重开已关闭会话快捷键：若最后关闭的标签页是会话标签页，按 Ctrl+Shift+T（macOS 为 Cmd+Shift+T）重新打开。否则快捷键行为如常。",
+      "key": "claudeCode.enableReopenClosedSessionShortcut"
+    },
+    {
+      "field": "description",
+      "original": "Hide the Learn Claude Code checklist.",
+      "chinese": "隐藏新手引导：隐藏“学习 Claude Code”清单。",
+      "key": "claudeCode.hideOnboarding"
+    },
+    {
+      "field": "description",
+      "original": "Add the path of the file that’s open in the editor to your messages. When off, the path is added only along with text that you select.",
+      "chinese": "附加打开的文件：将编辑器中打开的文件路径附加到你的消息。关闭后，仅在选中文本时才附加。",
+      "key": "claudeCode.attachOpenFile"
+    },
+    {
+      "field": "description",
+      "original": "Add the text that you select in the editor to your messages. When off, you can still add a selection as an @-mention.",
+      "chinese": "附加选中文本：将编辑器中选中的文本附加到你的消息。关闭后，仍可将选中内容作为 @-提及 添加。",
+      "key": "claudeCode.attachSelection"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "Show “Fix with Claude Code” on errors, warnings, and failed tests. Not shown when `#claudeCode.useTerminal#` is on.",
+      "chinese": "**显示修复操作：** 在错误、警告和失败的测试上显示“使用 Claude Code 修复”。`#claudeCode.useTerminal#` 开启时不显示。",
+      "key": "claudeCode.showFixActions"
+    },
+    {
+      "field": "description",
+      "original": "Continue an interrupted step after the window reloads or extensions restart. Steps interrupted more than an hour ago aren’t continued.",
+      "chinese": "重载后继续：窗口重载或扩展重启后，1 小时内中断的步骤自动继续。计划模式中的步骤可能改为等待你的消息。",
+      "key": "claudeCode.continueAfterReload"
+    },
+    {
+      "field": "description",
+      "original": "Scroll to the bottom when you send a message.",
+      "chinese": "发送时滚动到底部：发送消息时滚动到底部。",
+      "key": "claudeCode.scrollToBottomOnSend"
+    },
+    {
+      "field": "description",
+      "original": "Keep your message at the top while you scroll through Claude’s reply.",
+      "chinese": "固定你的消息：浏览 Claude 的回复时，你的消息保持在顶部。",
+      "key": "claudeCode.pinPrompt"
+    },
+    {
+      "field": "description",
+      "original": "Show when each message was sent, and a date line where the day changes.",
+      "chinese": "显示消息时间戳：显示每条消息的发送时间，并在跨天处显示日期分隔行。",
+      "key": "claudeCode.showMessageTimestamps",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "field": "description",
+      "original": "Use the new look of Claude Code in VS Code. Requires a window reload. Works in user settings only.",
+      "chinese": "新界面：在 VS Code 中使用 Claude Code 新界面。需要重新加载窗口。仅在用户设置中生效。",
+      "key": "claudeCode.newLook",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "field": "description",
+      "original": "Show context usage in the message box once more than this percentage of the context is used. Set to 0 to show it from the first reply.",
+      "chinese": "上下文用量阈值：上下文使用超过此百分比后，在输入框显示上下文用量。设为 0 则从第一条回复起显示。",
+      "key": "claudeCode.contextUsageThreshold"
+    },
+    {
+      "field": "description",
+      "original": "Suggest your next message in the message box after Claude replies. Suggestions add a little to your usage. Not available with third-party providers. Changes apply to new and reopened sessions.",
+      "chinese": "回复建议：Claude 回复后（在支持的情况下）在输入框建议你的下一条消息。建议会略微增加用量。适用于新建和重新打开的会话。",
+      "key": "claudeCode.promptSuggestions"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "Customize the verbs shown while Claude works. `append` adds yours to the built-in verbs, and `replace` shows only yours. With none listed, `spinnerVerbs` from your Claude Code user or managed settings applies.",
+      "chinese": "**工作动词：** 设置 Claude 工作时显示的动词，追加在内置动词之后（`append`）或替代内置动词（`replace`）。未列出时，应用 Claude Code 用户或托管设置中的 `spinnerVerbs`，或使用内置动词。",
+      "key": "claudeCode.spinnerVerbs"
+    },
+    {
+      "field": "description",
+      "original": "Archive sessions after this long without activity. Sessions that are open, running, waiting for input, unread, or in a session group are never archived automatically.",
+      "chinese": "自动归档闲置会话：会话闲置超过此时长后自动归档。打开中、运行中、等待中或未读的会话永远不会自动归档。",
+      "key": "claudeCode.archiveInactiveSessions"
+    },
+    {
+      "field": "markdownDescription",
+      "original": "Activate the workspace’s Python environment, so that commands Claude runs use its `python` and `pip`. Changes apply to new and reopened sessions. Requires the [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension.",
+      "chinese": "**使用 Python 环境：** 为新会话和重新打开的会话激活工作区的 Python 环境。需要 [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 扩展。",
+      "key": "claudeCode.usePythonEnvironment"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code",
+      "chinese": "Claude Code"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open in New Tab",
+      "chinese": "Claude Code：在新标签页中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open",
+      "chinese": "Claude Code：打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open in Primary Editor",
+      "chinese": "Claude Code：在主编辑器中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open in New Window",
+      "chinese": "Claude Code：在新窗口中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open in Side Bar",
+      "chinese": "Claude Code：在侧边栏中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: New Session",
+      "chinese": "Claude Code：新会话"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Reopen Closed Session",
+      "chinese": "Claude Code：重新打开已关闭的会话"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Update Extension",
+      "chinese": "Claude Code：更新扩展"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Focus Input",
+      "chinese": "Claude Code：聚焦输入框"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Focus Last Message",
+      "chinese": "Claude Code：聚焦最后一条消息"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Blur Input",
+      "chinese": "Claude Code：取消聚焦输入框"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Logout",
+      "chinese": "Claude Code：退出登录"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open in Terminal",
+      "chinese": "Claude Code：在终端中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Accept Proposed Changes",
+      "chinese": "Claude Code：接受建议的修改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Reject Proposed Changes",
+      "chinese": "Claude Code：拒绝建议的修改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Accept Change at Cursor",
+      "chinese": "Claude Code：接受光标处的修改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Reject Change at Cursor",
+      "chinese": "Claude Code：拒绝光标处的修改"
+    },
+    {
+      "field": "texts",
+      "original": "Accept this change",
+      "chinese": "接受此修改"
+    },
+    {
+      "field": "texts",
+      "original": "Reject this change",
+      "chinese": "拒绝此修改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Resolve Merge Conflicts",
+      "chinese": "Claude Code：解决合并冲突"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Insert @-Mention Reference",
+      "chinese": "Claude Code：插入 @-提及 引用"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Add to Chat",
+      "chinese": "Claude Code：添加到对话"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Insert At-Mentioned",
+      "chinese": "Claude Code：插入 @-提及"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Show Logs",
+      "chinese": "Claude Code：显示日志"
+    },
+    {
+      "field": "texts",
+      "original": "Fix with Claude Code",
+      "chinese": "使用 Claude Code 修复"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Toggle Focus View",
+      "chinese": "Claude Code：切换专注视图"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Review Session Changes",
+      "chinese": "Claude Code：查看会话更改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Open Walkthrough",
+      "chinese": "Claude Code：打开新手引导"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Add Cell to Chat",
+      "chinese": "Claude Code：将单元格添加到对话"
+    },
+    {
+      "field": "texts",
+      "original": "Quote Reply Text",
+      "chinese": "引用回复文本"
+    },
+    {
+      "field": "texts",
+      "original": "Ask Side Question About Reply Text",
+      "chinese": "对回复文本提出侧边提问"
+    },
+    {
+      "field": "texts",
+      "original": "Mark Session as Unread",
+      "chinese": "将会话标为未读"
+    },
+    {
+      "field": "texts",
+      "original": "Rename Session Tab",
+      "chinese": "重命名会话标签页"
+    },
+    {
+      "field": "texts",
+      "original": "Add Session Tab to Group",
+      "chinese": "将会话标签页添加到分组"
+    },
+    {
+      "field": "texts",
+      "original": "Sessions",
+      "chinese": "会话"
+    },
+    {
+      "field": "texts",
+      "original": "Get started with Claude Code",
+      "chinese": "开始使用 Claude Code"
+    },
+    {
+      "field": "texts",
+      "original": "Learn how to use Claude Code to write, edit, and understand your code.",
+      "chinese": "了解如何在 VS Code 中使用 Claude Code 编写、修改和理解你的代码。"
+    },
+    {
+      "field": "texts",
+      "original": "Your AI coding partner",
+      "chinese": "你的 AI 编程伙伴"
+    },
+    {
+      "field": "texts",
+      "original": "Claude can read your files, make edits, run terminal commands, and help you navigate complex codebases.",
+      "chinese": "Claude 可以读取你的文件、进行编辑、运行终端命令，并帮助你浏览复杂的代码库。"
+    },
+    {
+      "field": "texts",
+      "original": "Open Claude Code",
+      "chinese": "打开 Claude Code"
+    },
+    {
+      "field": "texts",
+      "original": "Click the orange Claude icon in the top right corner of the editor, or press Alt+Y (Windows), Cmd+Escape (macOS), or Ctrl+Escape (Linux) to start a session or go back to your last one.\n[Open Claude Code](command:_claude-vscode.openFromWalkthrough)",
+      "chinese": "点击编辑器右上角的橙色 Claude 图标，或按 Alt+Y（Windows）、Cmd+Escape（macOS）或 Ctrl+Escape（Linux）来开始会话或回到上一个会话。\n[打开 Claude Code](command:_claude-vscode.openFromWalkthrough)"
+    },
+    {
+      "field": "texts",
+      "original": "Chat with Claude",
+      "chinese": "与 Claude 对话"
+    },
+    {
+      "field": "texts",
+      "original": "Type a message and press Enter. Ask questions, request changes, or get help understanding your code. Use @ to mention files or folders for context, or select code first to ask about it.",
+      "chinese": "输入消息并按回车。可以提问、请求修改，或帮助你理解代码。用 @ 提及文件或文件夹作为上下文，也可以先选中代码再提问。"
+    },
+    {
+      "field": "texts",
+      "original": "Session history",
+      "chinese": "会话历史"
+    },
+    {
+      "field": "texts",
+      "original": "Click the Session history button at the top or type /resume to browse past sessions. To start fresh, click the New session button.",
+      "chinese": "点击顶部的会话历史按钮或输入 /resume 浏览过去的会话。想重新开始，点击新会话按钮。"
+    },
+    {
+      "field": "texts",
+      "original": "New Session",
+      "chinese": "开启新会话"
+    },
+    {
+      "field": "texts",
+      "original": "New Group",
+      "chinese": "新建分组"
+    },
+    {
+      "field": "description",
+      "original": "Show when each message was sent, and a date line where the day changes. In the new look, only the newest reply shows its time until you point at or focus a message.",
+      "chinese": "显示消息时间戳：显示每条消息的发送时间，并在跨天处显示日期分隔行。在新界面中，只有最新回复显示时间，直到你指向或聚焦某条消息。",
+      "key": "claudeCode.showMessageTimestamps"
+    },
+    {
+      "field": "description",
+      "original": "Use the new look of Claude Code. Requires a window reload. Works in user settings only.",
+      "chinese": "新界面：使用 Claude Code 新界面。需要重新加载窗口。仅在用户设置中生效。",
+      "key": "claudeCode.newLook"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Show Latest Changes",
+      "chinese": "Claude Code：显示最新更改"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Next Session",
+      "chinese": "Claude Code：下一个会话"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Previous Session",
+      "chinese": "Claude Code：上一个会话"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Go to Next Prompt",
+      "chinese": "Claude Code：前往下一条提示词"
+    },
+    {
+      "field": "texts",
+      "original": "Claude Code: Go to Previous Prompt",
+      "chinese": "Claude Code：前往上一条提示词"
+    },
+    {
+      "field": "texts",
+      "original": "Session History",
+      "chinese": "会话历史"
+    },
+    {
+      "field": "texts",
+      "original": "Hide Session History",
+      "chinese": "隐藏会话历史"
+    },
+    {
+      "field": "texts",
+      "original": "Copy Link",
+      "chinese": "复制链接"
+    },
+    {
+      "field": "texts",
+      "original": "Open in Integrated Browser",
+      "chinese": "在集成浏览器中打开"
+    },
+    {
+      "field": "texts",
+      "original": "Reveal in Explorer View",
+      "chinese": "在资源管理器视图中显示"
+    },
+    {
+      "field": "texts",
+      "original": "Resume Session",
+      "chinese": "恢复会话"
+    },
+    {
+      "field": "texts",
+      "original": "Switch to Session",
+      "chinese": "切换到会话"
+    },
+    {
+      "field": "texts",
+      "original": "Mark as Unread",
+      "chinese": "标为未读"
+    },
+    {
+      "field": "texts",
+      "original": "Mark as Read",
+      "chinese": "标为已读"
+    },
+    {
+      "field": "texts",
+      "original": "Rename...",
+      "chinese": "重命名..."
+    },
+    {
+      "field": "texts",
+      "original": "Copy Session ID",
+      "chinese": "复制会话 ID"
+    },
+    {
+      "field": "texts",
+      "original": "Move to Group...",
+      "chinese": "移动到分组..."
+    },
+    {
+      "field": "texts",
+      "original": "Archive",
+      "chinese": "归档"
+    },
+    {
+      "field": "texts",
+      "original": "Unarchive",
+      "chinese": "取消归档"
+    },
+    {
+      "field": "texts",
+      "original": "Delete...",
+      "chinese": "删除..."
+    },
+    {
+      "field": "texts",
+      "original": "New Session in Group",
+      "chinese": "在分组中开启新会话"
+    },
+    {
+      "field": "texts",
+      "original": "New Group...",
+      "chinese": "新建分组..."
+    },
+    {
+      "field": "texts",
+      "original": "Move Up",
+      "chinese": "上移"
+    },
+    {
+      "field": "texts",
+      "original": "Move Down",
+      "chinese": "下移"
+    },
+    {
+      "field": "texts",
+      "original": "Archive Sessions",
+      "chinese": "归档会话"
+    },
+    {
+      "field": "texts",
+      "original": "Archive Matching Sessions",
+      "chinese": "归档匹配的会话"
+    },
+    {
+      "field": "texts",
+      "original": "Delete Group",
+      "chinese": "删除分组"
+    }
+  ]
+}

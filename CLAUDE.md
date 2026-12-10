@@ -19,6 +19,9 @@ pnpm run extract
 # 扫描新版本并精准合并 json 母版（译文/skip 保留、真过期标 expireAt、新候选追加）
 node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
 
+# 扫描扩展 package.json 并精准合并配置母版（同上生命周期，无正则条目）
+pnpm run merge-pkg -- --file <path>/package.json
+
 # 套用目录后扫描残留英文（结果安全网）
 pnpm run check
 
@@ -41,7 +44,7 @@ pnpm run build
 - [lib/backup.js](lib/backup.js) - 备份管理器，创建和还原 `.bak` 备份
 - [lib/config.js](lib/config.js) - 配置管理器，读取用户自定义规则
 - [translations/built-in.json](translations/built-in.json) - 内置 webview 翻译规则母版（**运行时唯一规则源**；`--clean --merge` 维护，含 skip/expireAt/removeAt 生命周期字段）
-- [translations/settings.json](translations/settings.json) - 设置面板翻译规则
+- [translations/pkg.json](translations/pkg.json) - 配置翻译母版（package.json 展示文案；`scripts/merge-pkg.js` 维护，含 expireAt/removeAt 生命周期，无正则条目）
 - [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护母版生命周期（识别不到且源码确无 → 标 expireAt，+40 天移除；源码仍在 = 提取盲区不标）
 
 **重要说明**：
@@ -73,7 +76,7 @@ pnpm run build
 | [package.json](package.json) | 项目配置和依赖定义 |
 | [lib/](lib/) | 核心模块（locator、translator、backup、config） |
 | [translations/built-in.json](translations/built-in.json) | 内置 webview 翻译规则母版（扫描合并 + 人工翻译，运行时唯一来源；`built-in.js` 已移除） |
-| [translations/settings.json](translations/settings.json) | 设置面板翻译规则 |
+| [translations/pkg.json](translations/pkg.json) | 配置翻译母版（contributes 展示文案，`merge-pkg` 维护） |
 | [README.md](README.md) | 项目说明 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本更新日志 |
 
@@ -130,7 +133,7 @@ pnpm run build
 
 ### 设置面板翻译规范（重要！踩坑记录）
 
-设置面板的翻译目标是 Claude Code 扩展的 `package.json` 中的 `contributes.configuration.properties`。
+设置面板的翻译目标是 Claude Code 扩展的 `package.json` 中的 `contributes.configuration.properties`。规则母版是 [translations/pkg.json](translations/pkg.json)（无正则条目；由 `pnpm run merge-pkg -- --file <path>` 扫描扩展 package.json 精准合并，识别不到的标 `expireAt`/`removeAt`，重新识别自动清除）。
 
 **⚠️ 严禁操作**：
 1. **不要删除 `description` 字段** — VS Code Settings UI 要求保留 `description`，删除后整个设置项会消失
@@ -148,11 +151,12 @@ pnpm run build
 **translator.js 翻译逻辑**：
 ```
 for each property:
-  if settings.descriptions[key] exists:
+  if pkg母版 descriptions[key] exists:
     if prop.description exists → replace prop.description (不删除!)
     if prop.markdownDescription exists → replace prop.markdownDescription (不删除!)
-  if settings.enumItemLabels[key] exists → set prop.enumItemLabels
-  if settings.enumDescriptions[key] exists → set prop.enumDescriptions
+  枚举：按英文原文逐项匹配 prop.enumDescriptions[i]（顺序无关；不用 enumItemLabels）
+  contributes 全树展示字段（title/name/contents…）→ texts 英文精确匹配
+  （skip:1 与未翻译条目不进入规则表）
 ```
 
 ## 未来改进方向
