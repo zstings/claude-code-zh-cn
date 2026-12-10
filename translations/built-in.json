@@ -1,14 +1,14 @@
 {
-  "version": "2.1.340",
+  "version": "2.1.341",
   "updatedAt": "2026-12-10",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.340-win32-x64\\webview\\index.js",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.341-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3152,
-    "static": 2541,
-    "dynamic": 611,
-    "dynamicWithSample": 599
+    "total": 3181,
+    "static": 2559,
+    "dynamic": 622,
+    "dynamicWithSample": 610
   },
   "translations": [
     {
@@ -1681,7 +1681,9 @@
     {
       "original": "\"That paste\"",
       "chinese": "\"该粘贴内容\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"not loaded\"",
@@ -1928,7 +1930,9 @@
     {
       "original": "\"Your prompt\"",
       "chinese": "\"你的提示词\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Turning on…\"",
@@ -4655,7 +4659,9 @@
     {
       "original": "\"Click to give that answer\"",
       "chinese": "\"点击提交该回答\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Loading permission rules…\"",
@@ -5465,7 +5471,9 @@
     {
       "original": "\"Hide until you reload the window\"",
       "chinese": "\"重新加载窗口前保持隐藏\"",
-      "context": "prop:closeTooltip"
+      "context": "prop:closeTooltip",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Change response formatting style\"",
@@ -7120,7 +7128,9 @@
     {
       "original": "\"Key ignored. You can click, or press Ctrl/Cmd+F to go back to Find.\"",
       "chinese": "\"按键已忽略。可点击，或按 Ctrl/Cmd+F 回到查找。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Commands run inside the sandbox; the usual permission prompts apply\"",
@@ -7982,7 +7992,9 @@
     {
       "original": "\"Down, Up\"",
       "chinese": "\"下、上\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Mind map\"",
@@ -9156,7 +9168,9 @@
     {
       "original": "\"Pause typing, then answer\"",
       "chinese": "\"暂停输入，然后回答\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Argument must be a Buffer\"",
@@ -9562,7 +9576,9 @@
     {
       "original": "\"Press Up or Down first, or click\"",
       "chinese": "\"先按上/下键，或点击\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Its source needs you to sign in.\"",
@@ -11318,7 +11334,9 @@
       "regex": true,
       "flags": "g",
       "hits": 2,
-      "sample": "`${hYe} Escape declines the request.`"
+      "sample": "`${hYe} Escape declines the request.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`note-(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -12161,7 +12179,9 @@
       "hits": 1,
       "sample": "`${navigator.platform.startsWith(\"Mac\")?\"Cmd\":\"Ctrl\"}+Shift+Enter`",
       "skip": 1,
-      "remark": "键盘快捷键组合（Cmd/Ctrl+Shift+Enter），保持原样"
+      "remark": "键盘快捷键组合（Cmd/Ctrl+Shift+Enter），保持原样",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`The \"(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\" argument must be of type number\\. Received type (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -14047,7 +14067,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "` for answer ${k?1:2}`"
+      "sample": "` for answer ${k?1:2}`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`Press (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}), or click`",
@@ -14056,7 +14078,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Press ${z2e()}${A?\"\":` for answer ${k?1:2}`}, or click`"
+      "sample": "`Press ${z2e()}${A?\"\":` for answer ${k?1:2}`}, or click`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`\\. Rules and folders, (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) in all: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -14074,7 +14098,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Its rules and folders come last, ${a.length} in all. `"
+      "sample": "`Its rules and folders come last, ${a.length} in all. `",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`2 Yes, and allow more\\. (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -14083,7 +14109,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`2 Yes, and allow more. ${c}`"
+      "sample": "`2 Yes, and allow more. ${c}`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})All that follows is the request: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -15768,12 +15796,16 @@
     {
       "original": "\"A request is waiting. Close the menu to answer.\"",
       "chinese": "\"有一个请求在等待。关闭菜单以作答。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"A request is waiting. Finish or cancel your typing to answer.\"",
       "chinese": "\"有一个请求在等待。完成或取消输入以作答。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Statement of the defect\"",
@@ -16198,7 +16230,9 @@
     {
       "original": "\"Runs what it judges lower-risk, blocks the rest, rarely asks.\"",
       "chinese": "\"运行它判断风险较低的操作，阻止其余操作，很少询问。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Couldn’t find that directory. Your text is back in the prompt.\"",
@@ -18100,12 +18134,16 @@
     {
       "original": "\"This folder isn\\u2019t trusted, so its CLAUDE.md and settings aren\\u2019t loaded.\"",
       "chinese": "\"此文件夹未受信任，其 CLAUDE.md 和设置不会加载。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Model picker closed: Claude is working. Type /model again when it\\u2019s done.\"",
       "chinese": "\"模型选择器已关闭：Claude 工作中。完成后再次输入 /model。\"",
-      "context": "prop:onClosedWhileBusy"
+      "context": "prop:onClosedWhileBusy",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Remove this worktree, any work in it, and any branch Claude\\u00a0Code made for it\"",
@@ -18185,7 +18223,9 @@
     {
       "original": "\"Nothing was sent: This session can\\u2019t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session\\u2019s earlier messages with your current sign-in.\"",
       "chinese": "\"未发送任何内容：此会话无法在你当前的登录下继续。你可以用会话开始时的账户或 API key 重新登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息。\"",
-      "context": "prop:sentence"
+      "context": "prop:sentence",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"You need this sign-in only if your administrators manage Claude Code in Anthropic\\u2019s Enterprise Admin Console. It can apply your organization\\u2019s Claude Code settings on this computer, and it isn\\u2019t a claude.ai sign-in. If your organization has set up a cloud provider connection, Claude Code may send requests through that connection instead of your own.\"",
@@ -18285,7 +18325,9 @@
     {
       "original": "\" Attachments didn\\u2019t come back.\"",
       "chinese": "\" 附件未恢复。\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"\\u2717 Sandbox settings not changed: \"",
@@ -18858,7 +18900,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Esc to cancel \\u00b7 ${ci}`"
+      "sample": "`Esc to cancel \\u00b7 ${ci}`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Couldn\\\\u2019t load permission rules from this session:\",\" \",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
@@ -19120,6 +19164,195 @@
       "flags": "g",
       "hits": 1,
       "sample": "\"Couldn\\u2019t switch to \",d(OT,{name:e}),\". The branch may have been deleted or has conflicts.\""
+    },
+    {
+      "original": "\"See all\"",
+      "chinese": "\"查看全部\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"See more\"",
+      "chinese": "\"查看更多\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Clear tags\"",
+      "chinese": "\"清除标签\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Pasted text\"",
+      "chinese": "\"粘贴的文本\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Search tags\"",
+      "chinese": "\"搜索标签\"",
+      "context": "prop:placeholder"
+    },
+    {
+      "original": "\"Loading tags\\u2026\"",
+      "chinese": "\"正在加载标签…\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Tags are cleared\"",
+      "chinese": "\"标签已清除\"",
+      "context": "prop:onClick"
+    },
+    {
+      "original": "\"Attached Pasted text\"",
+      "chinese": "\"已附加的粘贴文本\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Couldn\\u2019t load the tags.\"",
+      "chinese": "\"无法加载标签。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Some tags couldn\\u2019t be loaded.\"",
+      "chinese": "\"部分标签无法加载。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Choose a tag for this session\"",
+      "chinese": "\"为此会话选择标签\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Couldn\\u2019t change the tags. Choose again.\"",
+      "chinese": "\"修改标签失败，请重新选择。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"There are more values. Search to find them.\"",
+      "chinese": "\"还有更多值，搜索即可找到。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"There are more matches. Type more to narrow them down.\"",
+      "chinese": "\"还有更多匹配项，继续输入以缩小范围。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Your organization\\u2019s tags don\\u2019t have any values yet. If you expected some, ask your admin.\"",
+      "chinese": "\"你的组织的标签还没有任何值。如果你预期有，请联系管理员。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Nothing was sent: This session can\\u2019t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session\\u2019s earlier messages with your current sign-in, and its organization\\u2019s admins may be able to read them.\"",
+      "chinese": "\"未发送任何内容：此会话无法在你当前的登录下继续。你可以用会话开始时的账户或 API key 重新登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息，你组织的管理员可能可以读取它们。\"",
+      "context": "prop:sentence"
+    },
+    {
+      "original": "\"Attachments didn\\u2019t come back.\"",
+      "chinese": "\"附件未恢复。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Shift+Tab in the message box goes to the request.\"",
+      "chinese": "\"消息框中按 Shift+Tab 可跳到请求。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "`Your unsent text is back in the message box\\. (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`你未发送的文本已放回消息框。$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Your unsent text is back in the message box. ${DEe}`"
+    },
+    {
+      "original": "`That paste is (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) KB over the limit of (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) KB for this message \\\\u00b7 nothing was added, paste less or @-mention a file`",
+      "chinese": "`此粘贴超出 $2 KB 的限制 $1 KB · 未添加任何内容，请减少粘贴或用 @ 提及文件`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`That paste is ${Math.ceil((e-o)/1000)} KB over the limit of ${Math.floor(o/1000)} KB for this message \\u00b7 nothing was added, paste less or @-mention a file`"
+    },
+    {
+      "original": "`All that follows is the request: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`以下全部是请求内容：$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`All that follows is the request: ${[...a(t),...r?a(Object(o)[r]):Qwn(n,o),...a(e&&`${e}.`)].join(\" \")}`"
+    },
+    {
+      "original": "`An agent failed \\\\u00b7 (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`有智能体失败 · $1`",
+      "context": "prop:tooltip",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`An agent failed \\u00b7 ${i.words.tooltip}`"
+    },
+    {
+      "original": "`Your prompt is (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) over the limit of (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) \\\\u00b7 shorten it to send`",
+      "chinese": "`你的提示词超出 $3 限制 $1 · 缩短后发送`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Your prompt is ${e<1e5?e:e.toLocaleString(\"en-US\")} ${ht(e,\"character\")} over the limit of ${ep} \\u00b7 shorten it to send`"
+    },
+    {
+      "original": "`Showing all values of (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`显示 $1 的全部值`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Showing all values of ${A4(pe.name,U)}`"
+    },
+    {
+      "original": "`No tags match \\\\u201c(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\\\u201d\\.`",
+      "chinese": "`没有匹配“$1”的标签。`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`No tags match \\u201c${s?.query??o}\\u201d.`"
+    },
+    {
+      "original": "`A session can have up to (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) tags\\. Clear one to add another\\.`",
+      "chinese": "`一个会话最多可有 $1 个标签。清除一个以添加另一个。`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`A session can have up to ${gq} tags. Clear one to add another.`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) values of (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`$2 的 $1 个值`",
+      "context": "prop:aria-label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${be} values of ${We}`"
+    },
+    {
+      "original": "`Clear (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`清除 $1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Clear ${We}`"
+    },
+    {
+      "original": "` Older (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) are not searched`",
+      "chinese": "`较早的 $1 不参与搜索`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "` Older ${z} are not searched`"
     }
   ]
 }

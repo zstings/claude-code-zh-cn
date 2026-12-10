@@ -1,13 +1,13 @@
 {
-  "version": "2.1.339",
+  "version": "2.1.341",
   "updatedAt": "2026-12-10",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.339-win32-x64\\package.json",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.341-win32-x64\\package.json",
   "generator": "scripts/merge-pkg.js",
   "note": "配置翻译母版（contributes 展示字段，无正则条目）：识别不到的标 expireAt（发现日）与 removeAt（expireAt+40 天到期删除），重新识别自动清除；新条目追加末尾；skip:1 运行时跳过。",
   "counts": {
-    "total": 113,
+    "total": 114,
     "markdownDescription": 7,
-    "description": 25,
+    "description": 26,
     "enumDescriptions": 6,
     "texts": 75
   },
@@ -34,7 +34,9 @@
       "field": "description",
       "original": "Start Claude Code through the program at this path, for example to run it in a container. The program gets the path of the bundled Claude Code as its first argument, if there is one. Not used in the terminal.",
       "chinese": "Claude 进程包装器：通过此路径的程序启动 Claude Code。其第一个参数是内置 Claude Code 的路径（如存在）。终端模式不使用此项。",
-      "key": "claudeCode.claudeProcessWrapper"
+      "key": "claudeCode.claudeProcessWrapper",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "field": "markdownDescription",
@@ -624,6 +626,12 @@
       "field": "texts",
       "original": "Delete Group",
       "chinese": "删除分组"
+    },
+    {
+      "field": "description",
+      "original": "Start Claude Code through the program at this path, for example to run it in a container. The program gets the path of the bundled Claude Code as its first argument, if there is one. If it can’t check whether a folder is trusted, the bundled Claude Code checks without it. Not used in the terminal.",
+      "chinese": "Claude 进程包装器：通过此路径的程序启动 Claude Code。其第一个参数是内置 Claude Code 的路径（如存在）。若其无法检查文件夹是否受信任，则内置 Claude Code 会在不检查的情况下进行。终端模式不使用此项。",
+      "key": "claudeCode.claudeProcessWrapper"
     }
   ]
 }
