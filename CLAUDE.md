@@ -13,11 +13,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### 开发相关命令
 
 ```bash
-# 扫描上游 bundle，生成目录 + 待办队列（开发主入口）
+# 识别最新版 bundle 并合并 json 母版（默认行为，开发主入口）
 pnpm run extract
 
-# 扫描新版本并精准合并 json 母版（译文/skip 保留、真过期标 expireAt、新候选追加）
-node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
+# 识别指定版本（"340" 或 "2.1.340" 均可，有无平台后缀均可）
+pnpm run extract -- --ver 340
 
 # 扫描扩展 package.json 并精准合并配置母版（同上生命周期，无正则条目）
 pnpm run merge-pkg -- --file <path>/package.json
@@ -105,31 +105,30 @@ pnpm run build
 
 ## 开发注意事项
 
-- 修改汉化规则时，编辑 [translations/built-in.json](translations/built-in.json) 中的 `chinese` 字段（`original`/`expireAt`/`removeAt` 由 `pnpm run extract --merge` 维护）
+- 修改汉化规则时，编辑 [translations/built-in.json](translations/built-in.json) 中的 `chinese` 字段（`original`/`expireAt`/`removeAt` 由 `pnpm run extract` 维护）
 - 判定某条字符串不该翻：在母版条目上打 `"skip": 1` + `remark`（运行时直接跳过）；不要塞无标记的空译文
 - 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）；skip 条目 `chinese` 为空、带 `skip:1` 与 `remark`（跳过原因）
 - 支持正则表达式：设置 `"regex": true` 和 `"flags": "g"`
 - 更新前运行 `pnpm run lint` 检查代码质量
 - 打包扩展前确保检查通过：`pnpm run test`
 
-### 待办队列
+### 母版维护与扫描
 
-**发布目录 = `translations/built-in.json` 母版（运行时唯一规则源）。“该不该翻”直接体现在母版上：不翻的条目打 `"skip": 1` + `remark`（运行时直接跳过）。原 `decisions.json` 决策账本已随 `built-in.js` 一并移除。**
+**发布目录 = `translations/built-in.json` 母版（运行时唯一规则源）。“该不该翻”直接体现在母版上：不翻的条目打 `"skip": 1` + `remark`（运行时直接跳过）。原 `decisions.json` 决策账本与待办队列管线已随 `built-in.js` 一并移除。**
 
-扫描时的路由（`pnpm run extract`）：
+`pnpm run extract`（默认）的识别与精准合并：
 
 ```
 候选 → 短词/标记过滤（blacklist/shortcut/marker/连接词）→ 丢弃
-     ├─ 有 UI 锚点 → pending.toTranslate（待填译文，译文直接写母版 chinese）
-     └─ 无锚点（neutral） → pending.toDecide（待分诊）
 动态候选：弱锚点（纯连接词静态段）/ 零命中 / 编译失败 → 丢弃
+其余 → 合并进母版：译文/skip 原样保留；识别不到且源码确无 → 标 expireAt
+       （+40 天 removeAt 到期删除）；源码仍在 = 提取盲区不标；新候选追加末尾
 ```
 
-- **`built-in.json` 母版没有无标记的空译文**（空译文必带 `skip:1` + `remark`）；待定项只在 `scripts/out/pending.json`
-- `pending.json` 是唯一待办队列：`toDecide`（待分诊）/ `toTranslate`（待填译文）/ `logicReview`（UI 与比较/IPC 并存，需人工判断）
-- 动态候选的静态段只有连接词（`" of "`、`" and"`）时自动忽略（weak-anchor）——语序无法推断，不进待办
-- 不变量检查：`pnpm run test`（空译文/skip 配对 / 重复原文 / 时间戳成对）
-- 全量叶子对账：每次 `pnpm run extract` 独立遍历 AST，任何"像人话但提取流程没看见"的字面量都会兜底为中性候选（进 `pending.toDecide`），不依赖手写样例
+- **母版没有无标记的空译文**（空译文必带 `skip:1` + `remark`），新候选翻译或打标后再提交
+- 动态候选的静态段只有连接词（`" of "`、`" and"`）时自动忽略（weak-anchor）——语序无法推断，不进母版
+- 不变量检查：`pnpm run test`（空译文/skip 配对 / 重复原文 / 时间戳成对 / 正则无二次包裹）
+- 全量叶子对账：每次扫描独立遍历 AST，任何"像人话但提取流程没看见"的字面量都会兜底为中性候选（进母版），不依赖手写样例
 
 ### 设置面板翻译规范（重要！踩坑记录）
 

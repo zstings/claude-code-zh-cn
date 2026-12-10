@@ -18,25 +18,23 @@
  *      - '+' 拼接链  "msg "+n+" end"        → "msg "\+([\w$…]+)\+" end"
  *      - 数组混合元素 children:["a",x,"b"]  → "a",([^,\[\]]+),"b"
  *      捕获组按占位符表达式形态自动选择匹配器，并对每条候选做编译与实测命中校验。
- *   3. 输出分层：
- *      - 有 UI 锚点的候选 → 参与待办路由与自动降级分析（发布目录以 built-in.json 母版为准，不再生成 built-in.js）
- *      - 中性兜底候选（无结构化锚点，可能含系统提示词/tool result）→ neutral-candidates.json
- *        默认不进入翻译目录，供人工分诊；--include-neutral 可恢复旧行为
+ *   3. 输出：
+ *      - 全部候选（含中性兜底，可能含系统提示词/tool result）→ 并入 built-in.json 母版，
+ *        由人工翻译，或打 skip:1 + remark（运行时跳过）
  *
  * 已知实现细节：
  *   - SWC span 是 1-based 的 UTF-8 字节偏移，脚本内做了字节→字符映射
  *   - 逗号拼接的通用匹配器较保守，复杂表达式会让候选命中数为 0——这些进入"需人工"清单
  *
  * 用法：
- *   node scripts/extract-ast.js                # 自动定位本机最新版 bundle（有 .bak 时改用原版）
- *   node scripts/extract-ast.js --file <path>  # 指定文件
- *   node scripts/extract-ast.js --include-neutral  # 把中性候选也并入目录（不推荐）
- *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json
- *     # 干净识别：chinese 全空；正则条目带 sample（首次命中的原文）
- *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
- *     # 以既有母版为基准精准合并：译文/skip 原样保留；识别不到的先拿原文反查源码，
- *     # 源码里还在 = 提取盲区不标过期（识别恢复时自动清时间戳），源码里也没有才标
- *     # expireAt（发现日）与 removeAt（expireAt+40 天，到期删除）；新候选追加末尾
+ *   node scripts/extract-ast.js                # 默认：识别本机最新版 bundle 并合并 json 母版
+ *   node scripts/extract-ast.js --ver 340      # 识别指定版本（支持 "340" 或 "2.1.340"，有无平台后缀均可）
+ *   node scripts/extract-ast.js --file <path>  # 指定 bundle 路径
+ *
+ * 默认母版合并语义（等价 --clean --json-out translations/built-in.json --merge）：
+ *   以既有母版为基准精准合并：译文/skip 原样保留；识别不到的先拿原文反查源码，
+ *   源码里还在 = 提取盲区不标过期（识别恢复时自动清时间戳），源码里也没有才标
+ *   expireAt（发现日）与 removeAt（expireAt+40 天，到期删除）；新候选追加末尾
  */
 
 const fs = require('fs');
@@ -54,27 +52,21 @@ function parseArgs(argv) {
             path.join(os.homedir(), '.vscode-insiders', 'extensions'),
         ],
         outDir: path.join(__dirname, 'out'),
-        catalog: path.join(__dirname, '..', 'translations', 'built-in.js'), // 旧 JS 目录（仓库已移除）：仅作 --catalog 兼容的合并输入，缺失时按空目录处理
-        jsonOut: null, // 设置后额外写出 JSON 目录（如 translations/built-in.json）
+        jsonOut: null, // 设置后额外写出 JSON 目录（默认 translations/built-in.json）
         clean: false, // 干净识别：只输出候选（chinese 全空），不合并既有译文
         merge: false, // 配合 --clean：以既有 json 母版为基准精准合并（不整文件重写）
-        retentionDays: 30,
-        noMerge: false,
-        includeNeutral: false,
+        ver: null, // --ver 340 / --ver 2.1.340：按版本解析扩展目录
         debug: false,
     };
     for (let i = 2; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--file') args.file = argv[++i];
+        else if (a === '--ver') args.ver = argv[++i]; // "340" 或 "2.1.340"，自动解析扩展目录
         else if (a === '--ext-dir') args.extDirs.push(argv[++i]);
         else if (a === '--out-dir') args.outDir = argv[++i];
-        else if (a === '--catalog') args.catalog = argv[++i];
         else if (a === '--json-out') args.jsonOut = argv[++i];
         else if (a === '--clean') args.clean = true;
         else if (a === '--merge') args.merge = true;
-        else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
-        else if (a === '--no-merge') args.noMerge = true;
-        else if (a === '--include-neutral') args.includeNeutral = true;
         else if (a === '--debug') args.debug = true;
         else if (a === '--help' || a === '-h') {
             console.log(fs.readFileSync(__filename, 'utf8').split('/**')[1].split('*/')[0]);
@@ -92,7 +84,8 @@ function discoverBundles(extDirs) {
             if (!name.toLowerCase().startsWith('anthropic.claude-code-')) continue;
             const bundle = path.join(dir, name, 'webview', 'index.js');
             if (!fs.existsSync(bundle)) continue;
-            const m = name.match(/-(\d+\.\d+\.\d+)-/);
+            // 兼容有无平台后缀两种目录名：anthropic.claude-code-2.1.340 / ...-win32-x64
+            const m = name.match(/-(\d+\.\d+\.\d+)(?:-|$)/);
             found.push({ path: bundle, version: m ? m[1] : '0.0.0' });
         }
     }
@@ -583,56 +576,6 @@ function staticDropReason(value) {
     // 整词就是一个连接词（含 " and" / " for " 等带空白碎片）
     if (t.split(/\s+/).length === 1 && CONNECTIVE_WORD.test(t)) return 'pure-connective';
     return null;
-}
-
-/** 收集字符串字面量的位置角色（compare / key / ipc / member-prop / code …） */
-function collectLiteralRoles(ast) {
-    const literals = [];
-    function walk(node, role) {
-        if (!node || typeof node !== 'object') return;
-        if (!node.type) { if (node.expression) walk(node.expression, role); return; }
-        if (node.type === 'StringLiteral') {
-            literals.push({ start: node.span.start, end: node.span.end, value: node.value, role });
-        }
-        if (node.type === 'BinaryExpression' && CMP_OPS.has(node.operator)) {
-            walk(node.left, 'compare');
-            walk(node.right, 'compare');
-            return;
-        }
-        if (node.type === 'SwitchCase') {
-            if (node.test) walk(node.test, 'compare');
-            for (const s of node.stmts || []) walk(s, 'stmt');
-            return;
-        }
-        if (node.type === 'KeyValueProperty') {
-            if (node.key && node.key.type === 'StringLiteral') {
-                literals.push({ start: node.key.span.start, end: node.key.span.end, value: node.key.value, role: 'key' });
-            }
-            walk(node.value, 'prop-value');
-            return;
-        }
-        if (node.type === 'MemberExpression') {
-            walk(node.object, 'member-obj');
-            if (node.computed && node.property) walk(node.property, 'member-prop');
-            return;
-        }
-        if (node.type === 'CallExpression') {
-            const callee = node.callee;
-            const name = callee && callee.type === 'Identifier' ? callee.value : null;
-            walk(callee, 'callee');
-            const argRole = IPC_CALLS.has(name) ? 'ipc' : 'call-arg';
-            for (const a of node.arguments || []) walk(a, argRole);
-            return;
-        }
-        for (const k of Object.keys(node)) {
-            if (k === 'span' || k === 'loc') continue;
-            const v = node[k];
-            if (Array.isArray(v)) v.forEach((x) => walk(x, role));
-            else if (v && typeof v === 'object') walk(v, role);
-        }
-    }
-    walk(ast, 'code');
-    return literals.sort((a, b) => a.start - b.start);
 }
 
 /** 收集 AST 中所有字符串字面量节点（全量对账用，独立于提取流程） */
@@ -1753,109 +1696,10 @@ class Extractor {
     }
 }
 
-// ---------- 目录合并与 JS 渲染 ----------
-//
-// 设计要点：
-//   1. 生命周期状态（deprecatedSince / expiresAt / missedIn）存放在规则数据本身，
-//      注释只是渲染时的投影——重新生成不会丢失状态（纯注释会被冲掉）。
-//   2. 未命中 ≠ 删除：标记保留期（默认 30 天），到期才移除。
-//      旧版本 Claude Code 用户的界面里可能仍有这些原文，立刻删会导致漏翻。
-//   3. 复活机制：保留期内原文重新出现 → 自动清掉 deprecated 字段回到生效区。
+// ---------- json 母版生命周期（todayStr / renderCleanCatalogJson / mergeCleanIntoMaster） ----------
 
 function todayStr(offsetDays = 0) {
     return new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
-}
-
-/** 加载现有目录（JS 模块，由本脚本生成并随仓库维护） */
-function loadExistingCatalog(catalogPath) {
-    if (fs.existsSync(catalogPath)) {
-        const absPath = path.resolve(catalogPath);
-        delete require.cache[absPath];
-        const cat = require(absPath);
-        console.log(`已加载现有目录: ${catalogPath}（${cat.translations.length} 条）`);
-        return cat;
-    }
-    console.log('无现有目录，从头开始');
-    return { version: '1.0.0', description: '', updatedAt: todayStr(), translations: [] };
-}
-
-/** 规则原文是否在 bundle 中命中（文本用 includes，正则用 test） */
-function ruleHitsIn(rule, src) {
-    if (rule.regex) {
-        try {
-            return new RegExp(rule.original, (rule.flags || 'g').replace(/g/g, '')).test(src);
-        } catch (e) {
-            return false; // 规则本身写错，交由过期机制淘汰
-        }
-    }
-    return src.includes(rule.original);
-}
-
-/**
- * 目录合并：
- * @returns {active, deprecated, untranslated, expired}
- *   untranslated：历史目录里的空译文条目，交给主流程按锚点路由到 pending，
- *                 绝不进入发布目录。
- */
-function mergeCatalog(existing, staticList, dynList, src, retentionDays, bundleVersion) {
-    const active = [];
-    const deprecated = [];
-    const untranslated = [];
-    const expired = [];
-    const knownOriginals = new Set();
-
-    for (const rule of existing.translations || []) {
-        if (!rule.original) continue;
-        knownOriginals.add(rule.original);
-
-        // 空译文条目：不进入发布目录，由主流程决定 pending / 忽略
-        if (!rule.chinese) {
-            untranslated.push(rule);
-            continue;
-        }
-
-        if (ruleHitsIn(rule, src)) {
-            // 命中：清掉可能残留的 deprecated 字段（复活）
-            const { deprecatedSince, expiresAt, missedIn, ...rest } = rule;
-            active.push(rest);
-        } else if (rule.deprecatedSince && rule.expiresAt && rule.expiresAt <= todayStr()) {
-            expired.push(rule); // 保留期届满，移除
-        } else if (rule.deprecatedSince) {
-            deprecated.push(rule); // 保留期内
-        } else {
-            // 首次未命中：进入保留期
-            deprecated.push({
-                ...rule,
-                deprecatedSince: todayStr(),
-                expiresAt: todayStr(retentionDays),
-                missedIn: bundleVersion,
-            });
-        }
-    }
-
-    return { active, deprecated, untranslated, expired, knownOriginals };
-}
-
-/** 单条规则渲染：注释行 + JSON 数据行 */
-function renderRule(rule, comments) {
-    const lines = comments.map((c) => `        // ${c}`);
-    lines.push(`        ${JSON.stringify(rule)},`);
-    return lines;
-}
-
-/**
- * 渲染 JSON 目录（与母版 built-in.json 的 translations 数组同构）。
- * 每条规则：{ original, chinese, context, ...可选 regex/flags/生命周期字段 }
- */
-function renderCatalogJson({ existing, active, deprecated, version, bundleVersion }) {
-    return JSON.stringify({
-        version: version || existing.version || '1.0.0',
-        description: existing.description || 'Claude Code 内置汉化规则',
-        updatedAt: todayStr(),
-        source: `Claude Code ${bundleVersion} webview/index.js`,
-        generator: 'scripts/extract-ast.js (@swc/core)',
-        translations: [...active, ...deprecated],
-    }, null, 2) + '\n';
 }
 
 /**
@@ -1992,6 +1836,32 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
 
 function main() {
     const args = parseArgs(process.argv);
+
+    // --ver 按版本解析扩展目录（支持 "340" / "2.1.340"，有无平台后缀均可）
+    if (!args.file && args.ver) {
+        const want = /^\d+$/.test(args.ver) ? `2.1.${args.ver}` : args.ver;
+        let resolved = null;
+        for (const dir of args.extDirs) {
+            if (!fs.existsSync(dir)) continue;
+            for (const name of fs.readdirSync(dir)) {
+                if (!(name === `anthropic.claude-code-${want}` || name.startsWith(`anthropic.claude-code-${want}-`))) continue;
+                const bundle = path.join(dir, name, 'webview', 'index.js');
+                if (fs.existsSync(bundle)) { resolved = bundle; break; }
+            }
+            if (resolved) break;
+        }
+        if (!resolved) {
+            console.error(`✗ 未找到已安装的 Claude Code ${want} 扩展（或其 webview/index.js）`);
+            process.exit(1);
+        }
+        args.file = resolved;
+        console.log(`指定版本: ${want} → ${resolved}`);
+    }
+
+    // 默认 = 母版合并模式（识别 → --clean → 合并 translations/built-in.json）
+    args.clean = true;
+    args.merge = true;
+    if (!args.jsonOut) args.jsonOut = path.join(__dirname, '..', 'translations', 'built-in.json');
 
     let bundlePath = args.file;
     let version = 'unknown';
@@ -2145,380 +2015,6 @@ function main() {
         return;
     }
 
-    // ---------- 锚点驱动分桶 ----------
-    // 有结构化 UI 锚点 → 默认可翻译（toTranslate，等待填译文）；
-    // 无锚点 → 待分诊（toDecide）。“不该翻”的条目在母版上打 skip:1+remark。
-    // 有字符串叶子的复合规则：失败时不再让整句进入人工队列，直接提升叶子
-    const groupedParents = new Set(ex.grouped.map((g) => g.groupedBy));
-    const displayStatic = staticList.filter((s) => s.context !== 'neutral');
-    const neutralStatic = staticList.filter((s) => s.context === 'neutral');
-    const displayDynamic = dynList.filter((d) => d.context !== 'neutral');
-    const neutralDynamic = dynList.filter((d) => d.context === 'neutral');
-
-    const excerptOf = (span) => {
-        const { start, end } = ex.toChar({ start: span[0], end: span[1] });
-        return ex.src.slice(Math.max(0, start - 80), Math.min(ex.src.length, end + 80));
-    };
-
-    // 纯连接词静态段（" of " / " and"）不足以定位句子，语序无法推断。
-    const dynamicWeak = (d) => !hasStrongStaticAnchor(d.segments || []);
-
-    const staticRoute = (s) => {
-        // 短词过滤：命令/键名/快捷键/纯连接词碎片
-        const drop = staticDropReason(s.value ?? decodeLiteralRaw(s.original));
-        if (drop) return { verdict: 'ignore', reason: drop };
-        if (s.context === 'neutral' && !args.includeNeutral) return { verdict: 'decide' };
-        return { verdict: 'translate' }; // 结构化 UI 锚点（或 --include-neutral）：默认可翻译
-    };
-
-    const dynamicRoute = (d) => {
-        if (!d.compileOk || d.hits === 0) {
-            // 有字符串叶子的复合规则：不整句丢弃，交给叶子提升
-            if (groupedParents.has(d.regex)) return { verdict: 'ignore', reason: 'decomposed' };
-            // 显示位置 + 有具体静态锚点：交给人工/手工规则，不静默丢弃
-            if (d.context !== 'neutral' && hasStrongStaticAnchor(d.segments || [])) {
-                return { verdict: 'translate', manual: d.compileOk ? 'dynamic-zero-hit' : 'dynamic-compile-failed' };
-            }
-            return { verdict: 'ignore', reason: d.compileOk ? 'no-hit' : 'compile-failed' };
-        }
-        if (dynamicWeak(d)) {
-            if (groupedParents.has(d.regex)) return { verdict: 'ignore', reason: 'decomposed' };
-            return { verdict: 'ignore', reason: 'weak-anchor' };
-        }
-        if (d.context === 'neutral' && !args.includeNeutral) return { verdict: 'decide' };
-        return { verdict: 'translate' }; // 结构化 UI 锚点（或 --include-neutral）：默认可翻译
-    };
-
-    const pending = { toDecide: [], toTranslate: [], logicReview: [] };
-    const dropped = [];
-    const dynamicOutcomes = new Map(); // regex → route，供叶子提升判断
-
-    const pendingStatic = (s, route) => {
-        const entry = {
-            kind: 'static',
-            original: s.original,
-            value: s.value,
-            context: s.context,
-            span: s.span,
-            excerpt: excerptOf(s.span),
-        };
-        if (route.manual) entry.manualReason = route.manual;
-        if (route.verdict === 'translate') entry.needsChinese = true;
-        (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
-    };
-    const pendingDynamic = (d, route) => {
-        const entry = {
-            kind: 'dynamic',
-            original: d.regex,
-            context: d.context,
-            risk: d.risk,
-            riskReason: d.riskReason,
-            hits: d.hits,
-            segments: d.segments,
-            excerpt: d.excerpt,
-        };
-        if (route.manual) entry.manualReason = route.manual;
-        if (route.verdict === 'translate') entry.needsChinese = true;
-        (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
-    };
-
-    fs.mkdirSync(args.outDir, { recursive: true });
-    const out = {
-        source: bundlePath,
-        version,
-        generatedAt: new Date().toISOString(),
-        generator: 'scripts/extract-ast.js (@swc/core)',
-        note: '原始扫描结果：static.original 为原始字节形态可直接替换；dynamic.regex 已含捕获组与转义，hits 为全文件实测命中数。',
-        stats: {
-            elementCalls: ex.elementCalls,
-            constantRefs: ex.constantRefs,
-            staticCount: staticList.length,
-            displayStaticCount: displayStatic.length,
-            neutralStaticCount: neutralStatic.length,
-            dynamicCount: dynList.length,
-            displayDynamicCount: displayDynamic.length,
-            neutralDynamicCount: neutralDynamic.length,
-            dynamicZeroHit: dynList.filter((d) => d.hits === 0).length,
-        },
-        static: staticList,
-        dynamic: dynList,
-    };
-    const outPath = path.join(args.outDir, 'catalog-draft.json');
-    if (args.debug) fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
-
-    const good = dynList.filter((d) => d.hits > 0);
-    if (good.length > 0) {
-        console.log('\n---------- 动态候选预览（按命中数前 15） ----------');
-        for (const d of good.slice(0, 15)) {
-            const staticPreview = d.segments.filter((s) => s.type === 'static').map((s) => s.text).join('⟨⟩');
-            console.log(`[${d.hits} 命中] ${staticPreview.length > 70 ? staticPreview.slice(0, 70) + '…' : staticPreview}`);
-        }
-    }
-
-    // ---------- 目录合并（内存分析：供自动降级与待办路由；发布目录以 json 母版为准）----------
-    if (args.noMerge) {
-        if (args.debug) console.log(`\n调试输出: ${outPath}`);
-        return;
-    }
-
-    const existing = loadExistingCatalog(args.catalog);
-    const beforeActive = (existing.translations || []).filter((r) => r.chinese && !r.deprecatedSince).length;
-    // 合并前已在保留期的规则集合：用于区分"本次新进入保留期"与"保留期延续"
-    const prevDeprecated = new Set((existing.translations || []).filter((r) => r.deprecatedSince).map((r) => r.original));
-    const merged = mergeCatalog(existing, staticList, dynList, src, args.retentionDays, version);
-
-    // ---------- 路由：历史空译文 + 新候选 ----------
-    // 空译文条目绝不进入发布目录；按锚点分到 pending 或 dropped。
-    const staticCandidateByOriginal = new Map(staticList.map((s) => [s.original, s]));
-    const dynamicCandidateByRegex = new Map(dynList.map((d) => [d.regex, d]));
-
-    let staleDrafts = 0;
-    for (const rule of merged.untranslated) {
-        if (rule.regex) {
-            const d = dynamicCandidateByRegex.get(rule.original);
-            if (!d) { staleDrafts++; continue; }
-            const route = dynamicRoute(d);
-            dynamicOutcomes.set(d.regex, route);
-            if (route.verdict === 'ignore') {
-                dropped.push({ original: rule.original, reason: route.reason, bucket: 'untranslated' });
-                continue;
-            }
-            pendingDynamic(d, route);
-        } else {
-            const s = staticCandidateByOriginal.get(rule.original);
-            if (!s) { staleDrafts++; continue; }
-            const route = staticRoute(s);
-            if (route.verdict === 'ignore') {
-                dropped.push({ original: rule.original, reason: route.reason, bucket: 'untranslated' });
-                continue;
-            }
-            pendingStatic(s, route);
-        }
-    }
-
-    // 目录里尚未出现的新候选
-    for (const s of staticList) {
-        if (merged.knownOriginals.has(s.original)) continue;
-        const route = staticRoute(s);
-        if (route.verdict === 'ignore') {
-            dropped.push({ original: s.original, reason: route.reason, bucket: 'new' });
-            continue;
-        }
-        pendingStatic(s, route);
-    }
-    for (const d of dynList) {
-        if (merged.knownOriginals.has(d.regex)) continue;
-        const route = dynamicRoute(d);
-        dynamicOutcomes.set(d.regex, route);
-        if (route.verdict === 'ignore') {
-            dropped.push({ original: d.regex, reason: route.reason, bucket: 'new' });
-            continue;
-        }
-        pendingDynamic(d, route);
-    }
-
-    // ---------- 叶子提升 ----------
-    // 复合规则失败/被忽略时，把收编的字符串叶子提升为独立候选。
-    // 这是结构性兜底：叶子只要登记过，就不会因为父结构失败而消失。
-    const translatedDynamics = new Set(
-        [...merged.active, ...merged.deprecated].filter((r) => r.regex).map((r) => r.original)
-    );
-    const existingStaticOriginals = new Set(staticList.map((s) => s.original));
-    const promotedOriginals = new Set();
-    for (const g of ex.grouped) {
-        if (existingStaticOriginals.has(g.original)) continue;
-        const outcome = dynamicOutcomes.get(g.groupedBy);
-        const parentHandled = translatedDynamics.has(g.groupedBy) ||
-            (outcome && outcome.verdict === 'translate' && !outcome.manual) ||
-            (outcome && outcome.verdict === 'decide');
-        if (parentHandled) continue;
-        if (promotedOriginals.has(g.original)) continue;
-        promotedOriginals.add(g.original);
-        const route = staticRoute(g);
-        if (route.verdict === 'ignore') {
-            dropped.push({ original: g.original, reason: route.reason, bucket: 'grouped' });
-            continue;
-        }
-        pendingStatic(g, route);
-    }
-
-    // ---------- 审计：只出现在逻辑/协议位置的既有译文 ----------
-    // 这里做的是“翻译了但不该翻”的清理：
-    //   规则原文在 bundle 中出现，且所有出现位置都是比较/key/IPC/成员等代码位置，
-    //   没有任何显示位置 → 翻译它只会改代码，不会改界面，自动降级为 ignore。
-    // 只停在 UI+逻辑并存的情况不做自动决定，写入 pending.logicReview 供人工定 logic。
-    const literalRoles = collectLiteralRoles(ast);
-    const displaySpans = [];
-    for (const s of ex.static) {
-        if (s.context !== 'neutral') displaySpans.push(s.span);
-    }
-    displaySpans.sort((a, b) => a[0] - b[0]);
-
-    const byteAtChar = (ci) => ex.byteStart[ci] + 1; // SWC span 是 1-based 字节
-    const inDisplaySpan = (bytePos) => {
-        let lo = 0, hi = displaySpans.length - 1;
-        while (lo <= hi) {
-            const mid = (lo + hi) >> 1;
-            const [s, e] = displaySpans[mid];
-            if (bytePos < s) hi = mid - 1;
-            else if (bytePos >= e) lo = mid + 1;
-            else return true;
-        }
-        return false;
-    };
-    const enclosingLiteral = (bytePos) => {
-        let lo = 0, hi = literalRoles.length - 1;
-        while (lo <= hi) {
-            const mid = (lo + hi) >> 1;
-            const l = literalRoles[mid];
-            if (bytePos < l.start) hi = mid - 1;
-            else if (bytePos >= l.end) lo = mid + 1;
-            else return l;
-        }
-        return null;
-    };
-
-    // 只自动降级“明确是逻辑/协议值”的规则（比较、键名、IPC、成员属性）。
-    // code/callee/array-item 等位置可能是运行时 UI 数据（如随机 spinner 动词数组
-    // 在别处渲染），不能仅凭“提取器没把它标成显示位置”就判死。
-    const CODE_ONLY_ROLES = new Set(['compare', 'key', 'ipc', 'member-prop']);
-
-    /** 扫描某个原文在 bundle 中的所有出现位置 → { roles, anyDisplay } */
-    const analyzeOccurrences = (original) => {
-        const roles = new Set();
-        let anyDisplay = false;
-        let pos = src.indexOf(original);
-        let count = 0;
-        while (pos >= 0 && count < 50) {
-            const b = byteAtChar(pos);
-            const lit = enclosingLiteral(b);
-            roles.add(lit ? lit.role : 'outside');
-            if (inDisplaySpan(b)) anyDisplay = true;
-            count++;
-            pos = src.indexOf(original, pos + 1);
-        }
-        return { roles, anyDisplay, count };
-    };
-
-    // 键盘键名/枚举 token：即使首字母大写也属于协议值
-    const KEYBOARD_TOKENS = new Set([
-        'Tab', 'Enter', 'Escape', 'Backspace', 'Delete', 'Space', 'Home', 'End',
-        'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-        'Shift', 'Ctrl', 'Meta', 'Alt', 'PageUp', 'PageDown',
-    ]);
-
-    const autoDemote = {};
-    const logicReview = [];
-    const seenLogic = new Set();
-    const pushLogicReview = (original, value, chinese, analysis, extra) => {
-        if (seenLogic.has(value)) return;
-        seenLogic.add(value);
-        logicReview.push({
-            original,
-            value,
-            chinese,
-            roles: [...analysis.roles],
-            display: analysis.anyDisplay,
-            // 建议值只是分诊提示：小写单词/无显示位置的多为枚举/协议值；
-            // 首字母大写的文案更像 UI label。最终由人工在母版上决定（打 skip 或翻译）。
-            suggestion: analysis.roles.has('ipc') ? 'boundary'
-                : !analysis.anyDisplay ? 'protocol'
-                : KEYBOARD_TOKENS.has(value) ? 'protocol'
-                : /^[a-z]/.test(value) ? 'protocol' : 'internal',
-            ...extra,
-        });
-    };
-
-    for (const rule of merged.active) {
-        if (rule.regex) continue;
-        const key = decodeLiteralRaw(rule.original);
-        const analysis = analyzeOccurrences(rule.original);
-        if (analysis.count === 0) continue;
-        const codeOnly = !analysis.anyDisplay && analysis.roles.size > 0 &&
-            [...analysis.roles].every((r) => CODE_ONLY_ROLES.has(r));
-        if (codeOnly) {
-            autoDemote[key] = { action: 'ignore', reason: 'code-only', roles: [...analysis.roles] };
-            dropped.push({ original: rule.original, reason: 'code-only', bucket: 'active', roles: [...analysis.roles] });
-        } else if (analysis.roles.has('compare') || analysis.roles.has('ipc')) {
-            pushLogicReview(rule.original, key, rule.chinese, analysis);
-        }
-    }
-
-    // 待办里的静态候选同样要提示逻辑并存（例如按钮 label 同时被比较）
-    for (const entry of [...pending.toDecide, ...pending.toTranslate]) {
-        if (entry.kind !== 'static') continue;
-        const analysis = analyzeOccurrences(entry.original);
-        if (analysis.roles.has('compare') || analysis.roles.has('ipc')) {
-            pushLogicReview(entry.original, entry.value, '', analysis, { pending: true });
-        }
-    }
-    const demotedKeys = new Set(Object.keys(autoDemote));
-    if (demotedKeys.size > 0) {
-        merged.active = merged.active.filter((r) => !demotedKeys.has(decodeLiteralRaw(r.original)));
-        console.log(`\n自动降级: ${demotedKeys.size} 条 code-only（仅影响内存目录与 --json-out 输出）`);
-    }
-
-    // ---------- 唯一待办队列 ----------
-    pending.logicReview = logicReview;
-    const pendingPath = path.join(args.outDir, 'pending.json');
-    fs.writeFileSync(pendingPath, JSON.stringify({
-        source: bundlePath,
-        version,
-        generatedAt: new Date().toISOString(),
-        note: '唯一待办队列。toDecide=无 UI 锚点待分诊；toTranslate=有 UI 锚点待填译文（译文直接写 built-in.json 母版的 chinese 字段）；logicReview=显示与逻辑并存，需要人工判断。',
-        counts: {
-            toDecide: pending.toDecide.length,
-            toTranslate: pending.toTranslate.length,
-            logicReview: pending.logicReview.length,
-            dropped: dropped.length,
-        },
-        toDecide: pending.toDecide,
-        toTranslate: pending.toTranslate,
-        logicReview: pending.logicReview,
-    }, null, 2) + '\n');
-
-    // 发布目录 = translations/built-in.json 母版（--clean --merge 维护），不再生成 built-in.js
-    if (args.jsonOut) {
-        const jsonPath = path.resolve(args.jsonOut);
-        fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
-        fs.writeFileSync(jsonPath, renderCatalogJson({
-            existing,
-            active: merged.active,
-            deprecated: merged.deprecated,
-            version: existing.version || '1.0.0',
-            bundleVersion: version,
-        }));
-        console.log(`JSON 目录: ${path.relative(process.cwd(), jsonPath)}`);
-    }
-
-    // ---------- 汇总诊断 ----------
-    const zeroHit = dynList.filter((d) => d.hits === 0).length;
-    const newlyDeprecated = merged.deprecated.filter((r) => !prevDeprecated.has(r.original)).length;
-
-    console.log('\n========== 扫描与目录统计 ==========');
-    console.log(`扫描: Claude Code ${version} · ${(src.length / 1024 / 1024).toFixed(1)}MB · SWC 解析 ${parseMs}ms`);
-    console.log(`渲染树: 识别元素构造调用 ${ex.elementCalls} 处（标签名与图形属性已排除）`);
-    console.log(`常量解析: 命中 ${ex.constantRefs} 处（显示位置引用的常量已升级为锚点候选）`);
-    console.log(`全量叶子对账: 漏网人话字面量 ${unaccountedProse.length} 条（已兜底为中性候选）`);
-    console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${displayStatic.length} / 中性 ${neutralStatic.length}）`);
-    console.log(`        动态候选 ${dynList.length} 条（显示锚点 ${displayDynamic.length} / 中性 ${neutralDynamic.length}；有命中 ${dynList.length - zeroHit}，零命中 ${zeroHit}）`);
-    console.log(`目录分析（内存，发布目录=built-in.json 母版）:`);
-    console.log(`  生效规则:      ${merged.active.length} 条（上次 ${beforeActive} 条）`);
-    console.log(`  保留期:        ${merged.deprecated.length} 条（本次新进入 ${newlyDeprecated} 条）`);
-    console.log(`  待分诊:        ${pending.toDecide.length} 条`);
-    console.log(`  待填译文:      ${pending.toTranslate.length} 条`);
-    console.log(`  逻辑复核:      ${pending.logicReview.length} 条（UI + 比较/IPC 并存）`);
-    console.log(`  忽略/丢弃:     ${dropped.length} 条（含陈旧草稿 ${staleDrafts} 条）`);
-    const replyRegex = dynList.filter((d) => d.hits > 0 && d.compileOk && !dynamicWeak(d));
-    const riskLow = replyRegex.filter((r) => r.risk === 'low').length;
-    const riskMid = replyRegex.filter((r) => r.risk === 'medium').length;
-    const riskHigh = replyRegex.filter((r) => r.risk === 'high').length;
-    console.log(`  动态正则风险:  🟢直译安全 ${riskLow} / 🟡需复核 ${riskMid} / 🔴必须人工 ${riskHigh}`);
-    console.log(`  过期移除:      ${merged.expired.length} 条`);
-    if (args.debug) console.log(`调试输出:      ${outPath}`);
-    console.log(`\n输出:`);
-    console.log(`  ${pendingPath}`);
-    if (args.jsonOut) console.log(`  ${path.resolve(args.jsonOut)}`);
 }
 
 if (require.main === module) {
