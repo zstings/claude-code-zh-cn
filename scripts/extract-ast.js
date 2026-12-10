@@ -19,7 +19,7 @@
  *      - 数组混合元素 children:["a",x,"b"]  → "a",([^,\[\]]+),"b"
  *      捕获组按占位符表达式形态自动选择匹配器，并对每条候选做编译与实测命中校验。
  *   3. 输出分层：
- *      - 有 UI 锚点的候选 → catalog-draft.json，并合并进 translations/built-in.js
+ *      - 有 UI 锚点的候选 → 参与决策路由与自动降级分析（发布目录以 built-in.json 母版为准，不再生成 built-in.js）
  *      - 中性兜底候选（无结构化锚点，可能含系统提示词/tool result）→ neutral-candidates.json
  *        默认不进入翻译目录，供人工分诊；--include-neutral 可恢复旧行为
  *
@@ -31,8 +31,6 @@
  *   node scripts/extract-ast.js                # 自动定位本机最新版 bundle（有 .bak 时改用原版）
  *   node scripts/extract-ast.js --file <path>  # 指定文件
  *   node scripts/extract-ast.js --include-neutral  # 把中性候选也并入目录（不推荐）
- *   node scripts/extract-ast.js --json-out translations/built-in.json --no-write-js
- *     # 额外写出 JSON 目录，且不改动 built-in.js（JSON 迁移期）
  *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json
  *     # 干净识别：chinese 全空；正则条目带 sample（首次命中的原文）
  *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
@@ -56,9 +54,8 @@ function parseArgs(argv) {
             path.join(os.homedir(), '.vscode-insiders', 'extensions'),
         ],
         outDir: path.join(__dirname, 'out'),
-        catalog: path.join(__dirname, '..', 'translations', 'built-in.js'),
+        catalog: path.join(__dirname, '..', 'translations', 'built-in.js'), // 旧 JS 目录（仓库已移除）：仅作 --catalog 兼容的合并输入，缺失时按空目录处理
         jsonOut: null, // 设置后额外写出 JSON 目录（如 translations/built-in.json）
-        writeJs: true, // false = 不写回 built-in.js（JSON 迁移期用）
         clean: false, // 干净识别：只输出候选（chinese 全空），不合并既有译文
         merge: false, // 配合 --clean：以既有 json 母版为基准精准合并（不整文件重写）
         retentionDays: 30,
@@ -73,7 +70,6 @@ function parseArgs(argv) {
         else if (a === '--out-dir') args.outDir = argv[++i];
         else if (a === '--catalog') args.catalog = argv[++i];
         else if (a === '--json-out') args.jsonOut = argv[++i];
-        else if (a === '--no-write-js') args.writeJs = false;
         else if (a === '--clean') args.clean = true;
         else if (a === '--merge') args.merge = true;
         else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
@@ -502,7 +498,7 @@ function isSoftText(text) {
 //       "logic": "internal" | "boundary" | "protocol"
 //   } } }
 //
-// 发布不变量：built-in.js 只装 action=translate 且译文非空的条目。
+// 发布不变量：进入发布目录的条目必须 action=translate 且译文非空。
 // 未决策（pending）永远不进入发布目录。
 
 const DECISIONS_PATH = path.join(__dirname, '..', 'translations', 'decisions.json');
@@ -671,7 +667,7 @@ function saveAutoDecisions(entries) {
     fs.writeFileSync(DECISIONS_PATH, JSON.stringify({
         version: 1,
         updatedAt: todayStr(),
-        note: existing.note || '唯一的人工决策来源。action=translate|ignore；logic=internal|boundary|protocol。action=translate 且已有译文才会进入 built-in.js。',
+        note: existing.note || '唯一的人工决策来源。action=translate|ignore；logic=internal|boundary|protocol。action=translate 且已有译文才会进入发布目录。',
         decisions: merged,
     }, null, 2) + '\n');
     return added;
@@ -1887,7 +1883,7 @@ function ruleHitsIn(rule, src) {
  * 目录合并：
  * @returns {active, deprecated, untranslated, expired}
  *   untranslated：历史目录里的空译文条目，交给主流程按决策账本路由到 pending，
- *                 绝不再写回 built-in.js。
+ *                 绝不进入发布目录。
  */
 function mergeCatalog(existing, staticList, dynList, src, retentionDays, bundleVersion) {
     const active = [];
@@ -1936,7 +1932,7 @@ function renderRule(rule, comments) {
 }
 
 /**
- * 渲染 JSON 目录（新格式，与 built-in.js 的 translations 数组同构）。
+ * 渲染 JSON 目录（与母版 built-in.json 的 translations 数组同构）。
  * 每条规则：{ original, chinese, context, ...可选 regex/flags/生命周期字段 }
  */
 function renderCatalogJson({ existing, active, deprecated, version, bundleVersion }) {
@@ -2072,50 +2068,6 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
     return { kept, blind, cleared, stamped, missingKept, removed, appended, total: merged.length };
 }
 
-/** 渲染整个 built-in.js（注释是数据的投影） */
-function renderCatalog({ existing, active, deprecated, version, bundleVersion }) {
-    const total = active.length + deprecated.length;
-    const L = [];
-    L.push(`/*!`);
-    L.push(` * Claude Code 内置汉化规则`);
-    L.push(` * 本文件由 scripts/extract-ast.js 于 ${todayStr()} 自动生成，可整体重新生成；`);
-    L.push(` * 但 chinese 字段的人工填写会被保留，请放心编辑翻译内容。`);
-    L.push(` *`);
-    L.push(` * 不变式：本文件每一条都必须有非空译文；待定项只存在于 scripts/out/pending.json。`);
-    L.push(` * 提取来源: Claude Code ${bundleVersion} webview/index.js（AST 语义锚点提取）`);
-    L.push(` * 目录版本: ${version}    规则总数: ${total}`);
-    L.push(` *   生效: ${active.length}    保留期(未命中): ${deprecated.length}`);
-    L.push(` *`);
-    L.push(` * 生命周期说明：`);
-    L.push(` *   - 规则在扫描中未命中时进入"保留期"（默认 30 天），注释中标注标记日期与到期日期；`);
-    L.push(` *     到期自动移除（统计打印在控制台）。`);
-    L.push(` *   - 保留期内旧版本 Claude Code 仍可命中这些规则，不会因升级汉化包而漏翻。`);
-    L.push(` *   - 若原文在到期前重新出现，规则自动回到"生效"区。`);
-    L.push(` */`);
-    L.push(`module.exports = {`);
-    L.push(`    version: ${JSON.stringify(version)},`);
-    L.push(`    description: ${JSON.stringify(existing.description || '')},`);
-    L.push(`    updatedAt: ${JSON.stringify(todayStr())},`);
-    L.push(`    translations: [`);
-
-    L.push(`        // ================= 生效规则（${active.length} 条） =================`);
-    for (const r of active) L.push(...renderRule(r, []));
-
-    if (deprecated.length) {
-        L.push('');
-        L.push(`        // ================= 保留期（${deprecated.length} 条，未命中，到期自动移除） =================`);
-        for (const r of deprecated) {
-            L.push(...renderRule(r, [
-                `⚠ 未命中 Claude Code ${r.missedIn || '?'}，标记于 ${r.deprecatedSince}，${r.expiresAt} 到期后移除`,
-                `保留期内旧版本客户端仍可命中本条`,
-            ]));
-        }
-    }
-
-    L.push(`    ],`);
-    L.push(`};`);
-    return L.join('\n') + '\n';
-}
 
 // ---------- 主流程 ----------
 
@@ -2215,7 +2167,7 @@ function main() {
     }
 
     // ---------- 干净识别模式（--clean）----------
-    // 只输出候选清单：chinese 全空，不读 decisions、不合并 built-in.js、不写 JS。
+    // 只输出候选清单：chinese 全空，不读 decisions、不合并旧目录、不写 JS。
     // 短词过滤与弱正则丢弃在此生效（与完整路由的 blacklist/weak-anchor 对齐）。
     if (args.merge && !args.clean) {
         console.error('✗ --merge 需要配合 --clean --json-out 使用');
@@ -2429,7 +2381,7 @@ function main() {
         }
     }
 
-    // ---------- 目录合并：生成 translations/built-in.js ----------
+    // ---------- 目录合并（内存分析：供自动降级与待办路由；发布目录以 json 母版为准）----------
     if (args.noMerge) {
         if (args.debug) console.log(`\n调试输出: ${outPath}`);
         return;
@@ -2470,7 +2422,7 @@ function main() {
     merged.deprecated = filterByDecision(merged.deprecated, 'deprecated');
 
     // ---------- 路由：历史空译文 + 新候选 ----------
-    // 空译文条目绝不再写回 built-in.js；按决策/锚点分到 pending 或 dropped。
+    // 空译文条目绝不进入发布目录；按决策/锚点分到 pending 或 dropped。
     const staticCandidateByOriginal = new Map(staticList.map((s) => [s.original, s]));
     const dynamicCandidateByRegex = new Map(dynList.map((d) => [d.regex, d]));
 
@@ -2700,19 +2652,7 @@ function main() {
         logicReview: pending.logicReview,
     }, null, 2) + '\n');
 
-    // ---------- 渲染发布目录 ----------
-    const rendered = renderCatalog({
-        existing,
-        active: merged.active,
-        deprecated: merged.deprecated,
-        version: existing.version || '1.0.0',
-        bundleVersion: version,
-    });
-    if (args.writeJs) {
-        fs.writeFileSync(args.catalog, rendered);
-    } else {
-        console.log(`跳过写回 JS 目录（--no-write-js）: ${args.catalog}`);
-    }
+    // 发布目录 = translations/built-in.json 母版（--clean --merge 维护），不再生成 built-in.js
     if (args.jsonOut) {
         const jsonPath = path.resolve(args.jsonOut);
         fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
@@ -2738,7 +2678,7 @@ function main() {
     console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${displayStatic.length} / 中性 ${neutralStatic.length}）`);
     console.log(`        动态候选 ${dynList.length} 条（显示锚点 ${displayDynamic.length} / 中性 ${neutralDynamic.length}；有命中 ${dynList.length - zeroHit}，零命中 ${zeroHit}）`);
     console.log(`决策账本: ${Object.keys(decisions).length} 条 → ${path.relative(process.cwd(), DECISIONS_PATH)}`);
-    console.log(`目录: ${path.relative(process.cwd(), args.catalog)}`);
+    console.log(`目录分析（内存，发布目录=built-in.json 母版）:`);
     console.log(`  生效规则:      ${merged.active.length} 条（上次 ${beforeActive} 条）`);
     console.log(`  保留期:        ${merged.deprecated.length} 条（本次新进入 ${newlyDeprecated} 条）`);
     console.log(`  待分诊:        ${pending.toDecide.length} 条`);
@@ -2755,7 +2695,6 @@ function main() {
     if (args.debug) console.log(`调试输出:      ${outPath}`);
     console.log(`\n输出:`);
     console.log(`  ${pendingPath}`);
-    if (args.writeJs) console.log(`  ${args.catalog}`);
     if (args.jsonOut) console.log(`  ${path.resolve(args.jsonOut)}`);
 }
 

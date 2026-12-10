@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "note": "唯一的人工决策来源。action=translate|ignore；logic=internal|boundary|protocol。action=translate 且已有译文才会进入 built-in.js。",
+  "note": "唯一的人工决策来源。action=translate|ignore；logic=internal|boundary|protocol。action=translate 且已有译文才会进入发布目录。",
   "decisions": {
     "Show more": {
       "action": "translate",

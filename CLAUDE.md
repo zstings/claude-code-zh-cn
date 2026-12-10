@@ -16,6 +16,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # 扫描上游 bundle，生成目录 + 待办队列（开发主入口）
 pnpm run extract
 
+# 扫描新版本并精准合并 json 母版（译文/skip 保留、真过期标 expireAt、新候选追加）
+node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
+
 # 套用目录后扫描残留英文（结果安全网）
 pnpm run check
 
@@ -37,9 +40,9 @@ pnpm run build
 - [lib/translator.js](lib/translator.js) - 翻译引擎，实现三阶段汉化（前置→内置→后置）+ 设置面板翻译
 - [lib/backup.js](lib/backup.js) - 备份管理器，创建和还原 `.bak` 备份
 - [lib/config.js](lib/config.js) - 配置管理器，读取用户自定义规则
-- [translations/built-in.js](translations/built-in.js) - 内置 webview 翻译规则（JS 模块，由 `scripts/extract-ast.js` 生成与维护，含生命周期元数据）
+- [translations/built-in.json](translations/built-in.json) - 内置 webview 翻译规则母版（**运行时唯一规则源**；`--clean --merge` 维护，含 skip/expireAt/removeAt 生命周期字段）
 - [translations/settings.json](translations/settings.json) - 设置面板翻译规则
-- [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护目录生命周期（未命中进保留期 30 天后移除）
+- [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护母版生命周期（识别不到且源码确无 → 标 expireAt，+40 天移除；源码仍在 = 提取盲区不标）
 
 **重要说明**：
 - Claude Code 的界面文本位于 `webview/index.js` 而非 `extension.js`
@@ -69,7 +72,7 @@ pnpm run build
 | [extension.js](extension.js) | VS Code 扩展入口 |
 | [package.json](package.json) | 项目配置和依赖定义 |
 | [lib/](lib/) | 核心模块（locator、translator、backup、config） |
-| [translations/built-in.js](translations/built-in.js) | 内置 webview 翻译规则（自动生成 + 人工翻译） |
+| [translations/built-in.json](translations/built-in.json) | 内置 webview 翻译规则母版（扫描合并 + 人工翻译，运行时唯一来源；`built-in.js` 已移除） |
 | [translations/settings.json](translations/settings.json) | 设置面板翻译规则 |
 | [README.md](README.md) | 项目说明 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本更新日志 |
@@ -99,16 +102,16 @@ pnpm run build
 
 ## 开发注意事项
 
-- 修改汉化规则时，编辑 [translations/built-in.js](translations/built-in.js) 中的 `chinese` 字段（`original`/生命周期字段由 `pnpm run extract` 生成维护）
-- 判定某条字符串该不该翻：写 [translations/decisions.json](translations/decisions.json)，不要往 built-in.js 里塞空译文
-- 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）
+- 修改汉化规则时，编辑 [translations/built-in.json](translations/built-in.json) 中的 `chinese` 字段（`original`/`expireAt`/`removeAt` 由 `pnpm run extract --merge` 维护）
+- 判定某条字符串该不该翻：写 [translations/decisions.json](translations/decisions.json)；母版里的空译文必须带 `"skip": 1` + `remark`（运行时直接跳过），不要塞无标记的空译文
+- 每条规则包含 `original`（英文原文）和 `chinese`（中文翻译）；skip 条目 `chinese` 为空、带 `skip:1` 与 `remark`（跳过原因）
 - 支持正则表达式：设置 `"regex": true` 和 `"flags": "g"`
 - 更新前运行 `pnpm run lint` 检查代码质量
 - 打包扩展前确保检查通过：`pnpm run test`
 
 ### 决策账本与待办队列
 
-**唯一人工决策来源：`translations/decisions.json`。发布目录 `built-in.js` 只装“已决策 translate 且译文非空”的规则。**
+**唯一人工决策来源：`translations/decisions.json`。发布目录 = `translations/built-in.json` 母版（运行时唯一规则源），空译文必须带 skip 标记。**
 
 ```json
 { "decisions": {
@@ -119,7 +122,7 @@ pnpm run build
 ```
 
 - `action`: `translate` | `ignore`（ignore 必须带 `reason`）
-- `chinese`: 可选；`translate` 且填写后，`pnpm run extract` 会把它生成进 `built-in.js`（这是给待办条目补译文的唯一入口）
+- `chinese`: 可选；`translate` 且填写后会被提取器生成为发布规则（随 `--json-out` 输出）；给母版补译文则直接编辑 `built-in.json` 的 `chinese` 字段
 - `logic`: `internal`（默认，一起翻）| `boundary`（跨边界，不应用）| `protocol`（协议值，不应用）
   - 标 `protocol` / `boundary` 的规则不会进入发布目录；`translator.js` 也会跳过（防御）
 - key 三种形态都可用：纯文本 `value`、原始字节 `original`（含引号）、动态正则源码
@@ -128,14 +131,14 @@ pnpm run build
 
 ```
 候选 → 已有决策？
-  ├─ translate + 有译文 → built-in.js
+  ├─ translate + 有译文 → 发布规则（readyRules，随 --json-out 输出）
   ├─ translate + 无译文 → pending.toTranslate
   └─ ignore            → 丢弃（reason 记入 audit.json）
 无决策 → 有 UI 锚点 → pending.toTranslate
         无 UI 锚点 → pending.toDecide
 ```
 
-- **`built-in.js` 永远没有空译文草稿**；待定项只在 `scripts/out/pending.json`
+- **`built-in.json` 母版没有无标记的空译文**（空译文必带 `skip:1` + `remark`）；待定项只在 `scripts/out/pending.json`
 - `pending.json` 是唯一待办队列：`toDecide`（待分诊）/ `toTranslate`（待填译文）/ `logicReview`（UI 与比较/IPC 并存，需定 `logic`）
 - `scripts/out/audit.json` 记录自动忽略/丢弃原因（`code-only`、`weak-anchor`、`no-hit`、陈旧草稿），无需人工
 - 动态候选的静态段只有连接词（`" of "`、`" and"`）时自动忽略（`weak-anchor`），人工可在 decisions 显式覆盖
