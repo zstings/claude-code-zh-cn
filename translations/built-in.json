@@ -16080,7 +16080,7 @@
     },
     {
       "original": "\"Off in \",([\\s\\S]{1,600}?),\" mode\"",
-      "chinese": "\"\"在 \",$1,\" 模式下已关闭\"\"",
+      "chinese": "\"在 \",$1,\" 模式下已关闭\"",
       "context": "prop:children",
       "regex": true,
       "flags": "g",
