@@ -36,8 +36,9 @@
  *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json
  *     # 干净识别：chinese 全空；正则条目带 sample（首次命中的原文）
  *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
- *     # 以既有母版为基准精准合并：译文/skip 原样保留，识别不到的条目标
- *     # expireAt（发现日）与 removeAt（expireAt+40 天，到期删除），新候选追加末尾
+ *     # 以既有母版为基准精准合并：译文/skip 原样保留；识别不到的先拿原文反查源码，
+ *     # 源码里还在 = 提取盲区不标过期（识别恢复时自动清时间戳），源码里也没有才标
+ *     # expireAt（发现日）与 removeAt（expireAt+40 天，到期删除）；新候选追加末尾
  */
 
 const fs = require('fs');
@@ -1995,12 +1996,13 @@ function renderCleanCatalogJson({ staticList, dynList, version, bundlePath }) {
  * - 新版本新增的候选 → 追加到 translations 末尾
  * 只做上述定点修改后写回：条目顺序、字段顺序、格式与母版一致，diff 仅含实际变更行。
  */
-function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
-    const master = JSON.parse(fs.readFileSync(masterPath, 'utf8'));
+function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
+    const raw = fs.readFileSync(masterPath, 'utf8');
+    const master = JSON.parse(raw);
     const today = todayStr();
     const detected = new Set(fresh.translations.map((t) => t.original));
     const known = new Set(master.translations.map((t) => t.original));
-    let stamped = 0, cleared = 0, removed = 0, kept = 0;
+    let stamped = 0, cleared = 0, removed = 0, kept = 0, blind = 0, missingKept = 0;
 
     const merged = [];
     for (const t of master.translations) {
@@ -2014,6 +2016,22 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
             }
             merged.push(t);
         } else {
+            // 存在性兜底（方案A）：候选里没有 ≠ 源码里没有。
+            // 静态条目再拿原文去原始源码搜一次——提取器不走访（裸数组词库）、
+            // 锚点漂移等"识别盲区"里的条目原文仍在，不标过期；搜不到才算真缺失。
+            // 正则条目无法子串反查，维持候选判定。
+            const presentInSource = !t.regex && srcText.includes(t.original);
+            if (presentInSource) {
+                if (t.expireAt !== undefined || t.removeAt !== undefined) {
+                    delete t.expireAt;
+                    delete t.removeAt;
+                    cleared++;
+                } else {
+                    blind++;
+                }
+                merged.push(t);
+                continue;
+            }
             if (t.removeAt !== undefined && t.removeAt <= today) {
                 removed++; // 到期删除
                 continue;
@@ -2022,6 +2040,8 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
                 t.expireAt = today;
                 t.removeAt = todayStr(40); // 过期 +40 天后移除（保留窗口供旧版本继续翻译）
                 stamped++;
+            } else {
+                missingKept++;
             }
             merged.push(t);
         }
@@ -2038,7 +2058,7 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
     master.version = version;
     master.updatedAt = today;
     master.source = bundlePath;
-    master.note = '母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到的标 expireAt，removeAt=expireAt+40 天到期删除；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。';
+    master.note = '母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。';
     const staticN = merged.filter((t) => !t.regex).length;
     master.counts = {
         total: merged.length,
@@ -2046,8 +2066,10 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
         dynamic: merged.length - staticN,
         dynamicWithSample: merged.filter((t) => t.regex && t.sample != null).length,
     };
-    fs.writeFileSync(masterPath, JSON.stringify(master, null, 2) + '\n');
-    return { stamped, cleared, removed, kept, appended, total: merged.length };
+    // 保留母版原有行尾（LF/CRLF），避免整文件行尾翻转造成海量 diff
+    const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+    fs.writeFileSync(masterPath, JSON.stringify(master, null, 2).replace(/\n/g, eol) + eol);
+    return { kept, blind, cleared, stamped, missingKept, removed, appended, total: merged.length };
 }
 
 /** 渲染整个 built-in.js（注释是数据的投影） */
@@ -2232,7 +2254,7 @@ function main() {
         });
         let mergeStats = null;
         if (args.merge && fs.existsSync(jsonPath)) {
-            mergeStats = mergeCleanIntoMaster(jsonPath, JSON.parse(freshJson), bundlePath, version);
+            mergeStats = mergeCleanIntoMaster(jsonPath, JSON.parse(freshJson), bundlePath, version, src);
         } else {
             fs.writeFileSync(jsonPath, freshJson);
             if (args.merge) console.log('（母版不存在，按全新识别写出）');
@@ -2245,7 +2267,7 @@ function main() {
             `token ${dropCounts['blacklist-token']} / 快捷键 ${dropCounts.shortcut} / 标记 ${dropCounts.marker} / 连接词 ${dropCounts['pure-connective']}）`);
         console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
         if (mergeStats) {
-            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：原样保留 ${mergeStats.kept} / 标过期 ${mergeStats.stamped} / 清除过期 ${mergeStats.cleared} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} → 总计 ${mergeStats.total}）`);
+            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} → 总计 ${mergeStats.total}）`);
         } else {
             console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
         }
