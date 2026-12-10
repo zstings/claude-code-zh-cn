@@ -1,13 +1,13 @@
 {
   "version": "2.1.339",
   "updatedAt": "2026-12-10",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.339-win32-x64\\webview\\index.js",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.339-win32-x64\\webview\\index.js.bak",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 2814,
+    "total": 2826,
     "static": 2285,
-    "dynamic": 529,
+    "dynamic": 541,
     "dynamicWithSample": 529
   },
   "translations": [
@@ -10916,9 +10916,7 @@
       "regex": true,
       "flags": "g",
       "hits": 2,
-      "sample": "\"Tap or hold to record\",d(\"kbd\",{className:bn.micTooltipShortcut",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "sample": "\"Tap or hold to record\",d(\"kbd\",{className:bn.micTooltipShortcut"
     },
     {
       "original": "\"Tap or hold to record\",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
@@ -12137,9 +12135,7 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Show ${n.toLocaleString()} hidden ${pt(n,\"character\")}`",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "sample": "`Show ${n.toLocaleString()} hidden ${pt(n,\"character\")}`"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) \\(answered\\)`",
@@ -13412,9 +13408,7 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "\"This rewinds only the conversation, not your files. It continues in\",\" \",l?\"a new session\":\"a fork of this session\",\".\"",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "sample": "\"This rewinds only the conversation, not your files. It continues in\",\" \",l?\"a new session\":\"a fork of this session\",\".\""
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\. Full text`",
@@ -13968,9 +13962,7 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`${C.description}. Click to change${k?\"\":\", or press Shift+Tab to switch\"}.`",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "sample": "`${C.description}. Click to change${k?\"\":\", or press Shift+Tab to switch\"}.`"
     },
     {
       "original": "`Remote Control error: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) · Run /remote-control to dismiss`",
@@ -15219,9 +15211,7 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`You’ve ${j.milestone.successTitle}`",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "sample": "`You’ve ${j.milestone.successTitle}`"
     },
     {
       "original": "`Account and usage, (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -16540,6 +16530,78 @@
     {
       "original": "\"Unraveling\"",
       "chinese": "\"正在揭开逻辑\""
+    },
+    {
+      "original": "(,|\\[)\"Context\",",
+      "chinese": "$1\"上下文\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "===\"Context\"",
+      "chinese": "===\"上下文\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ",\"Customize\",",
+      "chinese": ",\"自定义\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ",\"Settings\",",
+      "chinese": ",\"设置\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "===\"Settings\"",
+      "chinese": "===\"设置\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ",\"Support\",",
+      "chinese": ",\"支持\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^}]+)\\} input, \\$\\{([^}]+)\\} output, \\$\\{([^}]+)\\} cache read, \\$\\{([^}]+)\\} cache write`",
+      "chinese": "`${$1} 输入，${$2} 输出，${$3} 缓存读取，${$4} 缓存写入`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`, \\$\\{([^}]+)\\} web search`",
+      "chinese": "`，$1 次网页搜索`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^}]+)\\} \\$\\{([^}]+)\\} added, \\$\\{([^}]+)\\} removed`",
+      "chinese": "`${$1} 行已添加，${$3} 已移除`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^}]+)\\} \\$\\{([^}]+)\\} added, \\$\\{([^}]+)\\} \\$\\{([^}]+)\\} removed`",
+      "chinese": "`${$1} 行已添加，${$3} 行已移除`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^}]+)\\} \\$\\{([^}]+)\\} added`",
+      "chinese": "`${$1} 行已添加`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^}]+)\\} \\$\\{([^}]+)\\} removed`",
+      "chinese": "`${$1} 行已移除`",
+      "regex": true,
+      "flags": "g"
     }
   ]
 }
