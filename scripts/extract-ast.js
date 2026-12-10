@@ -1928,7 +1928,14 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
             // 静态条目再拿原文去原始源码搜一次——提取器不走访（裸数组词库）、
             // 锚点漂移等"识别盲区"里的条目原文仍在，不标过期；搜不到才算真缺失。
             // 正则条目无法子串反查，维持候选判定。
-            const presentInSource = !t.regex && srcText.includes(t.original);
+            // 存在性反查：静态条目搜原文；正则条目搜模式里最长静态片段（解转义后 ≥6 字符，
+            // 过短易误报存活）——手工补的正则规则（提取器盲区）同样不会被误标过期。
+            const presentInSource = t.regex
+                ? (() => {
+                    const lit = longestLiteralRun(t.original);
+                    return lit.length >= 6 && srcText.includes(lit);
+                })()
+                : srcText.includes(t.original);
             if (presentInSource) {
                 if (t.expireAt !== undefined || t.removeAt !== undefined) {
                     delete t.expireAt;
@@ -1998,8 +2005,8 @@ function main() {
         version = found[0].version;
         console.log(`使用最新已安装版本: ${version}`);
     } else {
-        // --file 指定时从路径解析版本号（anthropic.claude-code-X.Y.Z-...）
-        const m = String(bundlePath).match(/anthropic\.claude-code-(\d+\.\d+\.\d+)-/i);
+        // --file 指定时从路径解析版本号（anthropic.claude-code-X.Y.Z，有无平台后缀均可）
+        const m = String(bundlePath).match(/anthropic\.claude-code-(\d+\.\d+\.\d+)/i);
         if (m) version = m[1];
     }
 
