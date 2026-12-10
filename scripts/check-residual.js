@@ -7,7 +7,7 @@
  * 它度量的是翻译结果本身，而非识别规则的覆盖。
  *
  * 机制：
- *   1. 用 translations/built-in.js 的全部规则（文本 + 正则）套用原版 bundle
+ *   1. 用 translations/built-in.json 母版的全部规则（文本 + 正则，skip 条目跳过）套用原版 bundle
  *   2. SWC 解析翻译后文件，收集残留的英文文案字符串
  *   3. 对照 scanIgnore（${变量} 归一化比对，minifier 改名免疫）与基线
  *
@@ -34,7 +34,7 @@ function parseArgs(argv) {
             path.join(os.homedir(), '.vscode', 'extensions'),
             path.join(os.homedir(), '.vscode-insiders', 'extensions'),
         ],
-        catalog: path.join(__dirname, '..', 'translations', 'built-in.js'),
+        catalog: path.join(__dirname, '..', 'translations', 'built-in.json'),
         outDir: path.join(__dirname, 'out'),
         updateBaseline: false,
     };
@@ -80,6 +80,7 @@ function applyCatalog(src, rules) {
     let content = src;
     let applied = 0;
     for (const rule of rules) {
+        if (rule.skip) continue; // JSON 母版标记 skip 的条目直接跳过
         if (!rule.original || !rule.chinese) continue;
         if (rule.logicUse === 'protocol' || rule.logicUse === 'boundary') continue;
         try {
