@@ -19,7 +19,7 @@
  *      - 数组混合元素 children:["a",x,"b"]  → "a",([^,\[\]]+),"b"
  *      捕获组按占位符表达式形态自动选择匹配器，并对每条候选做编译与实测命中校验。
  *   3. 输出分层：
- *      - 有 UI 锚点的候选 → 参与决策路由与自动降级分析（发布目录以 built-in.json 母版为准，不再生成 built-in.js）
+ *      - 有 UI 锚点的候选 → 参与待办路由与自动降级分析（发布目录以 built-in.json 母版为准，不再生成 built-in.js）
  *      - 中性兜底候选（无结构化锚点，可能含系统提示词/tool result）→ neutral-candidates.json
  *        默认不进入翻译目录，供人工分诊；--include-neutral 可恢复旧行为
  *
@@ -489,67 +489,7 @@ function isSoftText(text) {
     return !text.includes('\n') && !/^[\[#]/.test(s);
 }
 
-// ---------- 决策账本（translations/decisions.json） ----------
-//
-// 唯一的“是否翻译”人工决策来源：
-//   { "decisions": { "<value|original|regex>": {
-//       "action": "translate" | "ignore",
-//       "reason": "...",                          // ignore 时记录原因
-//       "logic": "internal" | "boundary" | "protocol"
-//   } } }
-//
-// 发布不变量：进入发布目录的条目必须 action=translate 且译文非空。
-// 未决策（pending）永远不进入发布目录。
-
-const DECISIONS_PATH = path.join(__dirname, '..', 'translations', 'decisions.json');
-
-function loadDecisions() {
-    if (!fs.existsSync(DECISIONS_PATH)) return {};
-    try {
-        const data = JSON.parse(fs.readFileSync(DECISIONS_PATH, 'utf8'));
-        return data.decisions || {};
-    } catch (e) {
-        console.error(`⚠ decisions.json 解析失败，按空决策处理: ${e.message}`);
-        return {};
-    }
-}
-
-/** 兼容旧版字符串形态：'ui' → translate，'ignore' → ignore */
-function normalizeDecision(entry) {
-    if (!entry) return null;
-    if (entry === 'ui') return { action: 'translate' };
-    if (entry === 'ignore') return { action: 'ignore', reason: 'legacy' };
-    if (typeof entry !== 'object') return null;
-    const action = entry.action === 'ignore' ? 'ignore'
-        : entry.action === 'translate' ? 'translate' : null;
-    if (!action) return null;
-    return { ...entry, action };
-}
-
-/**
- * decisions.json 里为静态字面量补译文时可以只写纯文本；
- * 若原文字面量自带引号，替换时必须保持同样的引号包裹，否则会产生语法错误。
- */
-function wrapChineseForLiteral(original, chinese) {
-    if (!chinese || typeof chinese !== 'string') return chinese;
-    const q = original[0];
-    if (q !== '"' && q !== "'" && q !== '`') return chinese;
-    if (chinese.length >= 2 && chinese[0] === q && chinese[chinese.length - 1] === q) return chinese;
-    const escaped = chinese.replace(/\\/g, '\\\\').replace(new RegExp(q === '`' ? '`' : q, 'g'), '\\' + q);
-    return q + escaped + q;
-}
-
-/** 静态候选/规则：先按原始字节形态查，再按纯文本 value 查 */
-function decisionForStatic(decisions, item) {
-    return normalizeDecision(decisions[item.original] ?? decisions[item.value]);
-}
-
-/** 动态规则：按正则源码查 */
-function decisionForDynamic(decisions, item) {
-    return normalizeDecision(decisions[item.regex] ?? decisions[item.original]);
-}
-
-/** 规则原文（含引号/转义）→ 纯文本，用于决策查找与人工阅读 */
+/** 规则原文（含引号/转义）→ 纯文本，用于查找与人工阅读 */
 function decodeLiteralRaw(raw) {
     if (typeof raw !== 'string') return raw;
     if (raw.startsWith('`') && raw.endsWith('`')) return raw.slice(1, -1);
@@ -632,7 +572,6 @@ function isMarkerToken(v) {
  * - shortcut：快捷键组合
  * - marker：方括号/圆括号标记、键位+波浪号（[N] (MCP) Q~）
  * - pure-connective：纯连接词碎片（and/on/of…）——应留在整句正则里，不单出静态条
- * decisions.json 显式 translate 可覆盖（在 staticRoute 里先查决策）。
  */
 function staticDropReason(value) {
     if (typeof value !== 'string') return null;
@@ -644,33 +583,6 @@ function staticDropReason(value) {
     // 整词就是一个连接词（含 " and" / " for " 等带空白碎片）
     if (t.split(/\s+/).length === 1 && CONNECTIVE_WORD.test(t)) return 'pure-connective';
     return null;
-}
-
-/** 合并写入自动决策（不覆盖已有决策） */
-function saveAutoDecisions(entries) {
-    let existing = { decisions: {} };
-    if (fs.existsSync(DECISIONS_PATH)) {
-        try {
-            existing = JSON.parse(fs.readFileSync(DECISIONS_PATH, 'utf8'));
-        } catch (e) {
-            console.error(`⚠ decisions.json 解析失败，自动决策未写入: ${e.message}`);
-            return 0;
-        }
-    }
-    const merged = { ...(existing.decisions || {}) };
-    let added = 0;
-    for (const [key, entry] of Object.entries(entries)) {
-        if (!key || merged[key]) continue;
-        merged[key] = entry;
-        added++;
-    }
-    fs.writeFileSync(DECISIONS_PATH, JSON.stringify({
-        version: 1,
-        updatedAt: todayStr(),
-        note: existing.note || '唯一的人工决策来源。action=translate|ignore；logic=internal|boundary|protocol。action=translate 且已有译文才会进入发布目录。',
-        decisions: merged,
-    }, null, 2) + '\n');
-    return added;
 }
 
 /** 收集字符串字面量的位置角色（compare / key / ipc / member-prop / code …） */
@@ -1882,7 +1794,7 @@ function ruleHitsIn(rule, src) {
 /**
  * 目录合并：
  * @returns {active, deprecated, untranslated, expired}
- *   untranslated：历史目录里的空译文条目，交给主流程按决策账本路由到 pending，
+ *   untranslated：历史目录里的空译文条目，交给主流程按锚点路由到 pending，
  *                 绝不进入发布目录。
  */
 function mergeCatalog(existing, staticList, dynList, src, retentionDays, bundleVersion) {
@@ -2167,7 +2079,7 @@ function main() {
     }
 
     // ---------- 干净识别模式（--clean）----------
-    // 只输出候选清单：chinese 全空，不读 decisions、不合并旧目录、不写 JS。
+    // 只输出候选清单：chinese 全空、不合并旧目录、不写 JS。
     // 短词过滤与弱正则丢弃在此生效（与完整路由的 blacklist/weak-anchor 对齐）。
     if (args.merge && !args.clean) {
         console.error('✗ --merge 需要配合 --clean --json-out 使用');
@@ -2226,11 +2138,9 @@ function main() {
         return;
     }
 
-    // ---------- 决策驱动分桶 ----------
-    // 唯一决策来源：translations/decisions.json。
+    // ---------- 锚点驱动分桶 ----------
     // 有结构化 UI 锚点 → 默认可翻译（toTranslate，等待填译文）；
-    // 无锚点 → 未决策（toDecide）；ignore / protocol / boundary → 不进入发布目录。
-    const decisions = loadDecisions();
+    // 无锚点 → 待分诊（toDecide）。“不该翻”的条目在母版上打 skip:1+remark。
     // 有字符串叶子的复合规则：失败时不再让整句进入人工队列，直接提升叶子
     const groupedParents = new Set(ex.grouped.map((g) => g.groupedBy));
     const displayStatic = staticList.filter((s) => s.context !== 'neutral');
@@ -2244,19 +2154,10 @@ function main() {
     };
 
     // 纯连接词静态段（" of " / " and"）不足以定位句子，语序无法推断。
-    // 人工在 decisions.json 里显式 action=translate 可以覆盖。
     const dynamicWeak = (d) => !hasStrongStaticAnchor(d.segments || []);
 
     const staticRoute = (s) => {
-        const dec = decisionForStatic(decisions, s);
-        if (dec) {
-            if (dec.action === 'ignore') return { verdict: 'ignore', reason: dec.reason || 'decision' };
-            if (dec.logic === 'protocol' || dec.logic === 'boundary') {
-                return { verdict: 'ignore', reason: `logic-${dec.logic}` };
-            }
-            return { verdict: 'translate', decision: dec };
-        }
-        // 短词过滤：命令/键名/快捷键/纯连接词碎片（决策可覆盖）
+        // 短词过滤：命令/键名/快捷键/纯连接词碎片
         const drop = staticDropReason(s.value ?? decodeLiteralRaw(s.original));
         if (drop) return { verdict: 'ignore', reason: drop };
         if (s.context === 'neutral' && !args.includeNeutral) return { verdict: 'decide' };
@@ -2264,14 +2165,6 @@ function main() {
     };
 
     const dynamicRoute = (d) => {
-        const dec = decisionForDynamic(decisions, d);
-        if (dec) {
-            if (dec.action === 'ignore') return { verdict: 'ignore', reason: dec.reason || 'decision' };
-            if (dec.logic === 'protocol' || dec.logic === 'boundary') {
-                return { verdict: 'ignore', reason: `logic-${dec.logic}` };
-            }
-            return { verdict: 'translate', decision: dec };
-        }
         if (!d.compileOk || d.hits === 0) {
             // 有字符串叶子的复合规则：不整句丢弃，交给叶子提升
             if (groupedParents.has(d.regex)) return { verdict: 'ignore', reason: 'decomposed' };
@@ -2291,19 +2184,9 @@ function main() {
 
     const pending = { toDecide: [], toTranslate: [], logicReview: [] };
     const dropped = [];
-    // decisions.json 中已填写 chinese 的 translate 决策 → 直接生成发布规则
-    const readyRules = [];
     const dynamicOutcomes = new Map(); // regex → route，供叶子提升判断
 
     const pendingStatic = (s, route) => {
-        if (route.verdict === 'translate' && route.decision && route.decision.chinese) {
-            readyRules.push({
-                original: s.original,
-                chinese: wrapChineseForLiteral(s.original, route.decision.chinese),
-                context: s.context,
-            });
-            return;
-        }
         const entry = {
             kind: 'static',
             original: s.original,
@@ -2312,25 +2195,11 @@ function main() {
             span: s.span,
             excerpt: excerptOf(s.span),
         };
-        if (route.decision) entry.decision = route.decision;
         if (route.manual) entry.manualReason = route.manual;
         if (route.verdict === 'translate') entry.needsChinese = true;
         (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
     };
     const pendingDynamic = (d, route) => {
-        if (route.verdict === 'translate' && route.decision && route.decision.chinese) {
-            readyRules.push({
-                original: d.regex,
-                chinese: route.decision.chinese,
-                regex: true,
-                flags: 'g',
-                context: d.context,
-                risk: d.risk,
-                riskReason: d.riskReason,
-                hits: d.hits,
-            });
-            return;
-        }
         const entry = {
             kind: 'dynamic',
             original: d.regex,
@@ -2341,7 +2210,6 @@ function main() {
             segments: d.segments,
             excerpt: d.excerpt,
         };
-        if (route.decision) entry.decision = route.decision;
         if (route.manual) entry.manualReason = route.manual;
         if (route.verdict === 'translate') entry.needsChinese = true;
         (route.verdict === 'decide' ? pending.toDecide : pending.toTranslate).push(entry);
@@ -2353,7 +2221,7 @@ function main() {
         version,
         generatedAt: new Date().toISOString(),
         generator: 'scripts/extract-ast.js (@swc/core)',
-        note: '原始扫描结果：static.original 为原始字节形态可直接替换；dynamic.regex 已含捕获组与转义，hits 为全文件实测命中数。决策见 translations/decisions.json。',
+        note: '原始扫描结果：static.original 为原始字节形态可直接替换；dynamic.regex 已含捕获组与转义，hits 为全文件实测命中数。',
         stats: {
             elementCalls: ex.elementCalls,
             constantRefs: ex.constantRefs,
@@ -2364,7 +2232,6 @@ function main() {
             displayDynamicCount: displayDynamic.length,
             neutralDynamicCount: neutralDynamic.length,
             dynamicZeroHit: dynList.filter((d) => d.hits === 0).length,
-            decisions: Object.keys(decisions).length,
         },
         static: staticList,
         dynamic: dynList,
@@ -2393,46 +2260,13 @@ function main() {
     const prevDeprecated = new Set((existing.translations || []).filter((r) => r.deprecatedSince).map((r) => r.original));
     const merged = mergeCatalog(existing, staticList, dynList, src, args.retentionDays, version);
 
-    // ---------- 决策应用：否决既有规则 ----------
-    // decisions 中 ignore / protocol / boundary 的规则不进入发布目录。
-    // 发布目录只保留 action=translate（或默认允许）+ 已有译文的规则。
-    const decisionOfRule = (rule) => (rule.regex
-        ? decisionForDynamic(decisions, rule)
-        : decisionForStatic(decisions, { original: rule.original, value: decodeLiteralRaw(rule.original) }));
-
-    // 历史中性分诊（已并入 decisions.json）的 ignore 是“候选级”结论，
-    // 不能据此撤掉一条已有译文；只有显式 logic 策略或其它 ignore 才否决既有规则。
-    const isCandidateLevelIgnore = (dec) => dec && dec.action === 'ignore' &&
-        (dec.reason === 'neutral-review' || dec.source === 'neutral-review');
-    const filterByDecision = (rules, bucket) => rules.filter((rule) => {
-        const dec = decisionOfRule(rule);
-        if (dec && !isCandidateLevelIgnore(dec) &&
-            (dec.action === 'ignore' || dec.logic === 'protocol' || dec.logic === 'boundary')) {
-            dropped.push({
-                original: rule.original,
-                reason: dec.reason || `logic-${dec.logic}`,
-                bucket,
-            });
-            return false;
-        }
-        if (dec && dec.logic === 'internal') rule.logicUse = 'internal';
-        return true;
-    });
-    merged.active = filterByDecision(merged.active, 'active');
-    merged.deprecated = filterByDecision(merged.deprecated, 'deprecated');
-
     // ---------- 路由：历史空译文 + 新候选 ----------
-    // 空译文条目绝不进入发布目录；按决策/锚点分到 pending 或 dropped。
+    // 空译文条目绝不进入发布目录；按锚点分到 pending 或 dropped。
     const staticCandidateByOriginal = new Map(staticList.map((s) => [s.original, s]));
     const dynamicCandidateByRegex = new Map(dynList.map((d) => [d.regex, d]));
 
     let staleDrafts = 0;
     for (const rule of merged.untranslated) {
-        const dec = decisionOfRule(rule);
-        if (dec && (dec.action === 'ignore' || dec.logic === 'protocol' || dec.logic === 'boundary')) {
-            dropped.push({ original: rule.original, reason: dec.reason || `logic-${dec.logic}`, bucket: 'untranslated' });
-            continue;
-        }
         if (rule.regex) {
             const d = dynamicCandidateByRegex.get(rule.original);
             if (!d) { staleDrafts++; continue; }
@@ -2501,16 +2335,6 @@ function main() {
         pendingStatic(g, route);
     }
 
-    // 决策里已填写 chinese 的条目 → 直接进入发布目录（空译文永远不会进目录）
-    if (readyRules.length > 0) {
-        const known = new Set([...merged.active, ...merged.deprecated].map((r) => r.original));
-        for (const r of readyRules) {
-            if (known.has(r.original)) continue;
-            known.add(r.original);
-            merged.active.push(r);
-        }
-    }
-
     // ---------- 审计：只出现在逻辑/协议位置的既有译文 ----------
     // 这里做的是“翻译了但不该翻”的清理：
     //   规则原文在 bundle 中出现，且所有出现位置都是比较/key/IPC/成员等代码位置，
@@ -2519,8 +2343,7 @@ function main() {
     const literalRoles = collectLiteralRoles(ast);
     const displaySpans = [];
     for (const s of ex.static) {
-        const dec = decisionForStatic(decisions, s);
-        if (s.context !== 'neutral' || (dec && dec.action === 'translate')) displaySpans.push(s.span);
+        if (s.context !== 'neutral') displaySpans.push(s.span);
     }
     displaySpans.sort((a, b) => a[0] - b[0]);
 
@@ -2590,7 +2413,7 @@ function main() {
             roles: [...analysis.roles],
             display: analysis.anyDisplay,
             // 建议值只是分诊提示：小写单词/无显示位置的多为枚举/协议值；
-            // 首字母大写的文案更像 UI label。最终由 decisions.json 决定。
+            // 首字母大写的文案更像 UI label。最终由人工在母版上决定（打 skip 或翻译）。
             suggestion: analysis.roles.has('ipc') ? 'boundary'
                 : !analysis.anyDisplay ? 'protocol'
                 : KEYBOARD_TOKENS.has(value) ? 'protocol'
@@ -2602,13 +2425,11 @@ function main() {
     for (const rule of merged.active) {
         if (rule.regex) continue;
         const key = decodeLiteralRaw(rule.original);
-        const userDec = decisionOfRule(rule);
-        if (userDec && userDec.logic) continue; // 人工已定 logic 策略：不再建议
         const analysis = analyzeOccurrences(rule.original);
         if (analysis.count === 0) continue;
         const codeOnly = !analysis.anyDisplay && analysis.roles.size > 0 &&
             [...analysis.roles].every((r) => CODE_ONLY_ROLES.has(r));
-        if (codeOnly && !userDec) {
+        if (codeOnly) {
             autoDemote[key] = { action: 'ignore', reason: 'code-only', roles: [...analysis.roles] };
             dropped.push({ original: rule.original, reason: 'code-only', bucket: 'active', roles: [...analysis.roles] });
         } else if (analysis.roles.has('compare') || analysis.roles.has('ipc')) {
@@ -2619,8 +2440,6 @@ function main() {
     // 待办里的静态候选同样要提示逻辑并存（例如按钮 label 同时被比较）
     for (const entry of [...pending.toDecide, ...pending.toTranslate]) {
         if (entry.kind !== 'static') continue;
-        const dec = decisionForStatic(decisions, entry);
-        if (dec && dec.logic) continue;
         const analysis = analyzeOccurrences(entry.original);
         if (analysis.roles.has('compare') || analysis.roles.has('ipc')) {
             pushLogicReview(entry.original, entry.value, '', analysis, { pending: true });
@@ -2629,8 +2448,7 @@ function main() {
     const demotedKeys = new Set(Object.keys(autoDemote));
     if (demotedKeys.size > 0) {
         merged.active = merged.active.filter((r) => !demotedKeys.has(decodeLiteralRaw(r.original)));
-        const added = saveAutoDecisions(autoDemote);
-        console.log(`\n决策账本: 自动记录 ${added} 条 code-only 忽略决策`);
+        console.log(`\n自动降级: ${demotedKeys.size} 条 code-only（仅影响内存目录与 --json-out 输出）`);
     }
 
     // ---------- 唯一待办队列 ----------
@@ -2640,7 +2458,7 @@ function main() {
         source: bundlePath,
         version,
         generatedAt: new Date().toISOString(),
-        note: '唯一待办队列。toDecide=需要分诊（决定是否翻译）；toTranslate=已判定要翻，在 decisions.json 对应条目补 chinese 字段；logicReview=显示与逻辑并存，需要定 logic 策略。决策写 translations/decisions.json 后本清单不再出现。',
+        note: '唯一待办队列。toDecide=无 UI 锚点待分诊；toTranslate=有 UI 锚点待填译文（译文直接写 built-in.json 母版的 chinese 字段）；logicReview=显示与逻辑并存，需要人工判断。',
         counts: {
             toDecide: pending.toDecide.length,
             toTranslate: pending.toTranslate.length,
@@ -2677,14 +2495,12 @@ function main() {
     console.log(`全量叶子对账: 漏网人话字面量 ${unaccountedProse.length} 条（已兜底为中性候选）`);
     console.log(`扫描到: 静态候选 ${staticList.length} 条（显示锚点 ${displayStatic.length} / 中性 ${neutralStatic.length}）`);
     console.log(`        动态候选 ${dynList.length} 条（显示锚点 ${displayDynamic.length} / 中性 ${neutralDynamic.length}；有命中 ${dynList.length - zeroHit}，零命中 ${zeroHit}）`);
-    console.log(`决策账本: ${Object.keys(decisions).length} 条 → ${path.relative(process.cwd(), DECISIONS_PATH)}`);
     console.log(`目录分析（内存，发布目录=built-in.json 母版）:`);
     console.log(`  生效规则:      ${merged.active.length} 条（上次 ${beforeActive} 条）`);
     console.log(`  保留期:        ${merged.deprecated.length} 条（本次新进入 ${newlyDeprecated} 条）`);
     console.log(`  待分诊:        ${pending.toDecide.length} 条`);
     console.log(`  待填译文:      ${pending.toTranslate.length} 条`);
     console.log(`  逻辑复核:      ${pending.logicReview.length} 条（UI + 比较/IPC 并存）`);
-    console.log(`  自动忽略:      ${demotedKeys.size} 条 code-only`);
     console.log(`  忽略/丢弃:     ${dropped.length} 条（含陈旧草稿 ${staleDrafts} 条）`);
     const replyRegex = dynList.filter((d) => d.hits > 0 && d.compileOk && !dynamicWeak(d));
     const riskLow = replyRegex.filter((r) => r.risk === 'low').length;
