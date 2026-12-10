@@ -1,14 +1,14 @@
 {
-  "version": "2.1.336",
-  "updatedAt": "2026-12-09",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.336-win32-x64\\webview\\index.js.bak",
+  "version": "2.1.337",
+  "updatedAt": "2026-12-10",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.337-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
-  "note": "干净识别结果（--clean）：chinese 均为空待填；regex.original 为正则模式，sample 为该模式在源文件中首次命中的原文。已过滤：命令/键名/技术缩写 token、快捷键、纯连接词碎片静态；无强静态锚点的弱正则。",
+  "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到的标 expireAt，removeAt=expireAt+40 天到期删除；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 2568,
-    "static": 2072,
-    "dynamic": 496,
-    "dynamicWithSample": 496
+    "total": 2582,
+    "static": 2085,
+    "dynamic": 497,
+    "dynamicWithSample": 497
   },
   "translations": [
     {
@@ -75,7 +75,9 @@
     {
       "original": "\"View\"",
       "chinese": "\"查看\"",
-      "context": "prop:showNotification"
+      "context": "prop:showNotification",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Link\"",
@@ -1122,7 +1124,9 @@
     {
       "original": "\"Closing…\"",
       "chinese": "\"关闭中…\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"ctrl esc\"",
@@ -2742,7 +2746,9 @@
     {
       "original": "\"another session\"",
       "chinese": "\"另一个会话\"",
-      "context": "prop:showNotification"
+      "context": "prop:showNotification",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Troubleshooting\"",
@@ -2844,7 +2850,9 @@
     {
       "original": "\"Allow dictation\"",
       "chinese": "\"允许语音听写\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"New browser tab\"",
@@ -3939,7 +3947,9 @@
     {
       "original": "\"Run hidden characters?\"",
       "chinese": "\"运行隐藏字符命令？\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Welcome to Claude Code\"",
@@ -4826,7 +4836,9 @@
     {
       "original": "\"This edit can join two lines.\"",
       "chinese": "\"此修改可以合并两行。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Press Enter to open the diff.\"",
@@ -4891,7 +4903,9 @@
     {
       "original": "\"Key ignored. History is open.\"",
       "chinese": "\"按键已忽略。历史面板已打开。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"The sign-in did not complete.\"",
@@ -5141,7 +5155,9 @@
     {
       "original": "\"The path has unusual characters.\"",
       "chinese": "\"路径含有异常字符。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Highlight code and ask for edits\"",
@@ -5351,7 +5367,9 @@
     {
       "original": "\"Hidden until a session starts here\"",
       "chinese": "\"在此处开始会话前隐藏\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Fix refunds that can pay out twice\"",
@@ -5416,7 +5434,9 @@
     {
       "original": "\"The new text has CRLF line endings.\"",
       "chinese": "\"新文本含有 CRLF 换行符。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Sign out of Claude on this computer\"",
@@ -5986,7 +6006,9 @@
     {
       "original": "\"Lines can join if this edit starts mid-line.\"",
       "chinese": "\"如果此修改从行中间开始，行可能会合并。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Make auto mode your default permission mode?\"",
@@ -6641,7 +6663,9 @@
     {
       "original": "\"That Enter didn’t send. Press Enter again to send the message.\"",
       "chinese": "\"刚才的 Enter 没有发送。再按一次 Enter 发送消息。\"",
-      "context": "prop:SPARE_ENTER_NOTICE"
+      "context": "prop:SPARE_ENTER_NOTICE",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Use your Claude subscription (Individual, Team, or Enterprise)\"",
@@ -6906,7 +6930,9 @@
     {
       "original": "\"Enter ignored: A request is waiting. Press Enter again to send the message.\"",
       "chinese": "\"Enter 已忽略：有请求等待中。再按一次 Enter 发送消息。\"",
-      "context": "prop:FIRST_ENTER_NOTICE"
+      "context": "prop:FIRST_ENTER_NOTICE",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"could not be parsed, so hooks defined there are not shown and will not run.\"",
@@ -8493,7 +8519,9 @@
     {
       "original": "\"A request is waiting.\"",
       "chinese": "\"有请求等待中。\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"No response requested.\"",
@@ -9215,7 +9243,9 @@
     {
       "original": "\"Click to change where this is saved\"",
       "chinese": "\"点击更改保存位置\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Ask for narrower reads and searches\"",
@@ -9310,7 +9340,9 @@
     {
       "original": "\"Too soon. Press it again in a second.\"",
       "chinese": "\"太快了。请稍候再按一次。\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Check which models your subagents use\"",
@@ -9750,7 +9782,9 @@
     {
       "original": "\"Can’t copy this response until a session starts here.\"",
       "chinese": "\"在此处开始会话前无法复制此响应。\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Export opened in the editor. Choose where to save it.\"",
@@ -10723,7 +10757,9 @@
       "regex": true,
       "flags": "g",
       "hits": 2,
-      "sample": "`U+${k.padStart(4,\"0\")} isn’t the character it looks like.`"
+      "sample": "`U+${k.padStart(4,\"0\")} isn’t the character it looks like.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "\"Compacted\",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
@@ -12041,7 +12077,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Show ${n.toLocaleString()} hidden ${pt(n,\"character\")}`"
+      "sample": "`Show ${n.toLocaleString()} hidden ${pt(n,\"character\")}`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) \\(answered\\)`",
@@ -13380,7 +13418,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Key ignored. Click, or press ${q===k?1:2}.`"
+      "sample": "`Key ignored. Click, or press ${q===k?1:2}.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`Key ignored\\. Click(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}), or press (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\.`",
@@ -13389,7 +13429,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Key ignored. Click${S?\" Submit\":\"\"}, or press ${q===k?1:2}.`"
+      "sample": "`Key ignored. Click${S?\" Submit\":\"\"}, or press ${q===k?1:2}.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\n\nComments on the plan:\n(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -13996,7 +14038,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`${ude} Close the menu to answer.`"
+      "sample": "`${ude} Close the menu to answer.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) Press Esc to see it\\.`",
@@ -14005,7 +14049,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`${ude} Press Esc to see it.`"
+      "sample": "`${ude} Press Esc to see it.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) Finish or cancel your typing to answer\\.`",
@@ -14014,7 +14060,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`${ude} Finish or cancel your typing to answer.`"
+      "sample": "`${ude} Finish or cancel your typing to answer.`",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
     },
     {
       "original": "`Ask Claude to (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -15112,6 +15160,80 @@
       "flags": "g",
       "hits": 1,
       "sample": "`${e?\"Expand\":\"Collapse\"} account and usage`"
+    },
+    {
+      "original": "\"A request is waiting. Close the menu to answer.\"",
+      "chinese": "\"有一个请求在等待。关闭菜单以作答。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"A request is waiting. Finish or cancel your typing to answer.\"",
+      "chinese": "\"有一个请求在等待。完成或取消输入以作答。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Statement of the defect\"",
+      "chinese": "\"缺陷陈述\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Code review found no issues.\"",
+      "chinese": "\"代码审查未发现问题。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Effort level the review ran at\"",
+      "chinese": "\"本次审查采用的力度级别\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Concrete inputs/state → wrong output/crash\"",
+      "chinese": "\"具体输入/状态 → 错误输出/崩溃\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Repo-relative path of the file the finding is in\"",
+      "chinese": "\"问题所在文件的仓库相对路径\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Set when a verify pass ran; absent on inline-only reviews\"",
+      "chinese": "\"执行过验证环节时设置；仅内联审查时不设置\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Verified findings, most-severe first; empty if none survived\"",
+      "chinese": "\"已验证的问题，最严重的在前；若没有通过的则为空\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Set ONLY when re-reporting after applying fixes: what happened to this finding\"",
+      "chinese": "\"仅在应用修复后重新报告时设置：该问题的最终去向\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Compressed label for compact UI (≤60 chars): the claim alone, no rationale or consequence clause\"",
+      "chinese": "\"紧凑界面用的压缩标签（≤60 字符）：只写问题本身，不含理由和后果说明\"",
+      "context": "neutral"
+    },
+    {
+      "original": "'Short kebab-case slug of the finding type, e.g. \"correctness\", \"simplification\", \"efficiency\", \"test-coverage\"'",
+      "chinese": "'问题类型的短 kebab-case 标识，例如 \"correctness\"、\"simplification\"、\"efficiency\"、\"test-coverage\"'",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Set when the review instructions ask for it. important: a bug the change adds or makes worse; pre_existing: a bug that was there before the change; nit: a minor issue\"",
+      "chinese": "\"当审查指令要求时设置。important：改动引入或加重的缺陷；pre_existing：改动前就存在的缺陷；nit：小问题\"",
+      "context": "neutral"
+    },
+    {
+      "original": "`Active · (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`活跃 · $1`",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Active · ${e.active}`"
     }
   ]
 }

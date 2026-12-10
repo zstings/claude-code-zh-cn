@@ -35,6 +35,9 @@
  *     # 额外写出 JSON 目录，且不改动 built-in.js（JSON 迁移期）
  *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json
  *     # 干净识别：chinese 全空；正则条目带 sample（首次命中的原文）
+ *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json --merge
+ *     # 以既有母版为基准精准合并：译文/skip 原样保留，识别不到的条目标
+ *     # expireAt（发现日）与 removeAt（expireAt+40 天，到期删除），新候选追加末尾
  */
 
 const fs = require('fs');
@@ -56,6 +59,7 @@ function parseArgs(argv) {
         jsonOut: null, // 设置后额外写出 JSON 目录（如 translations/built-in.json）
         writeJs: true, // false = 不写回 built-in.js（JSON 迁移期用）
         clean: false, // 干净识别：只输出候选（chinese 全空），不合并既有译文
+        merge: false, // 配合 --clean：以既有 json 母版为基准精准合并（不整文件重写）
         retentionDays: 30,
         noMerge: false,
         includeNeutral: false,
@@ -70,6 +74,7 @@ function parseArgs(argv) {
         else if (a === '--json-out') args.jsonOut = argv[++i];
         else if (a === '--no-write-js') args.writeJs = false;
         else if (a === '--clean') args.clean = true;
+        else if (a === '--merge') args.merge = true;
         else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
         else if (a === '--no-merge') args.noMerge = true;
         else if (a === '--include-neutral') args.includeNeutral = true;
@@ -1982,6 +1987,69 @@ function renderCleanCatalogJson({ staticList, dynList, version, bundlePath }) {
     }, null, 2) + '\n';
 }
 
+/**
+ * 以既有母版为基准精准合并干净识别结果（--merge），禁止整文件重写：
+ * - 母版条目在新版本仍识别到 → 原样保留（此前标过期的清除时间戳，恢复生效）
+ * - 识别不到 → 首次记录 expireAt=今天、removeAt=expireAt+40 天；已记录的不动
+ * - removeAt 已到期（<= 今天）→ 直接删除条目
+ * - 新版本新增的候选 → 追加到 translations 末尾
+ * 只做上述定点修改后写回：条目顺序、字段顺序、格式与母版一致，diff 仅含实际变更行。
+ */
+function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version) {
+    const master = JSON.parse(fs.readFileSync(masterPath, 'utf8'));
+    const today = todayStr();
+    const detected = new Set(fresh.translations.map((t) => t.original));
+    const known = new Set(master.translations.map((t) => t.original));
+    let stamped = 0, cleared = 0, removed = 0, kept = 0;
+
+    const merged = [];
+    for (const t of master.translations) {
+        if (detected.has(t.original)) {
+            if (t.expireAt !== undefined || t.removeAt !== undefined) {
+                delete t.expireAt;
+                delete t.removeAt;
+                cleared++;
+            } else {
+                kept++;
+            }
+            merged.push(t);
+        } else {
+            if (t.removeAt !== undefined && t.removeAt <= today) {
+                removed++; // 到期删除
+                continue;
+            }
+            if (t.expireAt === undefined) {
+                t.expireAt = today;
+                t.removeAt = todayStr(40); // 过期 +40 天后移除（保留窗口供旧版本继续翻译）
+                stamped++;
+            }
+            merged.push(t);
+        }
+    }
+    let appended = 0;
+    for (const t of fresh.translations) {
+        if (!known.has(t.original)) {
+            merged.push(t);
+            appended++;
+        }
+    }
+
+    master.translations = merged;
+    master.version = version;
+    master.updatedAt = today;
+    master.source = bundlePath;
+    master.note = '母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到的标 expireAt，removeAt=expireAt+40 天到期删除；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。';
+    const staticN = merged.filter((t) => !t.regex).length;
+    master.counts = {
+        total: merged.length,
+        static: staticN,
+        dynamic: merged.length - staticN,
+        dynamicWithSample: merged.filter((t) => t.regex && t.sample != null).length,
+    };
+    fs.writeFileSync(masterPath, JSON.stringify(master, null, 2) + '\n');
+    return { stamped, cleared, removed, kept, appended, total: merged.length };
+}
+
 /** 渲染整个 built-in.js（注释是数据的投影） */
 function renderCatalog({ existing, active, deprecated, version, bundleVersion }) {
     const total = active.length + deprecated.length;
@@ -2127,6 +2195,11 @@ function main() {
     // ---------- 干净识别模式（--clean）----------
     // 只输出候选清单：chinese 全空，不读 decisions、不合并 built-in.js、不写 JS。
     // 短词过滤与弱正则丢弃在此生效（与完整路由的 blacklist/weak-anchor 对齐）。
+    if (args.merge && !args.clean) {
+        console.error('✗ --merge 需要配合 --clean --json-out 使用');
+        process.exit(1);
+    }
+
     if (args.clean) {
         if (!args.jsonOut) {
             console.error('✗ --clean 需要配合 --json-out <path> 指定输出文件');
@@ -2151,12 +2224,19 @@ function main() {
         fs.mkdirSync(args.outDir, { recursive: true });
         const jsonPath = path.resolve(args.jsonOut);
         fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
-        fs.writeFileSync(jsonPath, renderCleanCatalogJson({
+        const freshJson = renderCleanCatalogJson({
             staticList: filteredStatic,
             dynList: filteredDyn,
             version,
             bundlePath,
-        }));
+        });
+        let mergeStats = null;
+        if (args.merge && fs.existsSync(jsonPath)) {
+            mergeStats = mergeCleanIntoMaster(jsonPath, JSON.parse(freshJson), bundlePath, version);
+        } else {
+            fs.writeFileSync(jsonPath, freshJson);
+            if (args.merge) console.log('（母版不存在，按全新识别写出）');
+        }
         const droppedStatic = staticList.length - filteredStatic.length;
         console.log('\n========== 干净识别完成 ==========');
         console.log(`版本: ${version}`);
@@ -2164,7 +2244,11 @@ function main() {
         console.log(`静态候选: ${filteredStatic.length} 条（过滤 ${droppedStatic}: ` +
             `token ${dropCounts['blacklist-token']} / 快捷键 ${dropCounts.shortcut} / 标记 ${dropCounts.marker} / 连接词 ${dropCounts['pure-connective']}）`);
         console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
-        console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
+        if (mergeStats) {
+            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：原样保留 ${mergeStats.kept} / 标过期 ${mergeStats.stamped} / 清除过期 ${mergeStats.cleared} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} → 总计 ${mergeStats.total}）`);
+        } else {
+            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
+        }
         return;
     }
 
