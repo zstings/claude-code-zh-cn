@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-10",
   "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.339-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
-  "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到的标 expireAt，removeAt=expireAt+40 天到期删除；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
+  "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 2728,
-    "static": 2199,
+    "total": 2814,
+    "static": 2285,
     "dynamic": 529,
     "dynamicWithSample": 529
   },
@@ -75,18 +75,14 @@
     {
       "original": "\"View\"",
       "chinese": "\"查看\"",
-      "context": "prop:showNotification",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "context": "prop:showNotification"
     },
     {
       "original": "\"Link\"",
       "chinese": "",
       "context": "prop:aria-label",
       "skip": 1,
-      "remark": "AST 节点类型枚举（type:\"Link\"），跨模块比较有风险",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "remark": "AST 节点类型枚举（type:\"Link\"），跨模块比较有风险"
     },
     {
       "original": "\"More\"",
@@ -434,9 +430,7 @@
       "chinese": "",
       "context": "prop:children",
       "skip": 1,
-      "remark": "49 处 DOM 事件名（addEventListener），会破坏事件绑定",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "remark": "49 处 DOM 事件名（addEventListener），会破坏事件绑定"
     },
     {
       "original": "\"needs\"",
@@ -1453,9 +1447,7 @@
     {
       "original": "\"Ungrouped\"",
       "chinese": "\"未分组\"",
-      "context": "prop:label",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "context": "prop:label"
     },
     {
       "original": "\"Move down\"",
@@ -2768,9 +2760,7 @@
     {
       "original": "\"another session\"",
       "chinese": "\"另一个会话\"",
-      "context": "prop:showNotification",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "context": "prop:showNotification"
     },
     {
       "original": "\"Troubleshooting\"",
@@ -5071,9 +5061,7 @@
     {
       "original": "\", or press Shift+Tab to switch\"",
       "chinese": "\"，或按 Shift+Tab 切换\"",
-      "context": "prop:title",
-      "expireAt": "2026-12-10",
-      "removeAt": "2027-01-19"
+      "context": "prop:title"
     },
     {
       "original": "\"Click to see usage or compact.\"",
@@ -16198,6 +16186,360 @@
       "flags": "g",
       "hits": 1,
       "sample": "`${a} unread`"
+    },
+    {
+      "original": "\"Accomplishing\"",
+      "chinese": "\"正在达成任务\""
+    },
+    {
+      "original": "\"Actioning\"",
+      "chinese": "\"正在执行操作\""
+    },
+    {
+      "original": "\"Actualizing\"",
+      "chinese": "\"正在实现想法\""
+    },
+    {
+      "original": "\"Baking\"",
+      "chinese": "\"正在烘焙\""
+    },
+    {
+      "original": "\"Booping\"",
+      "chinese": "\"正在轻戳\""
+    },
+    {
+      "original": "\"Brewing\"",
+      "chinese": "\"正在筹备\""
+    },
+    {
+      "original": "\"Calculating\"",
+      "chinese": "\"正在计算\""
+    },
+    {
+      "original": "\"Cerebrating\"",
+      "chinese": "\"正在全力思考\""
+    },
+    {
+      "original": "\"Channelling\"",
+      "chinese": "\"正在调动知识\"",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "original": "\"Churning\"",
+      "chinese": "\"正在高速运转\""
+    },
+    {
+      "original": "\"Clauding\"",
+      "chinese": "\"Claude 思考中\""
+    },
+    {
+      "original": "\"Coalescing\"",
+      "chinese": "\"正在聚合信息\""
+    },
+    {
+      "original": "\"Cogitating\"",
+      "chinese": "\"正在沉思\""
+    },
+    {
+      "original": "\"Computing\"",
+      "chinese": "\"正在计算\""
+    },
+    {
+      "original": "\"Combobulating\"",
+      "chinese": "\"正在梳理逻辑\""
+    },
+    {
+      "original": "\"Considering\"",
+      "chinese": "\"正在权衡\""
+    },
+    {
+      "original": "\"Contemplating\"",
+      "chinese": "\"正在深思\""
+    },
+    {
+      "original": "\"Cooking\"",
+      "chinese": "\"正在烹制\""
+    },
+    {
+      "original": "\"Crafting\"",
+      "chinese": "\"正在精雕细琢\""
+    },
+    {
+      "original": "\"Creating\"",
+      "chinese": "\"正在创作\""
+    },
+    {
+      "original": "\"Crunching\"",
+      "chinese": "\"正在啃数据\""
+    },
+    {
+      "original": "\"Deciphering\"",
+      "chinese": "\"正在破译逻辑\""
+    },
+    {
+      "original": "\"Deliberating\"",
+      "chinese": "\"正在深思熟虑\""
+    },
+    {
+      "original": "\"Determining\"",
+      "chinese": "\"正在判定\""
+    },
+    {
+      "original": "\"Discombobulating\"",
+      "chinese": "\"正在搅乱思路\""
+    },
+    {
+      "original": "\"Doing\"",
+      "chinese": "\"正在处理\""
+    },
+    {
+      "original": "\"Effecting\"",
+      "chinese": "\"正在落实\""
+    },
+    {
+      "original": "\"Elucidating\"",
+      "chinese": "\"正在理清思路\""
+    },
+    {
+      "original": "\"Enchanting\"",
+      "chinese": "\"正在施展魔法\""
+    },
+    {
+      "original": "\"Envisioning\"",
+      "chinese": "\"正在构想\""
+    },
+    {
+      "original": "\"Finagling\"",
+      "chinese": "\"正在寻找对策\""
+    },
+    {
+      "original": "\"Flibbertigibbeting\"",
+      "chinese": "\"正在飞速运转\""
+    },
+    {
+      "original": "\"Forming\"",
+      "chinese": "\"正在塑造结果\""
+    },
+    {
+      "original": "\"Frolicking\"",
+      "chinese": "\"正在欢快跳跃\""
+    },
+    {
+      "original": "\"Generating\"",
+      "chinese": "\"正在生成\""
+    },
+    {
+      "original": "\"Germinating\"",
+      "chinese": "\"正在萌芽\""
+    },
+    {
+      "original": "\"Hatching\"",
+      "chinese": "\"正在孵化\""
+    },
+    {
+      "original": "\"Herding\"",
+      "chinese": "\"正在整理思路\""
+    },
+    {
+      "original": "\"Honking\"",
+      "chinese": "\"正在鸣笛\""
+    },
+    {
+      "original": "\"Ideating\"",
+      "chinese": "\"正在构思\""
+    },
+    {
+      "original": "\"Imagining\"",
+      "chinese": "\"正在联想\""
+    },
+    {
+      "original": "\"Incubating\"",
+      "chinese": "\"正在孵化方案\""
+    },
+    {
+      "original": "\"Inferring\"",
+      "chinese": "\"正在逻辑推理\""
+    },
+    {
+      "original": "\"Manifesting\"",
+      "chinese": "\"正在具体化\""
+    },
+    {
+      "original": "\"Marinating\"",
+      "chinese": "\"正在腌制入味\""
+    },
+    {
+      "original": "\"Meandering\"",
+      "chinese": "\"正在漫游探索\""
+    },
+    {
+      "original": "\"Moseying\"",
+      "chinese": "\"正在悠闲思考\""
+    },
+    {
+      "original": "\"Mulling\"",
+      "chinese": "\"正在反复思索\""
+    },
+    {
+      "original": "\"Mustering\"",
+      "chinese": "\"正在集结\""
+    },
+    {
+      "original": "\"Musing\"",
+      "chinese": "\"正在沉思\"",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "original": "\"Noodling\"",
+      "chinese": "\"正在反复琢磨\""
+    },
+    {
+      "original": "\"Percolating\"",
+      "chinese": "\"正在渗透\""
+    },
+    {
+      "original": "\"Perusing\"",
+      "chinese": "\"正在研读\""
+    },
+    {
+      "original": "\"Philosophising\"",
+      "chinese": "\"正在思辨\"",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "original": "\"Pontificating\"",
+      "chinese": "\"正在构建逻辑\""
+    },
+    {
+      "original": "\"Pondering\"",
+      "chinese": "\"正在思忖\""
+    },
+    {
+      "original": "\"Processing\"",
+      "chinese": "\"正在处理\""
+    },
+    {
+      "original": "\"Puttering\"",
+      "chinese": "\"正在细致打理\""
+    },
+    {
+      "original": "\"Puzzling\"",
+      "chinese": "\"正在解开谜团\""
+    },
+    {
+      "original": "\"Reticulating\"",
+      "chinese": "\"正在网格化\""
+    },
+    {
+      "original": "\"Ruminating\"",
+      "chinese": "\"正在反复咀嚼\""
+    },
+    {
+      "original": "\"Scheming\"",
+      "chinese": "\"正在策划方案\"",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "original": "\"Schlepping\"",
+      "chinese": "\"正在费力搬运\""
+    },
+    {
+      "original": "\"Shimmying\"",
+      "chinese": "\"正在灵活调整\""
+    },
+    {
+      "original": "\"Simmering\"",
+      "chinese": "\"正在慢炖\""
+    },
+    {
+      "original": "\"Smooshing\"",
+      "chinese": "\"正在整合信息\""
+    },
+    {
+      "original": "\"Spelunking\"",
+      "chinese": "\"正在深入探寻\""
+    },
+    {
+      "original": "\"Spinning\"",
+      "chinese": "\"正在旋转\""
+    },
+    {
+      "original": "\"Stewing\"",
+      "chinese": "\"正在苦思冥想\""
+    },
+    {
+      "original": "\"Sussing\"",
+      "chinese": "\"正在摸清门路\""
+    },
+    {
+      "original": "\"Synthesizing\"",
+      "chinese": "\"正在综合汇总\""
+    },
+    {
+      "original": "\"Tinkering\"",
+      "chinese": "\"正在反复调试\""
+    },
+    {
+      "original": "\"Transmuting\"",
+      "chinese": "\"正在转换逻辑\""
+    },
+    {
+      "original": "\"Unfurling\"",
+      "chinese": "\"思路正在展开\""
+    },
+    {
+      "original": "\"Unravelling\"",
+      "chinese": "\"正在揭开逻辑\"",
+      "expireAt": "2026-12-10",
+      "removeAt": "2027-01-19"
+    },
+    {
+      "original": "\"Vibing\"",
+      "chinese": "\"正在同步灵感\""
+    },
+    {
+      "original": "\"Wandering\"",
+      "chinese": "\"正在逻辑漫游\""
+    },
+    {
+      "original": "\"Whirring\"",
+      "chinese": "\"大脑飞速运转\""
+    },
+    {
+      "original": "\"Wibbling\"",
+      "chinese": "\"正在纠结逻辑\""
+    },
+    {
+      "original": "\"Working\"",
+      "chinese": "\"正在工作\""
+    },
+    {
+      "original": "\"Wrangling\"",
+      "chinese": "\"正在处理逻辑\""
+    },
+    {
+      "original": "\"Channeling\"",
+      "chinese": "\"正在调动知识\""
+    },
+    {
+      "original": "\"Concocting\"",
+      "chinese": "\"正在构思\""
+    },
+    {
+      "original": "\"Forging\"",
+      "chinese": "\"正在生成代码\""
+    },
+    {
+      "original": "\"Philosophizing\"",
+      "chinese": "\"正在思辨\""
+    },
+    {
+      "original": "\"Unraveling\"",
+      "chinese": "\"正在揭开逻辑\""
     }
   ]
 }
