@@ -32,8 +32,8 @@ async function activate(context) {
         100
     );
     statusBarItem.text = "$(globe) Claude 汉化";
-    statusBarItem.tooltip = "Claude Code 汉化状态";
-    statusBarItem.command = 'claudeCodeZhCn.openConfig';
+    statusBarItem.tooltip = "Claude Code 汉化：点击显示命令";
+    statusBarItem.command = 'claudeCodeZhCn.showMenu';
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
 
@@ -66,6 +66,24 @@ async function activate(context) {
         }
     );
     context.subscriptions.push(configCommand);
+
+    // 注册命令：状态栏点击 → 弹出本扩展自己的命令菜单（QuickPick，不依赖文本过滤）
+    let showMenuCommand = vscode.commands.registerCommand(
+        'claudeCodeZhCn.showMenu',
+        async () => {
+            const pick = await vscode.window.showQuickPick(
+                [
+                    { label: '$(check) 应用汉化', description: '将翻译规则应用到 Claude Code', command: 'claudeCodeZhCn.applyTranslation' },
+                    { label: '$(history) 重新加载汉化', description: '还原后重新应用（强制）', command: 'claudeCodeZhCn.reloadExtension' },
+                    { label: '$(discard) 还原原版', description: '将已汉化的文件还原为原版', command: 'claudeCodeZhCn.restoreOriginal' },
+                    { label: '$(gear) 打开配置', description: '打开扩展设置', command: 'claudeCodeZhCn.openConfig' },
+                ],
+                { placeHolder: 'Claude Code 汉化' }
+            );
+            if (pick) vscode.commands.executeCommand(pick.command);
+        }
+    );
+    context.subscriptions.push(showMenuCommand);
 
     // 注册命令：重新加载汉化
     let reloadCommand = vscode.commands.registerCommand(
