@@ -64,6 +64,38 @@ assert(catalog.counts && catalog.counts.total === translations.length,
     'counts.total 与条目数一致',
     `counts=${catalog.counts && catalog.counts.total} actual=${translations.length}`);
 
+// —— 配置母版 pkg.json ——
+console.log('配置母版不变量检查（pkg.json）:');
+const pkgPath = path.join(__dirname, '..', 'translations', 'pkg.json');
+const pkgMaster = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+const pEntries = pkgMaster.translations || [];
+
+const pEmpty = pEntries.filter((r) => !r.chinese && !(r.skip === 1 && r.remark));
+assert(pEmpty.length === 0, 'pkg 每条要么有译文，要么 skip=1 且带 remark',
+    `违规 ${pEmpty.length} 条: ${pEmpty.slice(0, 5).map((r) => r.original).join(' / ')}`);
+
+const pSkipWithZh = pEntries.filter((r) => r.skip === 1 && r.chinese);
+assert(pSkipWithZh.length === 0, 'pkg skip 条目不带译文');
+
+const pSeen = new Set();
+const pDup = [];
+for (const r of pEntries) {
+    const id = [r.field, r.key || '', r.index === undefined ? '' : r.index, r.original].join(' ');
+    if (pSeen.has(id)) pDup.push(id);
+    else pSeen.add(id);
+}
+assert(pDup.length === 0, 'pkg 条目标识（field+key+index+original）不重复', pDup.slice(0, 3).join(' / '));
+
+const pBadStamp = pEntries.filter((r) =>
+    (r.expireAt !== undefined) !== (r.removeAt !== undefined) ||
+    (r.expireAt && r.removeAt && r.removeAt < r.expireAt));
+assert(pBadStamp.length === 0, 'pkg expireAt/removeAt 成对且 removeAt >= expireAt');
+
+assert(pkgMaster.counts && pkgMaster.counts.total === pEntries.length, 'pkg counts.total 一致',
+    `counts=${pkgMaster.counts && pkgMaster.counts.total} actual=${pEntries.length}`);
+
+assert(pEntries.every((r) => !r.regex), 'pkg 无正则条目');
+
 console.log(`\n结果: ${passed} 通过 / ${failed} 失败`);
-console.log(`母版条目: ${translations.length} 条（译文 ${translations.filter((r) => r.chinese).length} / skip ${translations.filter((r) => r.skip === 1).length} / 过期标 ${translations.filter((r) => r.expireAt).length}）`);
+console.log(`母版条目: ${translations.length} 条（译文 ${translations.filter((r) => r.chinese).length} / skip ${translations.filter((r) => r.skip === 1).length} / 过期标 ${translations.filter((r) => r.expireAt).length}）；配置母版: ${pEntries.length} 条`);
 if (failed > 0) process.exit(1);

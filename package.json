@@ -161,7 +161,8 @@
     "check": "node scripts/check-residual.js",
     "test": "node test/ipc-protection.test.js && node test/catalog-invariant.test.js",
     "lint": "eslint .",
-    "build": "pnpm vsce package --no-dependencies"
+    "build": "pnpm vsce package --no-dependencies",
+    "merge-pkg": "node scripts/merge-pkg.js"
   },
   "devDependencies": {
     "@swc/core": "^1.16.22",
