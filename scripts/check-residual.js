@@ -144,16 +144,11 @@ function main() {
     }
 
     let src = fs.readFileSync(bundlePath, 'utf8');
-    const cjk = (src.match(/[一-鿿]/g) || []).length;
-    if (cjk > 1000) {
-        const bak = bundlePath + '.bak';
-        if (fs.existsSync(bak)) {
-            bundlePath = bak;
-            src = fs.readFileSync(bak, 'utf8');
-        } else {
-            console.error('✗ 当前文件已汉化但无 .bak 原版可套用');
-            process.exit(1);
-        }
+    // 已汉化检测：只看文件名——存在 .bak 即视为已汉化，改用原版备份套用规则
+    const bak = bundlePath + '.bak';
+    if (fs.existsSync(bak)) {
+        bundlePath = bak;
+        src = fs.readFileSync(bak, 'utf8');
     }
 
     // 1. 加载目录并套用
