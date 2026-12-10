@@ -28,9 +28,13 @@
  *   - 逗号拼接的通用匹配器较保守，复杂表达式会让候选命中数为 0——这些进入"需人工"清单
  *
  * 用法：
- *   node scripts/extract-ast.js                # 自动定位本机最新版 bundle（已汉化时自动改用 .bak）
+ *   node scripts/extract-ast.js                # 自动定位本机最新版 bundle（有 .bak 时改用原版）
  *   node scripts/extract-ast.js --file <path>  # 指定文件
  *   node scripts/extract-ast.js --include-neutral  # 把中性候选也并入目录（不推荐）
+ *   node scripts/extract-ast.js --json-out translations/built-in.json --no-write-js
+ *     # 额外写出 JSON 目录，且不改动 built-in.js（JSON 迁移期）
+ *   node scripts/extract-ast.js --file <path> --clean --json-out translations/built-in.json
+ *     # 干净识别：chinese 全空；正则条目带 sample（首次命中的原文）
  */
 
 const fs = require('fs');
@@ -49,6 +53,9 @@ function parseArgs(argv) {
         ],
         outDir: path.join(__dirname, 'out'),
         catalog: path.join(__dirname, '..', 'translations', 'built-in.js'),
+        jsonOut: null, // 设置后额外写出 JSON 目录（如 translations/built-in.json）
+        writeJs: true, // false = 不写回 built-in.js（JSON 迁移期用）
+        clean: false, // 干净识别：只输出候选（chinese 全空），不合并既有译文
         retentionDays: 30,
         noMerge: false,
         includeNeutral: false,
@@ -60,6 +67,9 @@ function parseArgs(argv) {
         else if (a === '--ext-dir') args.extDirs.push(argv[++i]);
         else if (a === '--out-dir') args.outDir = argv[++i];
         else if (a === '--catalog') args.catalog = argv[++i];
+        else if (a === '--json-out') args.jsonOut = argv[++i];
+        else if (a === '--no-write-js') args.writeJs = false;
+        else if (a === '--clean') args.clean = true;
         else if (a === '--retention-days') args.retentionDays = parseInt(argv[++i], 10) || 30;
         else if (a === '--no-merge') args.noMerge = true;
         else if (a === '--include-neutral') args.includeNeutral = true;
@@ -225,6 +235,132 @@ const TEXT_TAGS = new Set([
 const CMP_OPS = new Set(['==', '===', '!=', '!==', '<', '>', '<=', '>=', 'in', 'instanceof']);
 
 const escRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * 从正则模式提取最长"必需字面量"片段（与 lib/translator.js 同款）。
+ * 任何匹配都必须包含该片段 → 可用 indexOf 预定位，避免全文回溯。
+ */
+function longestLiteralRun(pattern) {
+    let best = '';
+    let cur = '';
+    let i = 0;
+    while (i < pattern.length) {
+        const c = pattern[i];
+        if (c === '\\') {
+            const n = pattern[i + 1];
+            if (n !== undefined && /[a-zA-Z0-9]/.test(n)) {
+                if (cur.length > best.length) best = cur;
+                cur = '';
+            } else if (n !== undefined) {
+                cur += n;
+            }
+            i += 2;
+            continue;
+        }
+        if (c === '[') {
+            if (cur.length > best.length) best = cur;
+            cur = '';
+            let j = i + 1;
+            if (pattern[j] === '^') j++;
+            while (j < pattern.length && pattern[j] !== ']') {
+                if (pattern[j] === '\\') j += 2;
+                else j++;
+            }
+            i = j + 1;
+            continue;
+        }
+        if ('(){}|*+?^$.'.includes(c)) {
+            if (cur.length > best.length) best = cur;
+            cur = '';
+            i++;
+            continue;
+        }
+        cur += c;
+        i++;
+    }
+    if (cur.length > best.length) best = cur;
+    return best;
+}
+
+/**
+ * 高效统计正则在源码中的命中：先 indexOf 字面量锚点，只在候选窗口内 exec。
+ * 无可靠锚点（<4 字符）或锚点出现过多时退回全文扫描。
+ * hits 上限 100（排序/分桶足够，避免无界循环）。
+ */
+function countRegexHits(src, pattern, { maxHits = 100, needSample = true } = {}) {
+    let hits = 0;
+    let sample = null;
+    let compileOk = true;
+    let re;
+    try {
+        re = new RegExp(pattern, 'g');
+    } catch (e) {
+        return { hits: 0, sample: null, compileOk: false };
+    }
+
+    const collect = (text, offset) => {
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+            hits++;
+            if (sample === null && needSample && m[0]) {
+                sample = m[0].length > 300 ? m[0].slice(0, 300) + '…' : m[0];
+            }
+            if (m.index === re.lastIndex) re.lastIndex++;
+            if (hits >= maxHits) return;
+        }
+        void offset;
+    };
+
+    const literal = longestLiteralRun(pattern);
+    if (literal.length >= 4) {
+        const positions = [];
+        let pos = src.indexOf(literal);
+        while (pos >= 0 && positions.length < 200) {
+            positions.push(pos);
+            pos = src.indexOf(literal, pos + 1);
+        }
+        if (positions.length === 0) {
+            return { hits: 0, sample: null, compileOk: true };
+        }
+        // 窗口：锚点前后各留足模式跨度（含惰性占位上限 300 + 静态段）
+        const MARGIN = 4000;
+        const windows = positions
+            .map((p) => [Math.max(0, p - MARGIN), Math.min(src.length, p + literal.length + MARGIN)])
+            .sort((a, b) => a[0] - b[0]);
+        const merged = [];
+        for (const w of windows) {
+            const last = merged[merged.length - 1];
+            if (last && w[0] <= last[1]) last[1] = Math.max(last[1], w[1]);
+            else merged.push(w);
+        }
+        for (const [ws, we] of merged) {
+            collect(src.slice(ws, we), ws);
+            if (hits >= maxHits) break;
+        }
+        return { hits, sample, compileOk };
+    }
+
+    // 无锚点：全文扫描（封顶 maxHits）
+    collect(src, 0);
+    return { hits, sample, compileOk };
+}
+
+/**
+ * 动态占位：非贪婪、带上限。
+ * 设计原则——静态段用 AST 给的原文精确匹配；动态段只做占位捕获，
+ * 不解析表达式内部（不认 ${}、调用、三元结构），避免模式爆炸与误匹配。
+ * 惰性量词靠后面的静态锚点收口；末尾动态用贪婪 + 结束前瞻。
+ */
+// 上限 600：混合数组中间可能是较长的元素调用（336 实测 Highlight 中间 d("div",{…}) 369 字符）
+const PH_LAZY = '([\\s\\S]{1,600}?)';
+const PH_TRAIL = '([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)'; // 末位：停在 , ; ] ) 或串尾
+// 模板占位 ${...}：
+// - 允许 {} 一层嵌套（${foo({a:1})}）
+// - 允许内部出现反引号（嵌套模板 ${cond?`x`:"y"}，336 里大量存在）
+// - 不靠“禁反引号”防跨模板，靠模式里 ${} 前的静态段/起始 ` 锚定；
+//   ${ 到首个深度 0 的 } 为止，不会吞到别的模板。
+const PH_TMPL = '(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})';
 
 /** 动态/结构性 key：值整棵子树都不是文案 */
 function isCodePropKey(keyName) {
@@ -436,6 +572,76 @@ function hasStrongStaticAnchor(segments) {
         if (words.some((w) => w.length >= 3 && !CONNECTIVE_WORD.test(w))) return true;
     }
     return false;
+}
+
+/**
+ * 整词黑名单：命令运行时 / 键盘修饰键与功能键 / 技术缩写。
+ * 独立出现时不翻译（npx、Tab、Ctrl、URL…）。
+ * 不含 Delete/Home/End 等可能作按钮文案的词。
+ */
+const TOKEN_BLACKLIST = new Set([
+    // 命令与运行时
+    'npx', 'npm', 'node', 'pnpm', 'yarn', 'bun', 'deno',
+    'git', 'curl', 'wget', 'brew', 'pip', 'pip3', 'python', 'python3',
+    'bash', 'zsh', 'fish', 'sh', 'cmd', 'powershell', 'pwsh',
+    'docker', 'kubectl', 'gh',
+    // 键盘键名（修饰键/导航键，UI 上通常保留英文）
+    'tab', 'enter', 'escape', 'esc', 'backspace', 'space', 'spacebar',
+    'shift', 'ctrl', 'control', 'meta', 'alt', 'option', 'command', 'cmd',
+    'capslock', 'caps lock', 'numlock', 'num lock',
+    'arrowup', 'arrowdown', 'arrowleft', 'arrowright',
+    'pageup', 'pagedown', 'page up', 'page down',
+    // 技术缩写（独立整词）
+    'url', 'uri', 'mcp', 'api', 'json', 'xml', 'html', 'css',
+    'http', 'https', 'ssh', 'ftp', 'ssl', 'tls', 'jwt', 'oauth',
+    'uuid', 'guid', 'cli', 'tui', 'ipc', 'rpc', 'sdk',
+    'utf', 'ascii', 'unicode', 'yaml', 'toml', 'csv',
+    'ios', 'macos', 'linux', 'windows', 'win32', 'darwin',
+    // JS/Node 调试输出前缀（util.inspect / Buffer.toString）
+    '<buffer', '[object object]', '[object null]', '[function',
+]);
+
+/** 快捷键形态：⌘D、⌘ Esc、Ctrl+Esc、Alt+Y、Shift+A */
+function isShortcutToken(v) {
+    if (v.includes('⌘')) return /^⌘\s*[A-Za-z0-9]{1,12}$/.test(v);
+    if (!/[+\-]/.test(v)) return false;
+    const parts = v.split(/[+\-]/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length < 2) return false;
+    return parts.every((p, i) => (i < parts.length - 1
+        ? /^(?:ctrl|cmd|command|alt|shift|option|meta)$/i.test(p)
+        : /^[A-Za-z0-9]{1,12}$/.test(p)));
+}
+
+/**
+ * 标记/占位形态：方括号短标记、圆括号缩写、键位+波浪号。
+ * [N] [Ww] [Image] [REDACTED] (MCP) (none) Q~ —— 不是待翻译文案。
+ */
+function isMarkerToken(v) {
+    if (/^\[[A-Za-z0-9]{1,16}\]$/.test(v)) return true;       // [N] [Ww] [Image]
+    if (/^\([A-Za-z0-9]{1,16}\)$/.test(v)) return true;       // (MCP) (none) (1M)
+    if (/^[A-Za-z]~$/.test(v)) return true;                   // Q~
+    if (/^\[[^\]]{1,24}\]$/.test(v)) return true;             // [REDACTED] 等
+    return false;
+}
+
+/**
+ * 静态整词是否应丢弃。返回 ignore reason 或 null。
+ * - blacklist-token：命令/键名/技术缩写
+ * - shortcut：快捷键组合
+ * - marker：方括号/圆括号标记、键位+波浪号（[N] (MCP) Q~）
+ * - pure-connective：纯连接词碎片（and/on/of…）——应留在整句正则里，不单出静态条
+ * decisions.json 显式 translate 可覆盖（在 staticRoute 里先查决策）。
+ */
+function staticDropReason(value) {
+    if (typeof value !== 'string') return null;
+    const t = value.trim();
+    if (!t) return null;
+    if (TOKEN_BLACKLIST.has(t.toLowerCase())) return 'blacklist-token';
+    if (isShortcutToken(t)) return 'shortcut';
+    if (isMarkerToken(t)) return 'marker';
+    // 整词就是一个连接词（含 " and" / " for " 等带空白碎片）
+    if (t.split(/\s+/).length === 1 && CONNECTIVE_WORD.test(t)) return 'pure-connective';
+    return null;
 }
 
 /** 合并写入自动决策（不覆盖已有决策） */
@@ -1224,6 +1430,17 @@ class Extractor {
             }
             case 'CallExpression': {
                 this.markCode(node.callee);
+                // IIFE (() => {...})()：callee 是包着函数的括号表达式。
+                // 主 walk 默认不进 callee，neutralPass 又因 markCode 跳过整棵——
+                // 函数体里的 return 文案（如 placeholder 计算）会漏成叶子对账兜底的 neutral。
+                // 这里显式按当前 ctx 走进函数体，让 handleString / 常量升级能生效。
+                if (node.callee.type === 'ParenthesisExpression') {
+                    const inner = node.callee.expression;
+                    if (inner && (inner.type === 'ArrowFunctionExpression' ||
+                        inner.type === 'FunctionExpression')) {
+                        this.walk(inner, node, ctx);
+                    }
+                }
                 // receiver 下钻：[{label:"Move up"}].flat() 这类"字面量.方法"的
                 // receiver 里可能就有文案（label/children 等锚点会命中）。
                 // 用中性上下文走一遍：有锚点的进目录，其余进分诊清单。
@@ -1369,10 +1586,24 @@ class Extractor {
 
     handleString(node, ctx) {
         this.visited.add(node);
-        if (this.captured.has(node)) return;
         const context = this.textContext(node.value, ctx);
-        // 只有真正入选项才标记 captured；否则后续常量解析仍可把它升级为 display
         if (!context) return;
+
+        if (this.captured.has(node)) {
+            // 已收录：若本次是显示上下文、原为 neutral，就地升级。
+            // 典型：kr=(()=>{return"Queue…"}) 先被中性扫到，之后 children:kr 才解析到 UI 位置。
+            if (context.startsWith('prop:')) {
+                const start = node.span.start;
+                for (const s of this.static) {
+                    if (s.span && s.span[0] === start && s.context === 'neutral') {
+                        s.context = context;
+                        break;
+                    }
+                }
+            }
+            return;
+        }
+        // 只有真正入选项才标记 captured；否则后续常量解析仍可把它升级为 display
         this.captured.add(node);
         this.static.push({
             original: node.raw, // 原始字节（含引号和转义），与现有 translator 的替换形态一致
@@ -1449,7 +1680,8 @@ class Extractor {
             pattern += escRegex(quasis[i].raw);
             segs.push({ type: 'static', text: quasis[i].cooked });
             if (i < exprs.length) {
-                pattern += this.matcherFor(exprs[i]);
+                // 源码形态固定为 ${...}，整段捕获即可（$1 = "${...}"）
+                pattern += PH_TMPL;
                 segs.push({ type: 'ph', expr: exprs[i].type });
             }
         }
@@ -1492,12 +1724,13 @@ class Extractor {
         const segs = [];
         let pattern = '';
         parts.forEach((p, i) => {
-            if (i > 0) pattern += '\\+'; // 源码中操作符是 +（字节层面连接）
+            if (i > 0) pattern += '\\s*\\+\\s*'; // 源码里 + 两侧可能有空白
             if (p.type === 'StringLiteral') {
                 pattern += escRegex(p.raw);
                 segs.push({ type: 'static', text: p.value });
             } else {
-                pattern += this.matcherFor(p);
+                const isLast = i === parts.length - 1;
+                pattern += isLast ? PH_TRAIL : PH_LAZY;
                 segs.push({ type: 'ph', expr: p.type });
             }
         });
@@ -1521,6 +1754,12 @@ class Extractor {
             for (const e of strEls) this.handleString(e, ctx);
             return;
         }
+        // 首元素必须是字符串：否则模式以 ([\s\S]{1,N}?) 开头，没有左侧静态锚点，
+        // 会从文件任意位置开始吞（sample 变成垃圾代码）。字符串降级为独立静态条目。
+        if (els[0].type !== 'StringLiteral') {
+            for (const e of strEls) this.handleString(e, ctx);
+            return;
+        }
         const firstText = strEls.map((e) => e.value).join(' ');
         const displayOk = ctx.display
             ? (!ctx.soft || isProseLike(firstText))
@@ -1537,8 +1776,10 @@ class Extractor {
                 pattern += escRegex(e.raw);
                 segs.push({ type: 'static', text: e.value });
             } else {
-                // 数组元素间用逗号分隔，捕获组排除逗号与右括号
-                pattern += '([^,\\]\\[]+)';
+                // 元素间以逗号分隔；动态段只占位，靠后面的静态串收口。
+                // 末位动态停在 , ] ) 或行尾，避免吞掉数组外内容。
+                const isLast = i === els.length - 1;
+                pattern += isLast ? PH_TRAIL : PH_LAZY;
                 segs.push({ type: 'ph', expr: e.type });
             }
         });
@@ -1552,48 +1793,16 @@ class Extractor {
         }
     }
 
-    // ---- 占位符匹配器：按表达式形态选择 ----
-
-    matcherFor(expr) {
-        if (!expr) return '([^,"\'`]{1,60}?)';
-        if (expr.type === 'Identifier') return '([\\w$][\\w$\\[\\].]*)';
-        if (expr.type === 'MemberExpression') {
-            // 简单成员链 a.b.c → 同标识符匹配器；含调用则保守
-            let ok = true;
-            let n = expr;
-            while (n) {
-                if (n.type === 'MemberExpression') n = n.object;
-                else if (n.type === 'Identifier') { n = null; }
-                else { ok = false; break; }
-            }
-            return ok ? '([\\w$][\\w$\\[\\].]*)' : '([^,"\'`]{1,60}?)';
-        }
-        if (expr.type === 'UnaryExpression' || expr.type === 'UpdateExpression') return '(\\d+)';
-        return '([^,"\'`]{1,60}?)'; // 保守通配
-    }
-
-    // ---- 登记动态候选 + 校验 ----
+    // ---- 登记动态候选（延迟校验：去重后再算 hits/sample） ----
 
     addDynamic(pattern, segments, ctx, span) {
-        let hits = 0;
-        let compileOk = true;
-        try {
-            const re = new RegExp(pattern, 'g');
-            let m;
-            while ((m = re.exec(this.src)) !== null) {
-                hits++;
-                if (m.index === re.lastIndex) re.lastIndex++; // 防空匹配死循环
-                if (hits >= 2000) break;
-            }
-        } catch (e) {
-            compileOk = false;
-        }
         const riskInfo = classifyRisk(segments);
         this.dynamic.push({
             regex: pattern,
             flags: 'g',
-            hits,
-            compileOk,
+            hits: -1, // 未校验；dynList 去重后由 validateDynamicList 填充
+            sample: null,
+            compileOk: true,
             segments,
             risk: riskInfo ? riskInfo.risk : null,
             riskReason: riskInfo ? riskInfo.riskReason : undefined,
@@ -1720,6 +1929,59 @@ function renderRule(rule, comments) {
     return lines;
 }
 
+/**
+ * 渲染 JSON 目录（新格式，与 built-in.js 的 translations 数组同构）。
+ * 每条规则：{ original, chinese, context, ...可选 regex/flags/生命周期字段 }
+ */
+function renderCatalogJson({ existing, active, deprecated, version, bundleVersion }) {
+    return JSON.stringify({
+        version: version || existing.version || '1.0.0',
+        description: existing.description || 'Claude Code 内置汉化规则',
+        updatedAt: todayStr(),
+        source: `Claude Code ${bundleVersion} webview/index.js`,
+        generator: 'scripts/extract-ast.js (@swc/core)',
+        translations: [...active, ...deprecated],
+    }, null, 2) + '\n';
+}
+
+/**
+ * 干净识别结果：不合并任何既有译文，chinese 一律为空。
+ * 静态：{ original, chinese:"", context }
+ * 正则：{ original(=pattern), chinese:"", context, regex, flags, hits, sample(首次命中原原文) }
+ */
+function renderCleanCatalogJson({ staticList, dynList, version, bundlePath }) {
+    const translations = [
+        ...staticList.map((s) => ({
+            original: s.original,
+            chinese: '',
+            context: s.context,
+        })),
+        ...dynList.map((d) => ({
+            original: d.regex,
+            chinese: '',
+            context: d.context,
+            regex: true,
+            flags: d.flags || 'g',
+            hits: d.hits,
+            ...(d.sample != null ? { sample: d.sample } : {}),
+        })),
+    ];
+    return JSON.stringify({
+        version,
+        updatedAt: todayStr(),
+        source: bundlePath,
+        generator: 'scripts/extract-ast.js (@swc/core)',
+        note: '干净识别结果（--clean）：chinese 均为空待填；regex.original 为正则模式，sample 为该模式在源文件中首次命中的原文。已过滤：命令/键名/技术缩写 token、快捷键、纯连接词碎片静态；无强静态锚点的弱正则。',
+        counts: {
+            total: translations.length,
+            static: staticList.length,
+            dynamic: dynList.length,
+            dynamicWithSample: dynList.filter((d) => d.sample != null).length,
+        },
+        translations,
+    }, null, 2) + '\n';
+}
+
 /** 渲染整个 built-in.js（注释是数据的投影） */
 function renderCatalog({ existing, active, deprecated, version, bundleVersion }) {
     const total = active.length + deprecated.length;
@@ -1781,19 +2043,20 @@ function main() {
         bundlePath = found[0].path;
         version = found[0].version;
         console.log(`使用最新已安装版本: ${version}`);
+    } else {
+        // --file 指定时从路径解析版本号（anthropic.claude-code-X.Y.Z-...）
+        const m = String(bundlePath).match(/anthropic\.claude-code-(\d+\.\d+\.\d+)-/i);
+        if (m) version = m[1];
     }
 
     let src = fs.readFileSync(bundlePath, 'utf8');
 
-    // 已汉化检测：改用原版备份
-    const cjk = (src.match(/[一-鿿]/g) || []).length;
-    if (cjk > 1000) {
-        const bak = bundlePath + '.bak';
-        if (fs.existsSync(bak)) {
-            console.log(`⚠ 当前文件已汉化（含 ${cjk} 个中文字符），改用原版备份: ${bak}`);
-            bundlePath = bak;
-            src = fs.readFileSync(bak, 'utf8');
-        }
+    // 已汉化检测：只看文件名——存在 .bak 即视为已汉化，改用原版备份扫描
+    const bak = bundlePath + '.bak';
+    if (fs.existsSync(bak)) {
+        console.log(`⚠ 检测到 .bak 备份（已汉化），改用原版扫描: ${bak}`);
+        bundlePath = bak;
+        src = fs.readFileSync(bak, 'utf8');
     }
     console.log(`目标: ${bundlePath} (${(src.length / 1024 / 1024).toFixed(1)} MB)`);
 
@@ -1842,13 +2105,68 @@ function main() {
         (a.context.startsWith('prop:') ? 0 : 1) - (b.context.startsWith('prop:') ? 0 : 1) || a.value.length - b.value.length
     );
 
-    // 动态候选去重 + 排序（命中数高的在前 = 更可能是真文案）
+    // 动态候选去重 + 延迟校验（字面量锚点窗口，避免 walk 阶段每条全文扫 2.8MB）
     const seenDyn = new Map();
     for (const d of ex.dynamic) {
         const key = d.regex;
-        if (!seenDyn.has(key) || seenDyn.get(key).hits < d.hits) seenDyn.set(key, d);
+        if (!seenDyn.has(key)) seenDyn.set(key, d);
     }
-    const dynList = [...seenDyn.values()].sort((a, b) => b.hits - a.hits);
+    const dynList = [...seenDyn.values()];
+    {
+        const tVal = Date.now();
+        for (const d of dynList) {
+            const r = countRegexHits(src, d.regex, { maxHits: 100, needSample: true });
+            d.hits = r.hits;
+            d.sample = r.sample;
+            d.compileOk = r.compileOk;
+        }
+        dynList.sort((a, b) => b.hits - a.hits);
+        console.log(`动态校验: ${dynList.length} 条（锚点窗口）${Date.now() - tVal}ms`);
+    }
+
+    // ---------- 干净识别模式（--clean）----------
+    // 只输出候选清单：chinese 全空，不读 decisions、不合并 built-in.js、不写 JS。
+    // 短词过滤与弱正则丢弃在此生效（与完整路由的 blacklist/weak-anchor 对齐）。
+    if (args.clean) {
+        if (!args.jsonOut) {
+            console.error('✗ --clean 需要配合 --json-out <path> 指定输出文件');
+            process.exit(1);
+        }
+
+        const dropCounts = { 'blacklist-token': 0, shortcut: 0, marker: 0, 'pure-connective': 0 };
+        const filteredStatic = staticList.filter((s) => {
+            const reason = staticDropReason(s.value);
+            if (reason) {
+                dropCounts[reason] = (dropCounts[reason] || 0) + 1;
+                return false;
+            }
+            return true;
+        });
+        // 无强静态锚点的动态规则（纯连接词锚点）→ 与 weak-anchor 对齐，不进清单
+        // hits:0 → 匹配失败，无 sample 无法翻译，不进清单
+        const filteredDyn = dynList.filter((d) => d.hits > 0 && hasStrongStaticAnchor(d.segments || []));
+        const weakDropped = dynList.filter((d) => !hasStrongStaticAnchor(d.segments || [])).length;
+        const zeroDropped = dynList.filter((d) => d.hits === 0 && hasStrongStaticAnchor(d.segments || [])).length;
+
+        fs.mkdirSync(args.outDir, { recursive: true });
+        const jsonPath = path.resolve(args.jsonOut);
+        fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
+        fs.writeFileSync(jsonPath, renderCleanCatalogJson({
+            staticList: filteredStatic,
+            dynList: filteredDyn,
+            version,
+            bundlePath,
+        }));
+        const droppedStatic = staticList.length - filteredStatic.length;
+        console.log('\n========== 干净识别完成 ==========');
+        console.log(`版本: ${version}`);
+        console.log(`源:   ${bundlePath}`);
+        console.log(`静态候选: ${filteredStatic.length} 条（过滤 ${droppedStatic}: ` +
+            `token ${dropCounts['blacklist-token']} / 快捷键 ${dropCounts.shortcut} / 标记 ${dropCounts.marker} / 连接词 ${dropCounts['pure-connective']}）`);
+        console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
+        console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
+        return;
+    }
 
     // ---------- 决策驱动分桶 ----------
     // 唯一决策来源：translations/decisions.json。
@@ -1880,6 +2198,9 @@ function main() {
             }
             return { verdict: 'translate', decision: dec };
         }
+        // 短词过滤：命令/键名/快捷键/纯连接词碎片（决策可覆盖）
+        const drop = staticDropReason(s.value ?? decodeLiteralRaw(s.original));
+        if (drop) return { verdict: 'ignore', reason: drop };
         if (s.context === 'neutral' && !args.includeNeutral) return { verdict: 'decide' };
         return { verdict: 'translate' }; // 结构化 UI 锚点（或 --include-neutral）：默认可翻译
     };
@@ -2281,7 +2602,23 @@ function main() {
         version: existing.version || '1.0.0',
         bundleVersion: version,
     });
-    fs.writeFileSync(args.catalog, rendered);
+    if (args.writeJs) {
+        fs.writeFileSync(args.catalog, rendered);
+    } else {
+        console.log(`跳过写回 JS 目录（--no-write-js）: ${args.catalog}`);
+    }
+    if (args.jsonOut) {
+        const jsonPath = path.resolve(args.jsonOut);
+        fs.mkdirSync(path.dirname(jsonPath), { recursive: true });
+        fs.writeFileSync(jsonPath, renderCatalogJson({
+            existing,
+            active: merged.active,
+            deprecated: merged.deprecated,
+            version: existing.version || '1.0.0',
+            bundleVersion: version,
+        }));
+        console.log(`JSON 目录: ${path.relative(process.cwd(), jsonPath)}`);
+    }
 
     // ---------- 汇总诊断 ----------
     const zeroHit = dynList.filter((d) => d.hits === 0).length;
@@ -2312,10 +2649,11 @@ function main() {
     if (args.debug) console.log(`调试输出:      ${outPath}`);
     console.log(`\n输出:`);
     console.log(`  ${pendingPath}`);
-    console.log(`  ${args.catalog}`);
+    if (args.writeJs) console.log(`  ${args.catalog}`);
+    if (args.jsonOut) console.log(`  ${path.resolve(args.jsonOut)}`);
 }
 
 if (require.main === module) {
     main();
 }
-module.exports = { Extractor, isTranslatableText, isProseLike };
+module.exports = { Extractor, isTranslatableText, isProseLike, countRegexHits, longestLiteralRun };
