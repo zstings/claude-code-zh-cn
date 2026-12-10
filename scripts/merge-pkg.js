@@ -9,7 +9,9 @@
  *     detail/contents…）→ field=texts（英文原文即 key）
  *
  * 用法：
- *   node scripts/merge-pkg.js --file <path/to/package.json>
+ *   node scripts/merge-pkg.js                  # 默认：识别本机最新版扩展的 package.json 并合并
+ *   node scripts/merge-pkg.js --ver 340        # 识别指定版本（支持 "340" 或 "2.1.340"，有无平台后缀均可）
+ *   node scripts/merge-pkg.js --file <path>    # 指定 package.json 路径
  *   - translations/pkg.json 不存在 → 全新构建（chinese 全空）
  *   - 已存在 → 精准合并（不整文件重写，diff 仅实际变更行）：
  *       译文/skip 原样保留；
@@ -22,6 +24,41 @@
  */
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+
+/** 按版本或最新定位已安装扩展的 package.json（兼容有无平台后缀的目录名） */
+function locatePackageJson(ver) {
+    const extDirs = [
+        path.join(os.homedir(), '.vscode', 'extensions'),
+        path.join(os.homedir(), '.vscode-insiders', 'extensions'),
+    ];
+    const want = ver ? (/^\d+$/.test(ver) ? `2.1.${ver}` : ver) : null;
+    const found = [];
+    for (const dir of extDirs) {
+        if (!fs.existsSync(dir)) continue;
+        for (const name of fs.readdirSync(dir)) {
+            if (!name.toLowerCase().startsWith('anthropic.claude-code-')) continue;
+            const pkgPath = path.join(dir, name, 'package.json');
+            if (!fs.existsSync(pkgPath)) continue;
+            if (want) {
+                if (name === `anthropic.claude-code-${want}` || name.startsWith(`anthropic.claude-code-${want}-`)) {
+                    return { path: pkgPath, version: want };
+                }
+            } else {
+                const m = name.match(/-(\d+\.\d+\.\d+)(?:-|$)/);
+                found.push({ path: pkgPath, version: m ? m[1] : '0.0.0' });
+            }
+        }
+    }
+    if (want) return null;
+    found.sort((a, b) => {
+        const pa = a.version.split('.').map(Number);
+        const pb = b.version.split('.').map(Number);
+        for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pb[i] - pa[i];
+        return 0;
+    });
+    return found[0] || null;
+}
 
 const MASTER_PATH = path.join(__dirname, '..', 'translations', 'pkg.json');
 
@@ -167,18 +204,43 @@ function buildFresh(fresh, sourcePath, version) {
 function main() {
     const argv = process.argv.slice(2);
     let file = null;
+    let ver = null;
     for (let i = 0; i < argv.length; i++) {
         if (argv[i] === '--file') file = argv[++i];
+        else if (argv[i] === '--ver') ver = argv[++i];
     }
-    if (!file) {
-        console.error('用法: node scripts/merge-pkg.js --file <path/to/package.json>');
+    let abs;
+    let version;
+    if (file) {
+        abs = path.resolve(file);
+        const m = abs.match(/anthropic\.claude-code-([\d.]+)/);
+        version = m ? m[1] : 'unknown';
+    } else {
+        const hit = locatePackageJson(ver);
+        if (!hit) {
+            console.error(ver
+                ? `✗ 未找到已安装的 Claude Code ${/^\d+$/.test(ver) ? '2.1.' + ver : ver} 扩展（或其 package.json）`
+                : '✗ 未找到已安装的 Claude Code 扩展（或其 package.json）');
+            process.exit(1);
+        }
+        abs = hit.path;
+        version = hit.version;
+        console.log(`${ver ? '指定版本' : '最新版本'}: ${version} → ${abs}`);
+    }
+    // 已汉化检测：存在 .bak 即视为已汉化，改用原版备份扫描（与 webview 母版同一策略）
+    if (fs.existsSync(abs + '.bak')) {
+        console.log(`⚠ 检测到 .bak 备份（已汉化），改用原版扫描: ${abs}.bak`);
+        abs = abs + '.bak';
+    }
+    const pkg = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    const fresh = extractPkgEntries(pkg);
+
+    // 防呆：提取到的原文大量含中文 → 疑似扫到已汉化文件（.bak 缺失时兜底），中止以免污染母版
+    const cjk = fresh.filter((e) => /[一-鿿]/.test(e.original)).length;
+    if (fresh.length > 0 && cjk > fresh.length * 0.3) {
+        console.error(`✗ 提取结果 ${cjk}/${fresh.length} 条原文含中文——疑似扫描了已汉化的 package.json（应提供 .bak 原版），已中止`);
         process.exit(1);
     }
-    const abs = path.resolve(file);
-    const pkg = JSON.parse(fs.readFileSync(abs, 'utf8'));
-    const m = abs.match(/anthropic\.claude-code-([\d.]+)/);
-    const version = m ? m[1] : 'unknown';
-    const fresh = extractPkgEntries(pkg);
 
     if (!fs.existsSync(MASTER_PATH)) {
         const stats = buildFresh(fresh, abs, version);

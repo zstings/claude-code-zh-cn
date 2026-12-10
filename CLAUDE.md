@@ -19,8 +19,11 @@ pnpm run extract
 # 识别指定版本（"340" 或 "2.1.340" 均可，有无平台后缀均可）
 pnpm run extract -- --ver 340
 
-# 扫描扩展 package.json 并精准合并配置母版（同上生命周期，无正则条目）
-pnpm run merge-pkg -- --file <path>/package.json
+# 扫描最新版扩展的 package.json 并精准合并配置母版（同上生命周期，无正则条目）
+pnpm run merge-pkg
+
+# 指定版本（"340" 或 "2.1.340" 均可）
+pnpm run merge-pkg -- --ver 340
 
 # 套用目录后扫描残留英文（结果安全网）
 pnpm run check
