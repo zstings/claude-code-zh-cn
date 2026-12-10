@@ -64,6 +64,12 @@ assert(catalog.counts && catalog.counts.total === translations.length,
     'counts.total 与条目数一致',
     `counts=${catalog.counts && catalog.counts.total} actual=${translations.length}`);
 
+// regex 译文无二次包裹（引号重复开头 = 手工包裹错误，会产生语法错误）
+const badRegexWrap = translations.filter((r) => r.regex && r.chinese &&
+    (r.chinese.startsWith('""') || r.chinese.startsWith("''") || r.chinese.startsWith('``')));
+assert(badRegexWrap.length === 0, 'regex 译文无二次包裹',
+    badRegexWrap.slice(0, 3).map((r) => r.original.slice(0, 60)).join(' / '));
+
 // —— 配置母版 pkg.json ——
 console.log('配置母版不变量检查（pkg.json）:');
 const pkgPath = path.join(__dirname, '..', 'translations', 'pkg.json');
