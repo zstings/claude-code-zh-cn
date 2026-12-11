@@ -77,6 +77,7 @@ async function activate(context) {
                     { label: '$(history) 重新加载汉化', description: '还原后重新应用（强制）', command: 'claudeCodeZhCn.reloadExtension' },
                     { label: '$(discard) 还原原版', description: '将已汉化的文件还原为原版', command: 'claudeCodeZhCn.restoreOriginal' },
                     { label: '$(gear) 打开配置', description: '打开扩展设置', command: 'claudeCodeZhCn.openConfig' },
+                    { label: '$(window) 重启窗口', description: '重新加载 VS Code 窗口（等同 Developer: Reload Window）', command: 'workbench.action.reloadWindow' },
                 ],
                 { placeHolder: 'Claude Code 汉化' }
             );
