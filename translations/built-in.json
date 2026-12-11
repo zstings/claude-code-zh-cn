@@ -5,9 +5,9 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3217,
+    "total": 3219,
     "static": 2587,
-    "dynamic": 630,
+    "dynamic": 632,
     "dynamicWithSample": 618
   },
   "translations": [
@@ -19595,6 +19595,18 @@
       "flags": "g",
       "hits": 1,
       "sample": "`Choose ${be.name.replaceAll(\"_\",\" \")} to send`"
+    },
+    {
+      "original": ":Txn\\(_\\)",
+      "chinese": ":({\"default\":\"默认\",\"Proactive\":\"主动\",\"Concise\":\"简洁\",\"Explanatory\":\"解释性\",\"Learning\":\"学习\"}[Txn(_)]??Txn(_))",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "kind:\"folder\",row:\\{\\.\\.\\.i,label:yi\\(i\\.label\\)",
+      "chinese": "kind:\"folder\",row:{...i,label:yi(({\"Open auto-memory folder\":\"打开自动记忆文件夹\",\"Open team memory folder\":\"打开团队记忆文件夹\"}[i.label])??i.label)",
+      "regex": true,
+      "flags": "g"
     }
   ]
 }

@@ -9,9 +9,13 @@
  * 机制：
  *   1. 用 translations/built-in.json 母版的全部规则（文本 + 正则，skip 条目跳过）套用原版 bundle
  *   2. SWC 解析翻译后文件，收集残留的英文文案字符串
- *   3. 对照 scanIgnore（${变量} 归一化比对，minifier 改名免疫）与基线
+ *   3. 自动排除三类"非漏翻"（均非人工维护）：
+ *      - skip 条目原文（规则级决定不翻，原因见其 remark；${} 归一化比对）
+ *      - 规则 chinese 自带的英文片段（注入字典的键等——翻译自己带进输出的英文）
+ *      - 可选的 scanIgnore 字段（${} 归一化比对，一般用不到）
+ *   4. 对照基线
  *
- * 基线工作流：首次运行全量列出 → 人工分诊（该翻的翻进目录 / 不该翻的进 scanIgnore）
+ * 基线工作流：首次运行全量列出 → 人工分诊（该翻的翻进目录 / 不该翻的标 skip）
  *   → pnpm run check --update-baseline 存档 → 之后每次只醒目提示"新增"的。
  *
  * 用法：
@@ -156,6 +160,31 @@ function main() {
     delete require.cache[require.resolve(path.resolve(args.catalog))];
     const catalog = require(path.resolve(args.catalog));
     const rules = catalog.translations || [];
+
+    // —— 非漏翻排除集（自动推导，无需人工登记）——
+    // 1) skip 条目原文：规则级"决定不翻"，不算残留（原因在 remark 留档）
+    const skipStatic = new Set();
+    const skipRegexes = [];
+    for (const r of rules) {
+        if (!r.skip || !r.original) continue;
+        if (r.regex) {
+            try { skipRegexes.push(new RegExp(r.original)); } catch { /* 无效正则忽略 */ }
+        } else {
+            skipStatic.add(normalizePlaceholders(r.original.replace(/^["'`]/, '').replace(/["'`]$/, '')));
+        }
+    }
+    // 2) 规则 chinese 自带的带引号英文片段：注入字典的键等——翻译自己带进
+    //    输出的英文，扫描器不应报为漏翻（与注入规则天然同步，不会漏登记）
+    const injectedKeys = new Set();
+    for (const r of rules) {
+        if (r.skip || !r.chinese) continue;
+        for (const m of r.chinese.matchAll(/"([^"\\]+)"|'([^'\\]+)'|`([^`\\]+)`/g)) {
+            const seg = m[1] ?? m[2] ?? m[3];
+            if (seg && /[A-Za-z]/.test(seg) && !/[㐀-鿿]/.test(seg)) {
+                injectedKeys.add(normalizePlaceholders(seg));
+            }
+        }
+    }
     const t0 = Date.now();
     const { content, applied } = applyCatalog(src, rules);
     const appliedMs = Date.now() - t0;
@@ -195,9 +224,23 @@ function main() {
     }
     scan(ast);
 
-    // 3. scanIgnore 过滤（归一化比对）
-    const ignore = new Set((catalog.scanIgnore || []).map(normalizePlaceholders));
-    const filtered = residuals.filter((s) => !ignore.has(normalizePlaceholders(s)));
+    // 3. 过滤：skip 原文 / 注入键 / 可选 scanIgnore（归一化比对）
+    const manualIgnore = new Set((catalog.scanIgnore || []).map(normalizePlaceholders));
+    const exBySkip = [], exByInjected = [], exByManual = [];
+    const filtered = residuals.filter((s) => {
+        const ns = normalizePlaceholders(s);
+        if (skipStatic.has(ns)) { exBySkip.push(s); return false; }
+        if (injectedKeys.has(ns)) { exByInjected.push(s); return false; }
+        if (manualIgnore.has(ns)) { exByManual.push(s); return false; }
+        // regex skip：模式针对源码文本设计，对裸值/带引号/带反引号三种形态试探
+        if (skipRegexes.length &&
+            skipRegexes.some((re) => {
+                try { return re.test(s) || re.test(`"${s}"`) || re.test('`' + s + '`'); }
+                catch { return false; }
+            })) { exBySkip.push(s); return false; }
+        return true;
+    });
+    const exSkip = exBySkip.length, exInjected = exByInjected.length, exManual = exByManual.length;
 
     // 4. 与基线对比：新增的排最前
     const baselinePath = path.join(args.outDir, 'residual-baseline.json');
@@ -225,6 +268,7 @@ function main() {
                 residualCount: filtered.length,
                 newCount: baseline ? newList.length : null,
                 items: filtered,
+                excluded: { skip: exBySkip, injected: exByInjected, scanIgnore: exByManual },
             },
             null,
             2
@@ -239,7 +283,8 @@ function main() {
     console.log(`扫描: Claude Code ${version} · 套用规则 ${applied}/${rules.length} 条 (${appliedMs}ms)`);
     const sentences = filtered.filter((s) => /\s/.test(s.trim())).length;
     console.log(`残留英文文案: ${filtered.length} 条（句子形态 ${sentences} / 单词形态 ${filtered.length - sentences}）`);
-    console.log(`              scanIgnore 过滤前 ${residuals.length} 条`);
+    console.log(`              原始候选 ${residuals.length} 条 · 自动排除 skip ${exSkip} 条 / 注入键 ${exInjected} 条` +
+        (exManual ? ` / scanIgnore ${exManual} 条` : ''));
     if (baseline) {
         console.log(`其中新增:     ${newList.length} 条（相对基线 ${baseline.size} 条）`);
     } else {
