@@ -5,8 +5,8 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3219,
-    "static": 2587,
+    "total": 3220,
+    "static": 2588,
     "dynamic": 632,
     "dynamicWithSample": 618
   },
@@ -19607,6 +19607,11 @@
       "chinese": "kind:\"folder\",row:{...i,label:yi(({\"Open auto-memory folder\":\"打开自动记忆文件夹\",\"Open team memory folder\":\"打开团队记忆文件夹\"}[i.label])??i.label)",
       "regex": true,
       "flags": "g"
+    },
+    {
+      "original": "if(l>0)return`${l}y`;if(s>0)return`${s}mo`;if(i>0)return`${i}d`;if(a>0)return`${a}h`;if(r>0)return`${r}m`;return\"now\"",
+      "chinese": "if(l>0)return`${l}年前`;if(s>0)return`${s}个月前`;if(i>0)return`${i}天前`;if(a>0)return`${a}小时前`;if(r>0)return`${r}分钟前`;return\"刚刚\"",
+      "context": "relative-time"
     }
   ]
 }
