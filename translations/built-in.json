@@ -1,14 +1,14 @@
 {
-  "version": "2.1.341",
-  "updatedAt": "2026-12-10",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.341-win32-x64\\webview\\index.js",
+  "version": "2.1.345",
+  "updatedAt": "2026-12-11",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.345-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3181,
-    "static": 2559,
-    "dynamic": 622,
-    "dynamicWithSample": 610
+    "total": 3217,
+    "static": 2587,
+    "dynamic": 630,
+    "dynamicWithSample": 618
   },
   "translations": [
     {
@@ -6722,7 +6722,9 @@
     {
       "original": "\"Scroll to the end of the message before approving it.\"",
       "chinese": "\"批准前请先滚动到消息末尾。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-11",
+      "removeAt": "2027-01-20"
     },
     {
       "original": "\"The memory dialog reply was not in the expected shape\"",
@@ -12538,7 +12540,9 @@
       "hits": 1,
       "sample": "`${Wee}${K3e}If you believe this capability is essential to complete the user's request, first try a safer method. Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed.`",
       "skip": 1,
-      "remark": "面向模型的能力受限指令，非 UI 文案"
+      "remark": "面向模型的能力受限指令，非 UI 文案",
+      "expireAt": "2026-12-11",
+      "removeAt": "2027-01-20"
     },
     {
       "original": "`signed (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -14540,7 +14544,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`${Math.round(l)}% of context remaining until auto-compact.`"
+      "sample": "`${Math.round(l)}% of context remaining until auto-compact.`",
+      "expireAt": "2026-12-11",
+      "removeAt": "2027-01-20"
     },
     {
       "original": "`Session label: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
@@ -18188,7 +18194,9 @@
     {
       "original": "\"Claude isn\\u2019t using this project\\u2019s memory folder. See Settings on claude.ai, or /memory in a terminal.\"",
       "chinese": "\"Claude 未使用此项目的记忆文件夹。请查看 claude.ai 上的设置，或在终端中使用 /memory。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-11",
+      "removeAt": "2027-01-20"
     },
     {
       "original": "\"If this happens again, turn off \\u201cClaude Code: New Look\\u201d in your user settings, then reload the window.\"",
@@ -18347,7 +18355,9 @@
     {
       "original": "\"That didn\\u2019t go through. Try again.\"",
       "chinese": "\"那条没有发出。请重试。\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-11",
+      "removeAt": "2027-01-20"
     },
     {
       "original": "\"You\\u2019ve hit your monthly spend limit\"",
@@ -19353,6 +19363,238 @@
       "flags": "g",
       "hits": 1,
       "sample": "` Older ${z} are not searched`"
+    },
+    {
+      "original": "\"Open again\"",
+      "chinese": "\"再次打开\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Add details\"",
+      "chinese": "\"添加详情\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"waitingForAdd\"",
+      "chinese": "",
+      "context": "prop:children",
+      "skip": 1,
+      "remark": "Ewn={waitingForAdd:...} 裸键查表，带引号的仅是查找端三元式，替换会破坏映射"
+    },
+    {
+      "original": "\"waitingForUndo\"",
+      "chinese": "",
+      "context": "prop:children",
+      "skip": 1,
+      "remark": "Ewn={waitingForUndo:...} 裸键查表，带引号的仅是查找端三元式，替换会破坏映射"
+    },
+    {
+      "original": "\"No, it was wrong\"",
+      "chinese": "\"不，这条有误\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"waitingForUpdate\"",
+      "chinese": "",
+      "context": "prop:children",
+      "skip": 1,
+      "remark": "Ewn={waitingForUpdate:...} 裸键查表，带引号的仅是查找端三元式，替换会破坏映射"
+    },
+    {
+      "original": "\" until auto-compact\"",
+      "chinese": "\"（自动压缩前）\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"Choose tags to send\"",
+      "chinese": "\"选择要发送的标签\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Was this block right?\"",
+      "chinese": "\"这条内容正确吗？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Waiting on background work\"",
+      "chinese": "\"正在等待后台任务\"",
+      "context": "prop:parked"
+    },
+    {
+      "original": "\"Your organization uses it to track costs.\"",
+      "chinese": "\"你的组织用它来跟踪成本。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Sends your answer and this call\\u2019s IDs to Anthropic to review the block.\"",
+      "chinese": "\"将你的回答和此次调用的 ID 发送给 Anthropic，以审查该内容块。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"A tag your organization requires has no values yet, so this message goes without it.\"",
+      "chinese": "\"你的组织要求的标签尚无可用值，因此此消息将不带该标签发送。\"",
+      "context": "prop:onAnswered"
+    },
+    {
+      "original": "\"Couldn\\u2019t set your organization\\u2019s tags, so this message goes without them. Run /tags to add them to your next message.\"",
+      "chinese": "\"无法设置你组织的标签，因此此消息将不带标签发送。运行 /tags 以为下一条消息添加标签。\"",
+      "context": "prop:onAnswered"
+    },
+    {
+      "original": "\"This project\\u2019s memories moved to a Claude account, so Claude isn\\u2019t using this memory folder. See Settings on claude.ai, or /memory in a terminal.\"",
+      "chinese": "\"此项目的记忆已迁移到 Claude 账户，因此 Claude 不再使用此记忆文件夹。请在 claude.ai 上查看设置，或在终端中运行 /memory。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"User (voice): \"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "MLe 值用于 startsWith 匹配后端英文前缀，替换会破坏语音消息解析"
+    },
+    {
+      "original": "\"Claude (voice): \"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "MLe 值用于 startsWith 匹配后端英文前缀，替换会破坏语音消息解析"
+    },
+    {
+      "original": "\"Enter now says No\"",
+      "chinese": "\"回车键现在表示“不”\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Select Add in your browser to finish.\"",
+      "chinese": "\"在浏览器中选择“添加”以完成。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Select Undo in your browser to finish.\"",
+      "chinese": "\"在浏览器中选择“撤销”以完成。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Select Update in your browser to finish.\"",
+      "chinese": "\"在浏览器中选择“更新”以完成。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"[TALK FROM A VOICE CALL - NOT USER INPUT]\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "Pee 用于 startsWith/slice 解析消息前缀，非展示文案，替换会破坏解析"
+    },
+    {
+      "original": "\"Send /rewind to go back, or start a new session.\"",
+      "chinese": "\"发送 /rewind 回滚，或开始新会话。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Remember: DO NOT write or edit any files yet. This is a read-only exploration and planning phase.\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "Krn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断"
+    },
+    {
+      "original": "`Entered plan mode. You should now focus on exploring the codebase and designing an implementation approach.\n\n`",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "$rn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断"
+    },
+    {
+      "original": "\"IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself done with a different tool, in smaller steps or with a script. You can still ask the user to approve it, and still stop work that they asked you to stop. \"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "CKt/IKt 是对后端英文做 startsWith 匹配剥离的模式，非展示文案"
+    },
+    {
+      "original": "\"Your API key works here only after you approve it. Start the Claude Code CLI (install it if needed) in a terminal where ANTHROPIC_API_KEY is set, and approve the key it shows if that key is yours. If it doesn\\u2019t ask, turn on \\u201cUse custom API key\\u201d in its /config.\"",
+      "chinese": "\"你的 API 密钥只有在你批准后才能在此处使用。请在设置了 ANTHROPIC_API_KEY 的终端中启动 Claude Code CLI（如有需要请先安装），如果显示的密钥属于你，就批准它。如果它没有询问，请在其 /config 中开启“使用自定义 API 密钥”。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"If you believe this capability is essential to complete the user's request, first try a safer method. Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed.\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "TKt/IKt 是对后端英文做 startsWith 匹配剥离的模式，非展示文案"
+    },
+    {
+      "original": "`Marked as (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\. Thanks\\.`",
+      "chinese": "`已标记为 $1。谢谢。`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 2,
+      "sample": "`Marked as ${n}. Thanks.`"
+    },
+    {
+      "original": "`From a voice call, not typed:\n(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`来自语音通话，非输入：\n$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`From a voice call, not typed:\n${a}`"
+    },
+    {
+      "original": "`Scroll to the end of the (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) before approving it\\.`",
+      "chinese": "`批准前滚动到 $1 的末尾。`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Scroll to the end of the ${t.toLowerCase()} before approving it.`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) Then send your message again\\.`",
+      "chinese": "`$1然后再次发送你的消息。`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${vte} Then send your message again.`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) Then select Cancel and send your message again\\. Or sign in below\\.`",
+      "chinese": "`$1然后选择“取消”并重新发送消息，或在下方登录。`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${vte} Then select Cancel and send your message again. Or sign in below.`"
+    },
+    {
+      "original": "`Subscribe to (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) events from the MCP server (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\?`",
+      "chinese": "`订阅 MCP 服务器 $2 的 $1 事件？`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Subscribe to ${JSON.stringify(t)} events from the MCP server ${JSON.stringify(e)}?`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})% of context remaining(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\.`",
+      "chinese": "`上下文剩余 $1%$2。`",
+      "context": "prop:text",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${Math.round(c)}% of context remaining${t?\"\":\" until auto-compact\"}.`"
+    },
+    {
+      "original": "`Choose (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) to send`",
+      "chinese": "`选择要发送的 $1`",
+      "context": "prop:title",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Choose ${be.name.replaceAll(\"_\",\" \")} to send`"
     }
   ]
 }
