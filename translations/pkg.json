@@ -1,7 +1,7 @@
 {
-  "version": "2.1.345",
-  "updatedAt": "2026-12-11",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.345-win32-x64\\package.json",
+  "version": "2.1.346",
+  "updatedAt": "2026-12-12",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\package.json",
   "generator": "scripts/merge-pkg.js",
   "note": "配置翻译母版（contributes 展示字段，无正则条目）：识别不到的标 expireAt（发现日）与 removeAt（expireAt+40 天到期删除），重新识别自动清除；新条目追加末尾；skip:1 运行时跳过。",
   "counts": {

@@ -1,14 +1,14 @@
 {
-  "version": "2.1.345",
-  "updatedAt": "2026-12-11",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.345-win32-x64\\webview\\index.js",
+  "version": "2.1.346",
+  "updatedAt": "2026-12-12",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3220,
-    "static": 2588,
-    "dynamic": 632,
-    "dynamicWithSample": 618
+    "total": 3228,
+    "static": 2592,
+    "dynamic": 636,
+    "dynamicWithSample": 622
   },
   "translations": [
     {
@@ -14555,7 +14555,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "`Session label: ${vt}`"
+      "sample": "`Session label: ${vt}`",
+      "expireAt": "2026-12-12",
+      "removeAt": "2027-01-21"
     },
     {
       "original": "`Showing Claude that (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) is open`",
@@ -19510,7 +19512,9 @@
       "chinese": "",
       "context": "neutral",
       "skip": 1,
-      "remark": "CKt/IKt 是对后端英文做 startsWith 匹配剥离的模式，非展示文案"
+      "remark": "CKt/IKt 是对后端英文做 startsWith 匹配剥离的模式，非展示文案",
+      "expireAt": "2026-12-12",
+      "removeAt": "2027-01-21"
     },
     {
       "original": "\"Your API key works here only after you approve it. Start the Claude Code CLI (install it if needed) in a terminal where ANTHROPIC_API_KEY is set, and approve the key it shows if that key is yours. If it doesn\\u2019t ask, turn on \\u201cUse custom API key\\u201d in its /config.\"",
@@ -19597,8 +19601,8 @@
       "sample": "`Choose ${be.name.replaceAll(\"_\",\" \")} to send`"
     },
     {
-      "original": ":Txn\\(_\\)",
-      "chinese": ":({\"default\":\"默认\",\"Proactive\":\"主动\",\"Concise\":\"简洁\",\"Explanatory\":\"解释性\",\"Learning\":\"学习\"}[Txn(_)]??Txn(_))",
+      "original": "\"Default\":([A-Za-z_$][A-Za-z0-9_$]*)\\(([A-Za-z_$][A-Za-z0-9_$]*)\\)",
+      "chinese": "\"默认\":({\"default\":\"默认\",\"Proactive\":\"主动\",\"Concise\":\"简洁\",\"Explanatory\":\"解释性\",\"Learning\":\"学习\"}[$1($2)]??$1($2))",
       "regex": true,
       "flags": "g"
     },
@@ -19612,6 +19616,66 @@
       "original": "if(l>0)return`${l}y`;if(s>0)return`${s}mo`;if(i>0)return`${i}d`;if(a>0)return`${a}h`;if(r>0)return`${r}m`;return\"now\"",
       "chinese": "if(l>0)return`${l}年前`;if(s>0)return`${s}个月前`;if(i>0)return`${i}天前`;if(a>0)return`${a}小时前`;if(r>0)return`${r}分钟前`;return\"刚刚\"",
       "context": "relative-time"
+    },
+    {
+      "original": "\"Open in browser\"",
+      "chinese": "\"在浏览器中打开\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"I\\u2019m done, continue\"",
+      "chinese": "\"我完成了，继续\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"This site\\u2019s name may imitate another site.\"",
+      "chinese": "\"此站点名称可能仿冒其他站点。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself done with a different tool, in smaller steps or with a script. \"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "aKt/CKt 是对后端英文 split(\"If you believe\") 重建匹配的模式串，非展示文案"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})You can still ask the user to approve it, and still stop work that they asked you to stop\\. `",
+      "chinese": "",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${hKe}You can still ask the user to approve it, and still stop work that they asked you to stop. `",
+      "skip": 1,
+      "remark": "aKt/TKt 匹配组合模板（hKe+此段拼接），非展示文案"
+    },
+    {
+      "original": "`MCP server \\\\u201c(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\\\u201d asks for your input`",
+      "chinese": "`MCP 服务器\\u201c$1\\u201d请求你的输入`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`MCP server \\u201c${o}\\u201d asks for your input`"
+    },
+    {
+      "original": "`MCP server \\\\u201c(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\\\u201d asks you to open a link`",
+      "chinese": "`MCP 服务器\\u201c$1\\u201d请你打开链接`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`MCP server \\u201c${n}\\u201d asks you to open a link`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) \\\\u00b7 Session label: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`$1 \\u00b7 会话标签：$2`",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${h} \\u00b7 Session label: ${t}`"
     }
   ]
 }
