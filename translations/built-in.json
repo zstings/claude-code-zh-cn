@@ -1,14 +1,14 @@
 {
-  "version": "2.1.346",
-  "updatedAt": "2026-12-12",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\webview\\index.js",
+  "version": "2.1.347",
+  "updatedAt": "2026-12-15",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.347-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3228,
-    "static": 2592,
-    "dynamic": 636,
-    "dynamicWithSample": 622
+    "total": 3248,
+    "static": 2609,
+    "dynamic": 639,
+    "dynamicWithSample": 625
   },
   "translations": [
     {
@@ -4715,7 +4715,9 @@
     {
       "original": "\"A hook blocked the prompt\"",
       "chinese": "\"某个钩子阻止了此提示\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"Drop to attach as context\"",
@@ -5065,7 +5067,9 @@
     {
       "original": "\"Older messages are not shown\"",
       "chinese": "\"不显示更早的消息\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"Set how hard the model tries\"",
@@ -5976,7 +5980,9 @@
     {
       "original": "\"Older messages and steps are not shown\"",
       "chinese": "\"不显示更早的消息和步骤\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"Reference a project file with @mention\"",
@@ -7964,7 +7970,9 @@
     {
       "original": "\"\\uD83D\\uDFE1 Nit\"",
       "chinese": "\"🟡 小问题\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "'Agent \"'",
@@ -8221,7 +8229,9 @@
     {
       "original": "\"\\uD83D\\uDD34 Important\"",
       "chinese": "\"🔴 重要\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"Not much yet\"",
@@ -8527,7 +8537,9 @@
     {
       "original": "\"\\uD83D\\uDFE3 Pre-existing\"",
       "chinese": "\"🟣 原有问题\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"Message queued.\"",
@@ -19445,7 +19457,9 @@
     {
       "original": "\"This project\\u2019s memories moved to a Claude account, so Claude isn\\u2019t using this memory folder. See Settings on claude.ai, or /memory in a terminal.\"",
       "chinese": "\"此项目的记忆已迁移到 Claude 账户，因此 Claude 不再使用此记忆文件夹。请在 claude.ai 上查看设置，或在终端中运行 /memory。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-15",
+      "removeAt": "2027-01-24"
     },
     {
       "original": "\"User (voice): \"",
@@ -19604,18 +19618,25 @@
       "original": "\"Default\":([A-Za-z_$][A-Za-z0-9_$]*)\\(([A-Za-z_$][A-Za-z0-9_$]*)\\)",
       "chinese": "\"默认\":({\"default\":\"默认\",\"Proactive\":\"主动\",\"Concise\":\"简洁\",\"Explanatory\":\"解释性\",\"Learning\":\"学习\"}[$1($2)]??$1($2))",
       "regex": true,
-      "flags": "g"
+      "flags": "g",
+      "context": "人工"
     },
     {
-      "original": "kind:\"folder\",row:\\{\\.\\.\\.i,label:yi\\(i\\.label\\)",
-      "chinese": "kind:\"folder\",row:{...i,label:yi(({\"Open auto-memory folder\":\"打开自动记忆文件夹\",\"Open team memory folder\":\"打开团队记忆文件夹\"}[i.label])??i.label)",
+      "original": "kind:\"folder\",row:\\{\\.\\.\\.i,label:([A-Za-z_$][A-Za-z0-9_$]*)\\(i\\.label\\)",
+      "chinese": "kind:\"folder\",row:{...i,label:$1(({\"Open auto-memory folder\":\"打开自动记忆文件夹\",\"Open team memory folder\":\"打开团队记忆文件夹\"}[i.label])??i.label)",
       "regex": true,
-      "flags": "g"
+      "flags": "g",
+      "context": "人工"
     },
     {
       "original": "if(l>0)return`${l}y`;if(s>0)return`${s}mo`;if(i>0)return`${i}d`;if(a>0)return`${a}h`;if(r>0)return`${r}m`;return\"now\"",
       "chinese": "if(l>0)return`${l}年前`;if(s>0)return`${s}个月前`;if(i>0)return`${i}天前`;if(a>0)return`${a}小时前`;if(r>0)return`${r}分钟前`;return\"刚刚\"",
-      "context": "relative-time"
+      "context": "人工"
+    },
+    {
+      "original": "{low:\"Low\",medium:\"Medium\",high:\"High\",xhigh:\"Extra high\",max:\"Max\"}",
+      "chinese": "{low:\"低\",medium:\"中\",high:\"高\",xhigh:\"极高\",max:\"最高\"}",
+      "context": "人工"
     },
     {
       "original": "\"Open in browser\"",
@@ -19676,6 +19697,117 @@
       "flags": "g",
       "hits": 1,
       "sample": "`${h} \\u00b7 Session label: ${t}`"
+    },
+    {
+      "original": "\"Starting\\u2026\"",
+      "chinese": "\"正在启动…\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Delete session\"",
+      "chinese": "\"删除会话\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Show older messages\"",
+      "chinese": "\"显示更早的消息\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Loading older messages\\u2026\"",
+      "chinese": "\"正在加载更早的消息…\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Allowing lets Claude try again.\"",
+      "chinese": "\"允许可让 Claude 重试。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Couldn\\u2019t load older messages. Try again.\"",
+      "chinese": "\"无法加载更早的消息。请重试。\"",
+      "context": "prop:failed"
+    },
+    {
+      "original": "\" won\\u2019t be restored or deleted, because a backup failed.\"",
+      "chinese": "\" 不会恢复或删除，因为备份失败。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"After that, your next message can be slower and cost more.\"",
+      "chinese": "\"之后，你的下一条消息可能更慢且成本更高。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"This folder\\u2019s memories moved to a Claude account, so Claude isn\\u2019t using the local files. See Settings on claude.ai, or /memory in a terminal.\"",
+      "chinese": "\"此文件夹的记忆已迁移到 Claude 账户，因此 Claude 不再使用本地文件。请在 claude.ai 上查看设置，或在终端中运行 /memory。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Reply as you\"",
+      "chinese": "\"以你的身份回复\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Re-run as you\"",
+      "chinese": "\"以你的身份重新运行\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Resolve as you\"",
+      "chinese": "\"以你的身份解决\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Comment as you\"",
+      "chinese": "\"以你的身份评论\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Older messages shown\"",
+      "chinese": "\"已显示更早的消息\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Older messages aren\\u2019t saved in this session\"",
+      "chinese": "\"此会话未保存更早的消息\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Could not load what was added to a session elsewhere\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "console.error 开发日志，非界面文案"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})When you ask, say plainly that auto mode blocked the action and why, and show exactly what it would do and where\\. `",
+      "chinese": "",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${pFe}When you ask, say plainly that auto mode blocked the action and why, and show exactly what it would do and where. `",
+      "skip": 1,
+      "remark": "G9t 匹配组合数组（fFe/pFe 拼接重建提示词），非展示文案"
+    },
+    {
+      "original": "`Claude is requesting permission to (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\.(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`Claude 请求允许$1.$2`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Claude is requesting permission to ${Wse(e)}.${e.isNonBlocking?` ${j3}`:\"\"}`"
+    },
+    {
+      "original": "`A hook blocked (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`某个钩子阻止了 $1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`A hook blocked ${o}`"
     }
   ]
 }
