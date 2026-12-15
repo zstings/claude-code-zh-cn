@@ -16827,35 +16827,43 @@
     },
     {
       "original": "\"Accomplishing\"",
-      "chinese": "\"正在达成任务\""
+      "chinese": "\"正在达成任务\"",
+      "context": "人工"
     },
     {
       "original": "\"Actioning\"",
-      "chinese": "\"正在执行操作\""
+      "chinese": "\"正在执行操作\"",
+      "context": "人工"
     },
     {
       "original": "\"Actualizing\"",
-      "chinese": "\"正在实现想法\""
+      "chinese": "\"正在实现想法\"",
+      "context": "人工"
     },
     {
       "original": "\"Baking\"",
-      "chinese": "\"正在烘焙\""
+      "chinese": "\"正在烘焙\"",
+      "context": "人工"
     },
     {
       "original": "\"Booping\"",
-      "chinese": "\"正在轻戳\""
+      "chinese": "\"正在轻戳\"",
+      "context": "人工"
     },
     {
       "original": "\"Brewing\"",
-      "chinese": "\"正在筹备\""
+      "chinese": "\"正在筹备\"",
+      "context": "人工"
     },
     {
       "original": "\"Calculating\"",
-      "chinese": "\"正在计算\""
+      "chinese": "\"正在计算\"",
+      "context": "人工"
     },
     {
       "original": "\"Cerebrating\"",
-      "chinese": "\"正在全力思考\""
+      "chinese": "\"正在全力思考\"",
+      "context": "人工"
     },
     {
       "original": "\"Channelling\"",
@@ -16865,163 +16873,203 @@
     },
     {
       "original": "\"Churning\"",
-      "chinese": "\"正在高速运转\""
+      "chinese": "\"正在高速运转\"",
+      "context": "人工"
     },
     {
       "original": "\"Clauding\"",
-      "chinese": "\"Claude 思考中\""
+      "chinese": "\"Claude 思考中\"",
+      "context": "人工"
     },
     {
       "original": "\"Coalescing\"",
-      "chinese": "\"正在聚合信息\""
+      "chinese": "\"正在聚合信息\"",
+      "context": "人工"
     },
     {
       "original": "\"Cogitating\"",
-      "chinese": "\"正在沉思\""
+      "chinese": "\"正在沉思\"",
+      "context": "人工"
     },
     {
       "original": "\"Computing\"",
-      "chinese": "\"正在计算\""
+      "chinese": "\"正在计算\"",
+      "context": "人工"
     },
     {
       "original": "\"Combobulating\"",
-      "chinese": "\"正在梳理逻辑\""
+      "chinese": "\"正在梳理逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Considering\"",
-      "chinese": "\"正在权衡\""
+      "chinese": "\"正在权衡\"",
+      "context": "人工"
     },
     {
       "original": "\"Contemplating\"",
-      "chinese": "\"正在深思\""
+      "chinese": "\"正在深思\"",
+      "context": "人工"
     },
     {
       "original": "\"Cooking\"",
-      "chinese": "\"正在烹制\""
+      "chinese": "\"正在烹制\"",
+      "context": "人工"
     },
     {
       "original": "\"Crafting\"",
-      "chinese": "\"正在精雕细琢\""
+      "chinese": "\"正在精雕细琢\"",
+      "context": "人工"
     },
     {
       "original": "\"Creating\"",
-      "chinese": "\"正在创作\""
+      "chinese": "\"正在创作\"",
+      "context": "人工"
     },
     {
       "original": "\"Crunching\"",
-      "chinese": "\"正在啃数据\""
+      "chinese": "\"正在啃数据\"",
+      "context": "人工"
     },
     {
       "original": "\"Deciphering\"",
-      "chinese": "\"正在破译逻辑\""
+      "chinese": "\"正在破译逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Deliberating\"",
-      "chinese": "\"正在深思熟虑\""
+      "chinese": "\"正在深思熟虑\"",
+      "context": "人工"
     },
     {
       "original": "\"Determining\"",
-      "chinese": "\"正在判定\""
+      "chinese": "\"正在判定\"",
+      "context": "人工"
     },
     {
       "original": "\"Discombobulating\"",
-      "chinese": "\"正在搅乱思路\""
+      "chinese": "\"正在搅乱思路\"",
+      "context": "人工"
     },
     {
       "original": "\"Doing\"",
-      "chinese": "\"正在处理\""
+      "chinese": "\"正在处理\"",
+      "context": "人工"
     },
     {
       "original": "\"Effecting\"",
-      "chinese": "\"正在落实\""
+      "chinese": "\"正在落实\"",
+      "context": "人工"
     },
     {
       "original": "\"Elucidating\"",
-      "chinese": "\"正在理清思路\""
+      "chinese": "\"正在理清思路\"",
+      "context": "人工"
     },
     {
       "original": "\"Enchanting\"",
-      "chinese": "\"正在施展魔法\""
+      "chinese": "\"正在施展魔法\"",
+      "context": "人工"
     },
     {
       "original": "\"Envisioning\"",
-      "chinese": "\"正在构想\""
+      "chinese": "\"正在构想\"",
+      "context": "人工"
     },
     {
       "original": "\"Finagling\"",
-      "chinese": "\"正在寻找对策\""
+      "chinese": "\"正在寻找对策\"",
+      "context": "人工"
     },
     {
       "original": "\"Flibbertigibbeting\"",
-      "chinese": "\"正在飞速运转\""
+      "chinese": "\"正在飞速运转\"",
+      "context": "人工"
     },
     {
       "original": "\"Forming\"",
-      "chinese": "\"正在塑造结果\""
+      "chinese": "\"正在塑造结果\"",
+      "context": "人工"
     },
     {
       "original": "\"Frolicking\"",
-      "chinese": "\"正在欢快跳跃\""
+      "chinese": "\"正在欢快跳跃\"",
+      "context": "人工"
     },
     {
       "original": "\"Generating\"",
-      "chinese": "\"正在生成\""
+      "chinese": "\"正在生成\"",
+      "context": "人工"
     },
     {
       "original": "\"Germinating\"",
-      "chinese": "\"正在萌芽\""
+      "chinese": "\"正在萌芽\"",
+      "context": "人工"
     },
     {
       "original": "\"Hatching\"",
-      "chinese": "\"正在孵化\""
+      "chinese": "\"正在孵化\"",
+      "context": "人工"
     },
     {
       "original": "\"Herding\"",
-      "chinese": "\"正在整理思路\""
+      "chinese": "\"正在整理思路\"",
+      "context": "人工"
     },
     {
       "original": "\"Honking\"",
-      "chinese": "\"正在鸣笛\""
+      "chinese": "\"正在鸣笛\"",
+      "context": "人工"
     },
     {
       "original": "\"Ideating\"",
-      "chinese": "\"正在构思\""
+      "chinese": "\"正在构思\"",
+      "context": "人工"
     },
     {
       "original": "\"Imagining\"",
-      "chinese": "\"正在联想\""
+      "chinese": "\"正在联想\"",
+      "context": "人工"
     },
     {
       "original": "\"Incubating\"",
-      "chinese": "\"正在孵化方案\""
+      "chinese": "\"正在孵化方案\"",
+      "context": "人工"
     },
     {
       "original": "\"Inferring\"",
-      "chinese": "\"正在逻辑推理\""
+      "chinese": "\"正在逻辑推理\"",
+      "context": "人工"
     },
     {
       "original": "\"Manifesting\"",
-      "chinese": "\"正在具体化\""
+      "chinese": "\"正在具体化\"",
+      "context": "人工"
     },
     {
       "original": "\"Marinating\"",
-      "chinese": "\"正在腌制入味\""
+      "chinese": "\"正在腌制入味\"",
+      "context": "人工"
     },
     {
       "original": "\"Meandering\"",
-      "chinese": "\"正在漫游探索\""
+      "chinese": "\"正在漫游探索\"",
+      "context": "人工"
     },
     {
       "original": "\"Moseying\"",
-      "chinese": "\"正在悠闲思考\""
+      "chinese": "\"正在悠闲思考\"",
+      "context": "人工"
     },
     {
       "original": "\"Mulling\"",
-      "chinese": "\"正在反复思索\""
+      "chinese": "\"正在反复思索\"",
+      "context": "人工"
     },
     {
       "original": "\"Mustering\"",
-      "chinese": "\"正在集结\""
+      "chinese": "\"正在集结\"",
+      "context": "人工"
     },
     {
       "original": "\"Musing\"",
@@ -17031,15 +17079,18 @@
     },
     {
       "original": "\"Noodling\"",
-      "chinese": "\"正在反复琢磨\""
+      "chinese": "\"正在反复琢磨\"",
+      "context": "人工"
     },
     {
       "original": "\"Percolating\"",
-      "chinese": "\"正在渗透\""
+      "chinese": "\"正在渗透\"",
+      "context": "人工"
     },
     {
       "original": "\"Perusing\"",
-      "chinese": "\"正在研读\""
+      "chinese": "\"正在研读\"",
+      "context": "人工"
     },
     {
       "original": "\"Philosophising\"",
@@ -17049,31 +17100,38 @@
     },
     {
       "original": "\"Pontificating\"",
-      "chinese": "\"正在构建逻辑\""
+      "chinese": "\"正在构建逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Pondering\"",
-      "chinese": "\"正在思忖\""
+      "chinese": "\"正在思忖\"",
+      "context": "人工"
     },
     {
       "original": "\"Processing\"",
-      "chinese": "\"正在处理\""
+      "chinese": "\"正在处理\"",
+      "context": "人工"
     },
     {
       "original": "\"Puttering\"",
-      "chinese": "\"正在细致打理\""
+      "chinese": "\"正在细致打理\"",
+      "context": "人工"
     },
     {
       "original": "\"Puzzling\"",
-      "chinese": "\"正在解开谜团\""
+      "chinese": "\"正在解开谜团\"",
+      "context": "人工"
     },
     {
       "original": "\"Reticulating\"",
-      "chinese": "\"正在网格化\""
+      "chinese": "\"正在网格化\"",
+      "context": "人工"
     },
     {
       "original": "\"Ruminating\"",
-      "chinese": "\"正在反复咀嚼\""
+      "chinese": "\"正在反复咀嚼\"",
+      "context": "人工"
     },
     {
       "original": "\"Scheming\"",
@@ -17083,51 +17141,63 @@
     },
     {
       "original": "\"Schlepping\"",
-      "chinese": "\"正在费力搬运\""
+      "chinese": "\"正在费力搬运\"",
+      "context": "人工"
     },
     {
       "original": "\"Shimmying\"",
-      "chinese": "\"正在灵活调整\""
+      "chinese": "\"正在灵活调整\"",
+      "context": "人工"
     },
     {
       "original": "\"Simmering\"",
-      "chinese": "\"正在慢炖\""
+      "chinese": "\"正在慢炖\"",
+      "context": "人工"
     },
     {
       "original": "\"Smooshing\"",
-      "chinese": "\"正在整合信息\""
+      "chinese": "\"正在整合信息\"",
+      "context": "人工"
     },
     {
       "original": "\"Spelunking\"",
-      "chinese": "\"正在深入探寻\""
+      "chinese": "\"正在深入探寻\"",
+      "context": "人工"
     },
     {
       "original": "\"Spinning\"",
-      "chinese": "\"正在旋转\""
+      "chinese": "\"正在旋转\"",
+      "context": "人工"
     },
     {
       "original": "\"Stewing\"",
-      "chinese": "\"正在苦思冥想\""
+      "chinese": "\"正在苦思冥想\"",
+      "context": "人工"
     },
     {
       "original": "\"Sussing\"",
-      "chinese": "\"正在摸清门路\""
+      "chinese": "\"正在摸清门路\"",
+      "context": "人工"
     },
     {
       "original": "\"Synthesizing\"",
-      "chinese": "\"正在综合汇总\""
+      "chinese": "\"正在综合汇总\"",
+      "context": "人工"
     },
     {
       "original": "\"Tinkering\"",
-      "chinese": "\"正在反复调试\""
+      "chinese": "\"正在反复调试\"",
+      "context": "人工"
     },
     {
       "original": "\"Transmuting\"",
-      "chinese": "\"正在转换逻辑\""
+      "chinese": "\"正在转换逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Unfurling\"",
-      "chinese": "\"思路正在展开\""
+      "chinese": "\"思路正在展开\"",
+      "context": "人工"
     },
     {
       "original": "\"Unravelling\"",
@@ -17137,47 +17207,58 @@
     },
     {
       "original": "\"Vibing\"",
-      "chinese": "\"正在同步灵感\""
+      "chinese": "\"正在同步灵感\"",
+      "context": "人工"
     },
     {
       "original": "\"Wandering\"",
-      "chinese": "\"正在逻辑漫游\""
+      "chinese": "\"正在逻辑漫游\"",
+      "context": "人工"
     },
     {
       "original": "\"Whirring\"",
-      "chinese": "\"大脑飞速运转\""
+      "chinese": "\"大脑飞速运转\"",
+      "context": "人工"
     },
     {
       "original": "\"Wibbling\"",
-      "chinese": "\"正在纠结逻辑\""
+      "chinese": "\"正在纠结逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Working\"",
-      "chinese": "\"正在工作\""
+      "chinese": "\"正在工作\"",
+      "context": "人工"
     },
     {
       "original": "\"Wrangling\"",
-      "chinese": "\"正在处理逻辑\""
+      "chinese": "\"正在处理逻辑\"",
+      "context": "人工"
     },
     {
       "original": "\"Channeling\"",
-      "chinese": "\"正在调动知识\""
+      "chinese": "\"正在调动知识\"",
+      "context": "人工"
     },
     {
       "original": "\"Concocting\"",
-      "chinese": "\"正在构思\""
+      "chinese": "\"正在构思\"",
+      "context": "人工"
     },
     {
       "original": "\"Forging\"",
-      "chinese": "\"正在生成代码\""
+      "chinese": "\"正在生成代码\"",
+      "context": "人工"
     },
     {
       "original": "\"Philosophizing\"",
-      "chinese": "\"正在思辨\""
+      "chinese": "\"正在思辨\"",
+      "context": "人工"
     },
     {
       "original": "\"Unraveling\"",
-      "chinese": "\"正在揭开逻辑\""
+      "chinese": "\"正在揭开逻辑\"",
+      "context": "人工"
     },
     {
       "original": "(,|\\[)\"Context\",",
