@@ -5,9 +5,9 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3248,
+    "total": 3251,
     "static": 2609,
-    "dynamic": 639,
+    "dynamic": 642,
     "dynamicWithSample": 625
   },
   "translations": [
@@ -19808,6 +19808,27 @@
       "flags": "g",
       "hits": 1,
       "sample": "`A hook blocked ${o}`"
+    },
+    {
+      "original": "([A-Za-z_$][A-Za-z0-9_$]*)=\\{cwd:\"Working folder\",\"Peer address\":\"Messaging address\",\"Session kind\":\"Session type\"\\};function ([A-Za-z_$][A-Za-z0-9_$]*)\\(([A-Za-z_$][A-Za-z0-9_$]*)\\)\\{return \\3===void 0\\?\"\":\\1\\[\\3\\]\\?\\?\\3\\}",
+      "chinese": "$1={cwd:\"Working folder\",\"Peer address\":\"Messaging address\",\"Session kind\":\"Session type\"};function $2($3){return $3===void 0?\"\":({\"\\u0056ersion\":\"版本\",\"\\u0053ession name\":\"会话名称\",\"\\u0053ession ID\":\"会话 ID\",\"\\u0041uth token\":\"认证令牌\",\"\\u0041nthropic base URL\":\"Anthropic 基础 URL\",\"\\u004dodel\":\"模型\",\"\\u0053etting sources\":\"设置来源\",\"\\u004danaged settings (remote)\":\"托管设置（远程）\",\"\\u004frganization policy\":\"组织策略\",\"\\u0041uto mode server\":\"自动模式服务器\"}[$1[$3]??$3])??$1[$3]??$3}",
+      "regex": true,
+      "flags": "g",
+      "context": "人工"
+    },
+    {
+      "original": "className:([A-Za-z_$][A-Za-z0-9_$]*)\\.sectionTitle,children:([A-Za-z_$][A-Za-z0-9_$]*)\\.title",
+      "chinese": "className:$1.sectionTitle,children:({\"\\u0053ESSION\":\"会话\",\"\\u0053ession\":\"会话\",\"\\u0045NVIRONMENT\":\"环境\",\"\\u0045nvironment\":\"环境\"}[$2.title])??$2.title",
+      "regex": true,
+      "flags": "g",
+      "context": "人工"
+    },
+    {
+      "original": "\\?d\\(([A-Za-z_$][A-Za-z0-9_$]*),\\{text:([A-Za-z_$][A-Za-z0-9_$]*)\\.value\\}\\):\\2\\.value",
+      "chinese": "?d($1,{text:({\"\\u0045nabled\":\"已启用\",\"\\u0055ser settings\":\"用户设置\",\"\\u0050roject local settings\":\"项目本地设置\",\"\\u0043ommand line arguments\":\"命令行参数\",\"\\u0055ser settings, Project local settings\":\"用户设置、项目本地设置\",\"\\u0055ser settings, Project local settings, Command line arguments\":\"用户设置、项目本地设置、命令行参数\",\"\\u006eot fetched with a custom ANTHROPIC_BASE_URL\":\"未获取——自定义 ANTHROPIC_BASE_URL 时不可用\",\"\\u006eot fetched — not available with a custom ANTHROPIC_BASE_URL\":\"未获取——自定义 ANTHROPIC_BASE_URL 时不可用\"}[$2.value])??$2.value}):({\"\\u0045nabled\":\"已启用\",\"\\u0055ser settings\":\"用户设置\",\"\\u0050roject local settings\":\"项目本地设置\",\"\\u0043ommand line arguments\":\"命令行参数\",\"\\u0055ser settings, Project local settings\":\"用户设置、项目本地设置\",\"\\u0055ser settings, Project local settings, Command line arguments\":\"用户设置、项目本地设置、命令行参数\",\"\\u006eot fetched with a custom ANTHROPIC_BASE_URL\":\"未获取——自定义 ANTHROPIC_BASE_URL 时不可用\",\"\\u006eot fetched — not available with a custom ANTHROPIC_BASE_URL\":\"未获取——自定义 ANTHROPIC_BASE_URL 时不可用\"}[$2.value])??$2.value",
+      "regex": true,
+      "flags": "g",
+      "context": "人工"
     }
   ]
 }

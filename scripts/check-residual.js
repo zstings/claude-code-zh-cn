@@ -83,10 +83,15 @@ function discoverBundles(extDirs) {
 function applyCatalog(src, rules) {
     let content = src;
     let applied = 0;
-    for (const rule of rules) {
-        if (rule.skip) continue; // JSON 母版标记 skip 的条目直接跳过
-        if (!rule.original || !rule.chinese) continue;
-        if (rule.logicUse === 'protocol' || rule.logicUse === 'boundary') continue;
+    const eligible = rules.filter((r) =>
+        !r.skip && r.original && r.chinese &&
+        r.logicUse !== 'protocol' && r.logicUse !== 'boundary');
+    // 与 lib/translator.js 对齐：正则与 replaceAll:false 先于静态规则应用——
+    // 静态规则可能消耗正则规则的锚点（如注入字典依赖的英文原文），顺序不一致会导致
+    // check 验证的产物与真实翻译产物不同
+    const loopRules = eligible.filter((r) => r.regex || r.replaceAll === false);
+    const statics = eligible.filter((r) => !r.regex && r.replaceAll !== false);
+    for (const rule of [...loopRules, ...statics]) {
         try {
             if (rule.regex) {
                 content = content.replace(new RegExp(rule.original, rule.flags || 'g'), rule.chinese);
@@ -162,6 +167,11 @@ function main() {
     const rules = catalog.translations || [];
 
     // —— 非漏翻排除集（自动推导，无需人工登记）——
+    // 源码转义还原：规则里的 \uXXXX 等与 SWC 解析输出同为解码后形态，比对前统一
+    const decodeEscapes = (s) => {
+        if (!s.includes('\\')) return s;
+        try { return JSON.parse('"' + s.replace(/"/g, '\\"') + '"'); } catch { return s; }
+    };
     // 1) skip 条目原文：规则级"决定不翻"，不算残留（原因在 remark 留档）
     const skipStatic = new Set();
     const skipRegexes = [];
@@ -170,7 +180,7 @@ function main() {
         if (r.regex) {
             try { skipRegexes.push(new RegExp(r.original)); } catch { /* 无效正则忽略 */ }
         } else {
-            skipStatic.add(normalizePlaceholders(r.original.replace(/^["'`]/, '').replace(/["'`]$/, '')));
+            skipStatic.add(normalizePlaceholders(decodeEscapes(r.original.replace(/^["'`]/, '').replace(/["'`]$/, ''))));
         }
     }
     // 2) 规则 chinese 自带的带引号英文片段：注入字典的键等——翻译自己带进
@@ -178,8 +188,8 @@ function main() {
     const injectedKeys = new Set();
     for (const r of rules) {
         if (r.skip || !r.chinese) continue;
-        for (const m of r.chinese.matchAll(/"([^"\\]+)"|'([^'\\]+)'|`([^`\\]+)`/g)) {
-            const seg = m[1] ?? m[2] ?? m[3];
+        for (const m of r.chinese.matchAll(/"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g)) {
+            const seg = decodeEscapes(m[1] ?? m[2] ?? m[3]);
             if (seg && /[A-Za-z]/.test(seg) && !/[㐀-鿿]/.test(seg)) {
                 injectedKeys.add(normalizePlaceholders(seg));
             }
