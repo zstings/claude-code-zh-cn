@@ -5,8 +5,8 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3609,
-    "static": 2804,
+    "total": 3703,
+    "static": 2898,
     "dynamic": 805,
     "dynamicWithSample": 700
   },
@@ -22214,6 +22214,484 @@
       "flags": "g",
       "hits": 1,
       "sample": "showNotification(`Couldn\\u2019t turn Ultracode ${e?\"on\""
+    },
+    {
+      "original": "\"plan mode\"",
+      "chinese": "\"计划模式\"",
+      "context": "prop:plan"
+    },
+    {
+      "original": "\"auto mode\"",
+      "chinese": "\"自动模式\"",
+      "context": "prop:auto"
+    },
+    {
+      "original": "\"don't ask\"",
+      "chinese": "\"不询问\"",
+      "context": "prop:dontAsk"
+    },
+    {
+      "original": "\"manual mode\"",
+      "chinese": "\"手动模式\"",
+      "context": "prop:default"
+    },
+    {
+      "original": "\"all projects\"",
+      "chinese": "\"所有项目\"",
+      "context": "prop:userSettings"
+    },
+    {
+      "original": "\"this session\"",
+      "chinese": "\"此会话\"",
+      "context": "prop:session"
+    },
+    {
+      "original": "\"accept edits\"",
+      "chinese": "\"接受编辑\"",
+      "context": "prop:acceptEdits"
+    },
+    {
+      "original": "\"5-hour limit\"",
+      "chinese": "\"5 小时限额\"",
+      "context": "prop:five_hour"
+    },
+    {
+      "original": "\"weekly limit\"",
+      "chinese": "\"每周限额\"",
+      "context": "prop:seven_day"
+    },
+    {
+      "original": "\"for everyone\"",
+      "chinese": "\"适用于所有人\"",
+      "context": "prop:project"
+    },
+    {
+      "original": "\"just for you\"",
+      "chinese": "\"仅为你\"",
+      "context": "prop:local"
+    },
+    {
+      "original": "\"don't ask mode\"",
+      "chinese": "\"不询问模式\"",
+      "context": "prop:dontAsk"
+    },
+    {
+      "original": "\", with changes\"",
+      "chinese": "\"，含更改\"",
+      "context": "prop:changed"
+    },
+    {
+      "original": "\"Failed to load\"",
+      "chinese": "\"加载失败\"",
+      "context": "prop:failed"
+    },
+    {
+      "original": "\"startup options\"",
+      "chinese": "\"启动选项\"",
+      "context": "prop:cliArg"
+    },
+    {
+      "original": "\"accept edits mode\"",
+      "chinese": "\"接受编辑模式\"",
+      "context": "prop:acceptEdits"
+    },
+    {
+      "original": "\"weekly Opus limit\"",
+      "chinese": "\"每周 Opus 限额\"",
+      "context": "prop:seven_day_opus"
+    },
+    {
+      "original": "\"bypass permissions\"",
+      "chinese": "\"绕过权限验证\"",
+      "context": "prop:bypassPermissions"
+    },
+    {
+      "original": "\"usage credit limit\"",
+      "chinese": "\"用量额度上限\"",
+      "context": "prop:overage"
+    },
+    {
+      "original": "\"your user settings\"",
+      "chinese": "\"你的用户设置\"",
+      "context": "prop:user"
+    },
+    {
+      "original": "\"weekly Sonnet limit\"",
+      "chinese": "\"每周 Sonnet 限额\"",
+      "context": "prop:seven_day_sonnet"
+    },
+    {
+      "original": "\"Enabled: has a note\"",
+      "chinese": "\"已启用：含备注\"",
+      "context": "prop:enabled"
+    },
+    {
+      "original": "\"14 refund tests pass\"",
+      "chinese": "\"14 项退款测试通过\"",
+      "context": "prop:result"
+    },
+    {
+      "original": "\"this project (shared)\"",
+      "chinese": "\"此项目（共享）\"",
+      "context": "prop:projectSettings"
+    },
+    {
+      "original": "\"in your user settings\"",
+      "chinese": "\"在你的用户设置中\"",
+      "context": "prop:user"
+    },
+    {
+      "original": "\"this project (just you)\"",
+      "chinese": "\"此项目（仅你）\"",
+      "context": "prop:localSettings"
+    },
+    {
+      "original": "\"   post(charge, key=key)\"",
+      "chinese": "",
+      "context": "prop:code",
+      "skip": 1,
+      "remark": "diff 演示中的代码行，保持英文"
+    },
+    {
+      "original": "\"off by your organization\"",
+      "chinese": "\"已被你的组织关闭\"",
+      "context": "prop:off"
+    },
+    {
+      "original": "\" for _ in range(retries):\"",
+      "chinese": "",
+      "context": "prop:code",
+      "skip": 1,
+      "remark": "diff 演示中的代码行，保持英文"
+    },
+    {
+      "original": "\"bypass and don't ask again\"",
+      "chinese": "\"绕过权限并不再询问\"",
+      "context": "prop:bypassLaunch"
+    },
+    {
+      "original": "\", including hidden characters\"",
+      "chinese": "\"，包含隐藏字符\"",
+      "context": "prop:hidden"
+    },
+    {
+      "original": "\"required by your organization\"",
+      "chinese": "\"你的组织要求\"",
+      "context": "prop:on"
+    },
+    {
+      "original": "\"def refund(charge, retries=3):\"",
+      "chinese": "",
+      "context": "prop:code",
+      "skip": 1,
+      "remark": "diff 演示中的代码行，保持英文"
+    },
+    {
+      "original": "\" key = idempotency_key(charge)\"",
+      "chinese": "",
+      "context": "prop:code",
+      "skip": 1,
+      "remark": "diff 演示中的代码行，保持英文"
+    },
+    {
+      "original": "\"replies to comments on artifacts\"",
+      "chinese": "\"回复制品的评论\"",
+      "context": "prop:undefined"
+    },
+    {
+      "original": "\"Enabled: a server needs attention\"",
+      "chinese": "\"已启用：有服务器需要注意\"",
+      "context": "prop:enabled"
+    },
+    {
+      "original": "\"refund.py, new request on each retry\"",
+      "chinese": "\"refund.py，每次重试发送新请求\"",
+      "context": "prop:shortReason"
+    },
+    {
+      "original": "\", including hidden characters, with changes\"",
+      "chinese": "\"，包含隐藏字符，含更改\"",
+      "context": "prop:both"
+    },
+    {
+      "original": "\"refund.py sends a new request on each retry\"",
+      "chinese": "\"refund.py 每次重试都会发送新请求\"",
+      "context": "prop:reason"
+    },
+    {
+      "original": "\".claude/settings.json, which your team shares\"",
+      "chinese": "\".claude/settings.json（你的团队共享）\"",
+      "context": "prop:project"
+    },
+    {
+      "original": "\"share covers whole sessions, not only subagents\"",
+      "chinese": "\"共享覆盖整个会话，而非仅限子代理\"",
+      "context": "prop:subagent_heavy"
+    },
+    {
+      "original": "\".claude/settings.local.json, which is just yours\"",
+      "chinese": "\".claude/settings.local.json（仅属于你）\"",
+      "context": "prop:local"
+    },
+    {
+      "original": "\"whole sessions with requests in 8 or more separate hours\"",
+      "chinese": "\"在 8 个以上独立小时内有请求的整个会话\"",
+      "context": "prop:cron"
+    },
+    {
+      "original": "\"go to\"",
+      "chinese": "\"前往\"",
+      "context": "prop:verb"
+    },
+    {
+      "original": "\"up to \"",
+      "chinese": "\"多达 \"",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "\"runs on\"",
+      "chinese": "\"运行于\"",
+      "context": "prop:body"
+    },
+    {
+      "original": "\"just now\"",
+      "chinese": "\"刚刚\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"close tab\"",
+      "chinese": "\"关闭标签页\"",
+      "context": "prop:verb"
+    },
+    {
+      "original": "\"any sender\"",
+      "chinese": "\"任意发送者\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"run script\"",
+      "chinese": "\"运行脚本\"",
+      "context": "prop:verb"
+    },
+    {
+      "original": "\"a terminal\"",
+      "chinese": "\"终端\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"errors only\"",
+      "chinese": "\"仅错误\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"open a page\"",
+      "chinese": "\"打开页面\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"this window\"",
+      "chinese": "\"此窗口\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"runs on your\"",
+      "chinese": "\"运行于你的\"",
+      "context": "prop:body"
+    },
+    {
+      "original": "\"upload files\"",
+      "chinese": "\"上传文件\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"read network\"",
+      "chinese": "\"读取网络\"",
+      "context": "prop:verb"
+    },
+    {
+      "original": "\"read console\"",
+      "chinese": "\"读取控制台\"",
+      "context": "prop:verb"
+    },
+    {
+      "original": "\"upload a file\"",
+      "chinese": "\"上传文件\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"user settings\"",
+      "chinese": "\"用户设置\"",
+      "context": "prop:userSettings"
+    },
+    {
+      "original": "\": you denied it\"",
+      "chinese": "\"：你拒绝了它\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"current session\"",
+      "chinese": "\"当前会话\"",
+      "context": "prop:session"
+    },
+    {
+      "original": "\"for this session\"",
+      "chinese": "\"针对此会话\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"a limited tool set\"",
+      "chinese": "\"受限的工具集\"",
+      "context": "prop:toolsNarrowing"
+    },
+    {
+      "original": "\": the session ended\"",
+      "chinese": "\"：会话已结束\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"on \\u00b7 off by default\"",
+      "chinese": "\"on \\u00b7 默认关闭\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"off \\u00b7 on by default\"",
+      "chinese": "\"off \\u00b7 默认开启\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"your system settings\"",
+      "chinese": "\"你的系统设置\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"see the request below\"",
+      "chinese": "\"请见下方请求\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\"its request is queued\"",
+      "chinese": "\"其请求已排队\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\"another editor window\"",
+      "chinese": "\"另一个编辑器窗口\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"(unrecognized address)\"",
+      "chinese": "\"（无法识别的地址）\"",
+      "context": "prop:words"
+    },
+    {
+      "original": "\"read your browser tabs\"",
+      "chinese": "\"读取你的浏览器标签页\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"project local settings\"",
+      "chinese": "\"项目本地设置\"",
+      "context": "prop:localSettings"
+    },
+    {
+      "original": "\"another Claude process\"",
+      "chinese": "\"另一个 Claude 进程\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"an unidentified session\"",
+      "chinese": "\"无法识别的会话\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"shared project settings\"",
+      "chinese": "\"共享项目设置\"",
+      "context": "prop:projectSettings"
+    },
+    {
+      "original": "\"their requests are queued\"",
+      "chinese": "\"它们的请求已排队\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\"settings given at startup\"",
+      "chinese": "\"启动时指定的设置\"",
+      "context": "prop:flagSettings"
+    },
+    {
+      "original": "\"a command's configuration\"",
+      "chinese": "\"命令的配置\"",
+      "context": "prop:command"
+    },
+    {
+      "original": "\"enterprise managed settings\"",
+      "chinese": "\"企业管理设置\"",
+      "context": "prop:policySettings"
+    },
+    {
+      "original": "'\"[nested too deeply to show]\"'",
+      "chinese": "'\"[嵌套过深，无法显示]\"'",
+      "context": "prop:text"
+    },
+    {
+      "original": "\" \\u00b7 an agent it started failed\"",
+      "chinese": "\" \\u00b7 其启动的代理失败了\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\"cloud-session credential guard\"",
+      "chinese": "\"云会话凭据保护\"",
+      "context": "prop:hostCredential"
+    },
+    {
+      "original": "\" \\u00b7 an agent it started was stopped\"",
+      "chinese": "\" \\u00b7 其启动的代理已停止\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\", billed separately from your plan\"",
+      "chinese": "\"，与你的计划分开计费\"",
+      "context": "prop:body"
+    },
+    {
+      "original": "\" \\u00b7 type /tasks to see its transcript\"",
+      "chinese": "\" \\u00b7 输入 /tasks 查看其记录\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\" \\u00b7 an agent it started is still working\"",
+      "chinese": "\" \\u00b7 其启动的代理仍在工作\"",
+      "context": "prop:news"
+    },
+    {
+      "original": "\"create a browser window and read your tabs\"",
+      "chinese": "\"创建浏览器窗口并读取你的标签页\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"any program running as you on this computer\"",
+      "chinese": "\"此计算机上以你身份运行的任何程序\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"claude-vscode is reserved for the extension itself.\"",
+      "chinese": "\"claude-vscode 保留给扩展本身使用。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\": the limits on messages from other sessions stopped it\"",
+      "chinese": "\"：来自其他会话的消息数上限阻止了它\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\": this session no longer accepts messages from other sessions\"",
+      "chinese": "\"：此会话不再接受来自其他会话的消息\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\": it waited too long, or too many messages were held. Ask the sender to send it again\"",
+      "chinese": "\"：等待过久，或保留的消息过多。请让发送方重新发送\"",
+      "context": "prop:text"
     }
   ]
 }

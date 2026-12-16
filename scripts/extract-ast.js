@@ -12,6 +12,9 @@
  *      - 比较（=== / case）、对象 key、成员属性、SVG/图形属性、IPC 消息字段一律排除
  *   1.5 作用域感知的常量引用解析——UI 位置引用的变量会追到它的字符串/对象定义：
  *      - description: oHe / children: titleVar / d(Comp, propsVar) / config.label
+ *      - 计算成员 _b[u] / arr[i]：静态键定位元素，动态键整本字典/整组数组软展开
+ *      - 查表 helper 链 du(AN(x))：被追踪 helper 的调用型实参以显示上下文续走，
+ *        追踪 ctx 带 copyGate（多词或像人话即文案，防小写短语被首字母大写门误杀）
  *      - 系统提示词、tool result 不是 UI 锚点，因此不会被常量解析升级
  *   2. 动态字符串自动生成正则规则（本项目此前完全依赖人工归纳）：
  *      - 模板字面量 `Run ${x} in terminal`  → `Run ([\w$…]+) in terminal`
@@ -1244,7 +1247,9 @@ class Extractor {
             if (!defs || defs.length !== 1) return null;
             return this.resolveValueNode(defs[0], depth + 1);
         }
-        if (expr.type === 'MemberExpression' && !expr.computed) {
+        // SWC 的计算成员没有 computed:true 标志——属性包在 Computed 节点里
+        const isComputed = !!(expr.computed || (expr.property && expr.property.type === 'Computed'));
+        if (expr.type === 'MemberExpression' && !isComputed) {
             const obj = this.resolveValueNode(expr.object, depth + 1);
             if (!obj || obj.type !== 'ObjectExpression') return null;
             const key = expr.property && (expr.property.value ?? expr.property.name);
@@ -1252,6 +1257,36 @@ class Extractor {
                 if (p.type !== 'KeyValueProperty') continue;
                 const k = p.key && (p.key.value ?? p.key.name);
                 if (k === key) return this.resolveValueNode(p.value, depth + 1);
+            }
+            return null;
+        }
+        // 计算成员：_b[u] / arr[i] —— 第三类（字典/数组标签）的显示引用形态。
+        // 能静态定位（数字下标 / 字符串键常量）→ 精确到元素，调用方按原上下文走；
+        // 动态键 → 整本字典/整组数组返回，调用方以软显示展开
+        // （isProseLike + isSoftText 双门挡住混在其中的代码值）。
+        if (expr.type === 'MemberExpression' && isComputed) {
+            const obj = this.resolveValueNode(expr.object, depth + 1);
+            if (!obj) return null;
+            const propNode = expr.property.type === 'Computed' ? expr.property.expression : expr.property;
+            const keyNode = this.resolveValueNode(propNode, depth + 1);
+            if (obj.type === 'ArrayExpression') {
+                if (keyNode && keyNode.type === 'NumericLiteral') {
+                    const el = (obj.elements || [])[keyNode.value];
+                    if (el) return this.resolveValueNode(el.expression ?? el, depth + 1);
+                    return null;
+                }
+                return obj;
+            }
+            if (obj.type === 'ObjectExpression') {
+                if (keyNode && keyNode.type === 'StringLiteral') {
+                    for (const p of obj.properties || []) {
+                        if (p.type !== 'KeyValueProperty') continue;
+                        const k = p.key && (p.key.value ?? p.key.name);
+                        if (k === keyNode.value) return this.resolveValueNode(p.value, depth + 1);
+                    }
+                    return null; // 键确定但字典无此项
+                }
+                return obj;
             }
             return null;
         }
@@ -1268,7 +1303,9 @@ class Extractor {
     /** 解析目标是对象/数组时，按 UI 容器展开（配置对象里的兄弟字段也应视为文案来源） */
     containerCtx(target, ctx) {
         if (target && (target.type === 'ObjectExpression' || target.type === 'ArrayExpression')) {
-            return { display: true, prop: ctx.prop, uiContainer: true, soft: true };
+            // copyGate：已解析容器的值多为小写开头短语（"this project (just you)"），
+            // proseLike 的首字母大写门会误杀——改用「多词或像人话」判定（见 textContext）
+            return { display: true, prop: ctx.prop, uiContainer: true, soft: true, copyGate: true };
         }
         return ctx;
     }
@@ -1489,11 +1526,11 @@ class Extractor {
                 } else if (SOFT_UI_KEYS.has(keyName)) {
                     // 配置对象/组件自定义 props 的文案 key：对象常经参数流动，
                     // 静态追不到引用，按 soft 语义升级（内容由 isProseLike 把关）
-                    childCtx = { display: true, prop: keyName, soft: true, uiContainer: true };
+                    childCtx = { display: true, prop: keyName, soft: true, uiContainer: true, copyGate: !!ctx.copyGate };
                 } else if (ctx.uiContainer) {
                     // UI 容器里的非标准 key（组件自定义 props / 配置对象字段）：
                     // 保守地按“像人话”判定，避免把 variant:"primary" 这类枚举当成文案
-                    childCtx = { display: true, prop: keyName, uiContainer: true, soft: true };
+                    childCtx = { display: true, prop: keyName, uiContainer: true, soft: true, copyGate: !!ctx.copyGate };
                 } else {
                     childCtx = ctx.display ? { display: false, prop: ctx.prop } : ctx;
                 }
@@ -1598,8 +1635,23 @@ class Extractor {
                 if (this.handleComponentCall(node)) return;
                 // 显示位置调用的 helper：它的 return 文案也属于 UI。
                 // 但 return 常是语句片段（"now"/"done"），用 soft 语义避免拆句碎片与代码值。
+                // copyGate：helper 常是查表包装（AN(e){return qfn[e]??e}），返回的
+                // 小写短语（"project local settings"）会被 proseLike 首字母大写门误杀——
+                // copyGate 改判「多词或像人话」，代码型单 token 仍被挡。
                 if (ctx.display) {
-                    this.traceFunctionReturns(this.resolveCalleeFunction(node.callee), { ...ctx, soft: true });
+                    const traceFn = this.resolveCalleeFunction(node.callee);
+                    this.traceFunctionReturns(traceFn, { ...ctx, soft: true, copyGate: true });
+                    // 被追踪 helper 的“调用型”实参是显示管线的一环（du(AN(x)) 里内层的
+                    // AN(x) 是查表 helper，不继续走就断链）：以显示+copyGate 继续；
+                    // 字面量实参保持既有语义（作为代码值处理，防 helper 收 code 参数被误翻）
+                    if (traceFn) {
+                        for (const a of node.arguments || []) {
+                            const ex = a.expression ?? a;
+                            if (ex && ex.type === 'CallExpression') {
+                                this.walk(ex, node, { ...ctx, copyGate: true });
+                            }
+                        }
+                    }
                 }
                 // 显示上下文不向普通函数调用参数继承：children 里的 icon("CaretRight")、
                 // replace("Auth","auth") 等参数是代码值。但 UI 调用参数链内部（uiCall）例外。
@@ -1966,6 +2018,15 @@ class Extractor {
     /** 字符串在给定上下文中的显示角色（null = 不是文案） */
     textContext(value, ctx) {
         if (ctx.display) {
+            if (ctx.copyGate) {
+                // 已解析容器（copyGate）：值多为小写开头的自然短语（"this project (just you)"），
+                // 首字母大写门会整体误杀——改判「多词 或 像人话」；
+                // 代码型单 token（save-form / utf8 / true）两门都过不了，仍被挡
+                const v = String(value).trim();
+                const copyish = /\s/.test(v) || isProseLike(value);
+                return (isTranslatableText(value) && !isSystemPromptText(value) &&
+                    isSoftText(value) && copyish) ? `prop:${ctx.prop}` : null;
+            }
             if (ctx.soft) return (isProseLike(value) && isSoftText(value)) ? `prop:${ctx.prop}` : null;
             return (isTranslatableText(value) && !isSystemPromptText(value)) ? `prop:${ctx.prop}` : null;
         }
