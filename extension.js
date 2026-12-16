@@ -78,6 +78,7 @@ async function activate(context) {
                     { label: '$(discard) 还原原版', description: '将已汉化的文件还原为原版', command: 'claudeCodeZhCn.restoreOriginal' },
                     { label: '$(gear) 打开配置', description: '打开扩展设置', command: 'claudeCodeZhCn.openConfig' },
                     { label: '$(window) 重启窗口', description: '重新加载 VS Code 窗口（等同 Developer: Reload Window）', command: 'workbench.action.reloadWindow' },
+                    { label: '$(refresh) 重载页面', description: '重载所有 Webview（含 Claude Code），立即用上新汉化，无需重启窗口', command: 'workbench.action.webview.reloadWebviewAction' },
                 ],
                 { placeHolder: 'Claude Code 汉化' }
             );
@@ -154,10 +155,12 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
     // 通知用户（进度已结束）
     if (result && config.get('showNotifications') && !silent) {
         const choice = await vscode.window.showInformationMessage(
-            '汉化应用成功！需要重新打开新的聊天窗口或者重新加载窗口以生效。',
-            '立即重新加载', '稍后'
+            '汉化应用成功！需要重新打开新的聊天窗口、重载页面或者重新加载窗口以生效。',
+            '重载页面', '立即重新加载', '稍后'
         );
-        if (choice === '立即重新加载') {
+        if (choice === '重载页面') {
+            vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
+        } else if (choice === '立即重新加载') {
             vscode.commands.executeCommand('workbench.action.reloadWindow');
         }
     }
@@ -288,10 +291,12 @@ async function restoreOriginal(locator, backup, config) {
         // 通知用户
         if (config.get('showNotifications')) {
             const choice = await vscode.window.showInformationMessage(
-                '已还原到原版！需要重新打开新的聊天窗口或者重新加载窗口以生效。',
-                '立即重新加载', '稍后'
+                '已还原到原版！需要重新打开新的聊天窗口、重载页面或者重新加载窗口以生效。',
+                '重载页面', '立即重新加载', '稍后'
             );
-            if (choice === '立即重新加载') {
+            if (choice === '重载页面') {
+                vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
+            } else if (choice === '立即重新加载') {
                 vscode.commands.executeCommand('workbench.action.reloadWindow');
             }
         }
