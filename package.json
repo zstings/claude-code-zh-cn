@@ -160,6 +160,7 @@
     "extract": "node scripts/extract-ast.js",
     "check": "node scripts/check-residual.js",
     "test": "node test/ipc-protection.test.js && node test/catalog-invariant.test.js",
+    "verify": "node scripts/verify-translation.js",
     "lint": "eslint .",
     "build": "pnpm vsce package --no-dependencies",
     "merge-pkg": "node scripts/merge-pkg.js"

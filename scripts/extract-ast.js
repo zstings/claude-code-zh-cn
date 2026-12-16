@@ -21,6 +21,10 @@
  *   3. 输出：
  *      - 全部候选（含中性兜底，可能含系统提示词/tool result）→ 并入 built-in.json 母版，
  *        由人工翻译，或打 skip:1 + remark（运行时跳过）
+ *      - 显示位短词（无空格单 token）不以裸词入库：向上下文拉取锚点
+ *        （UI 属性对 / 元素标签 / UI 调用名），入库前校验锚点全部命中均落在
+ *        显示位——校验不过则丢弃进分诊清单。杜绝裸词全局替换误伤同形的
+ *        常量/比较/Set 代码位（如工具名 "Read"）。
  *
  * 已知实现细节：
  *   - SWC span 是 1-based 的 UTF-8 字节偏移，脚本内做了字节→字符映射
@@ -482,6 +486,230 @@ function isSoftText(text) {
     return !text.includes('\n') && !/^[\[#]/.test(s);
 }
 
+/**
+ * 短词：trim 后不含任何空白的单 token（"Read"、"Agent:"、"Read "）。
+ * 这类词在源码里常同时出现在显示位与代码位（工具名常量/比较/Set），
+ * 裸词全局替换会误伤代码位，显示位入库必须拉上下文锚定。
+ */
+function isShortWord(value) {
+    if (typeof value !== 'string') return false;
+    const t = value.trim();
+    return t.length > 0 && !/\s/.test(t);
+}
+
+/** 整条原文是否就是一个引号字符串（裸词，含长句） */
+const SINGLE_QUOTED = /^(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')$/;
+
+/** 取原文尾部的引号字符串（锚点 = 前缀 + 尾词）；无则 null */
+function trailingQuoted(original) {
+    const m = /(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')$/.exec(original);
+    return m ? m[0] : null;
+}
+
+/**
+ * 译文继承：新条目（前缀变了但尾词相同）从同尾词的旧条目继承译文。
+ * 旧条目按「前缀 verbatim + 尾词译文」结构可安全拆出尾词译文；
+ * 结构对不上或旧条目是正则则返回 null 不硬套。
+ * 典型场景：版本改版后锚点前缀（压缩变量）变了，译文不丢、只换前缀。
+ */
+function inheritChineseByTail(newOriginal, candidates) {
+    const tail = trailingQuoted(newOriginal);
+    if (!tail) return null;
+    for (const old of candidates) {
+        if (!old || old.regex || !old.chinese || old.original === newOriginal) continue;
+        if (trailingQuoted(old.original) !== tail) continue;
+        const oldPrefix = old.original.slice(0, old.original.length - tail.length);
+        if (oldPrefix && !old.chinese.startsWith(oldPrefix)) continue;
+        const tailZh = oldPrefix ? old.chinese.slice(oldPrefix.length) : old.chinese;
+        const newPrefix = newOriginal.slice(0, newOriginal.length - tail.length);
+        return newPrefix + tailZh;
+    }
+    return null;
+}
+
+function regexEscape(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// 源码级短标识符白名单（不视为压缩产物；偏向多留=字面量，宁可保留字面脆弱也不过度通配）
+const STABLE_IDENTS = new Set([
+    'alt', 'div', 'role', 'span', 'code', 'pre', 'key', 'ref', 'id', 'for', 'tag',
+    'arg', 'len', 'get', 'set', 'map', 'max', 'min', 'url', 'api', 'css', 'dom',
+    'img', 'src', 'val', 'err', 'msg', 'tmp', 'res', 'req', 'num', 'str', 'obj',
+    'arr', 'idx', 'log', 'row', 'col', 'min', 'max', 'pad', 'tab', 'box', 'btn',
+    'utc', 'iso', 'now', 'day', 'week', 'size', 'type', 'name', 'data', 'prop',
+    'item', 'list', 'node', 'text', 'from', 'with', 'this', 'self', 'next', 'prev',
+]);
+const JS_KEYWORDS = new Set([
+    'return', 'typeof', 'void', 'true', 'false', 'this', 'new', 'delete', 'instanceof',
+    'in', 'of', 'if', 'else', 'for', 'while', 'switch', 'case', 'default', 'break',
+    'continue', 'function', 'var', 'let', 'const', 'class', 'extends', 'super', 'try',
+    'catch', 'finally', 'throw', 'yield', 'await', 'async', 'static', 'do', 'with',
+    'debugger', 'null', 'undefined', 'NaN', 'Infinity',
+]);
+
+/**
+ * 是否为压缩产物标识符（→ 正则捕获组）：
+ * 下划线/美元开头、单字符、或 ≤3 字符且不在白名单/关键字里。
+ * 偏向保守：拿不准的按字面量处理（保持现状脆弱度，不引入过度通配）。
+ */
+function looksMinifiedIdent(name) {
+    if (STABLE_IDENTS.has(name) || JS_KEYWORDS.has(name)) return false;
+    if (/^[_$]/.test(name)) return true;
+    if (name.length === 1) return true;
+    if (name.length <= 3 && /^[A-Za-z][A-Za-z0-9]*$/.test(name)) return true;
+    return false;
+}
+
+/**
+ * 把锚点前缀编译为「压缩变量 → 捕获组」的正则片段，同时生成中文前缀
+ * （压缩变量位置换成 $N 引用）。状态机：code / 字符串 / 模板（${} 递归回 code）。
+ * 返回 { pattern, zhPrefix, groupCount }。
+ */
+function buildAnchorPattern(prefix) {
+    let out = '';
+    let zh = '';
+    const groups = [];
+    const segs = []; // 与动态候选一致的 segments（弱锚点过滤/语序分级复用）
+    const staticPush = (txt) => {
+        if (!txt) return;
+        const last = segs[segs.length - 1];
+        if (last && last.type === 'static') last.text += txt;
+        else segs.push({ type: 'static', text: txt });
+    };
+    let i = 0;
+    const n = prefix.length;
+    let mode = 'code';   // 'code' | 'tpl'
+    let inTplCode = false; // 当前 code 是否处于 ${} 内
+    let brace = 0;
+    let seg = 0;         // 当前字面段起点（待 esc 写出）
+    const flush = (upTo) => {
+        if (upTo > seg) {
+            const txt = prefix.slice(seg, upTo);
+            out += regexEscape(txt);
+            zh += txt;
+            staticPush(txt);
+        }
+    };
+    while (i < n) {
+        const ch = prefix[i];
+        if (mode === 'code') {
+            if (ch === '"' || ch === "'") {
+                flush(i);
+                let j = i + 1;
+                while (j < n) {
+                    if (prefix[j] === '\\') { j += 2; continue; }
+                    if (prefix[j] === ch) break;
+                    j++;
+                }
+                const lit = prefix.slice(i, Math.min(j + 1, n));
+                out += regexEscape(lit);
+                zh += lit;
+                staticPush(lit);
+                i = j + 1; seg = i;
+                continue;
+            }
+            if (ch === '`') {
+                flush(i);
+                out += regexEscape('`');
+                zh += '`';
+                staticPush('`');
+                mode = 'tpl'; i++; seg = i;
+                continue;
+            }
+            if (/[A-Za-z_$]/.test(ch)) {
+                const m = /^[A-Za-z_$][\w$]*/.exec(prefix.slice(i));
+                const ident = m[0];
+                if (looksMinifiedIdent(ident)) {
+                    flush(i);
+                    groups.push(ident);
+                    out += '([A-Za-z_$][\\w$]*)';
+                    zh += '$' + groups.length;
+                    segs.push({ type: 'ph', expr: 'Identifier' });
+                    i += ident.length; seg = i;
+                    continue;
+                }
+                i += ident.length; // 稳定标识符留在字面段里
+                continue;
+            }
+            if (inTplCode && ch === '{') { brace++; i++; continue; }
+            if (inTplCode && ch === '}') {
+                if (brace === 0) {
+                    flush(i);
+                    out += regexEscape('}');
+                    zh += '}';
+                    staticPush('}');
+                    i++; seg = i;
+                    mode = 'tpl'; inTplCode = false;
+                    continue;
+                }
+                brace--; i++; continue;
+            }
+            i++; // 其余代码字符（运算符/数字/括号）留在字面段
+            continue;
+        }
+        // mode === 'tpl'（模板静态段）
+        if (ch === '\\') { i += 2; continue; }
+        if (ch === '`') {
+            flush(i);
+            out += regexEscape('`');
+            zh += '`';
+            staticPush('`');
+            i++; seg = i;
+            mode = 'code'; inTplCode = false;
+            continue;
+        }
+        if (ch === '$' && prefix[i + 1] === '{') {
+            flush(i);
+            out += regexEscape('${');
+            zh += '${';
+            staticPush('${');
+            i += 2; seg = i;
+            mode = 'code'; inTplCode = true; brace = 0;
+            continue;
+        }
+        i++;
+    }
+    flush(n);
+    return { pattern: out, zhPrefix: zh, groupCount: groups.length, segments: segs };
+}
+
+/**
+ * 锚点 → 捕获组正则（前缀含压缩变量时）。
+ * 校验：编译通过、命中 >0、每个命中的尾词位置都是显示位。
+ * chinese 需以原前缀开头才能重建（前缀 verbatim + 尾词译文）；对不上则置空重翻。
+ * ctx: { src, byteStart, displaySpans, litByStart }
+ */
+function convertAnchorToRegex(original, chinese, ctx) {
+    const tail = trailingQuoted(original);
+    if (!tail || original.length <= tail.length) return null;
+    const prefix = original.slice(0, original.length - tail.length);
+    const built = buildAnchorPattern(prefix);
+    if (built.groupCount === 0) return null; // 前缀无压缩变量，字面锚已是最稳形态
+    const pattern = built.pattern + regexEscape(tail);
+    let re;
+    try { re = new RegExp(pattern, 'g'); } catch { return null; }
+    let hits = 0, sample = null, ok = true;
+    let m;
+    while ((m = re.exec(ctx.src)) !== null) {
+        hits++;
+        if (hits === 1) sample = m[0].length > 300 ? m[0].slice(0, 300) : m[0];
+        const tailStart = m.index + m[0].length - tail.length;
+        if (tailStart < 0) { ok = false; break; }
+        const b = ctx.byteStart[tailStart] + 1; // SWC 1-based 字节
+        const node = ctx.litByStart && ctx.litByStart.get(b);
+        if (!node || node.raw !== tail || !ctx.displaySpans.has(b)) { ok = false; break; }
+        if (hits > 100) { ok = false; break; } // 命中过多 = 通配过宽
+        if (m[0].length === 0) re.lastIndex++;
+    }
+    if (!ok || hits === 0) return null;
+    let zh = '';
+    if (chinese) {
+        zh = chinese.startsWith(prefix) ? built.zhPrefix + chinese.slice(prefix.length) : '';
+    }
+    return { pattern, chinese: zh, hits, sample, segments: built.segments };
+}
+
 /** 规则原文（含引号/转义）→ 纯文本，用于查找与人工阅读 */
 function decodeLiteralRaw(raw) {
     if (typeof raw !== 'string') return raw;
@@ -584,8 +812,14 @@ function collectStringLiteralNodes(ast) {
     (function walk(node) {
         if (!node || typeof node !== 'object') return;
         if (!node.type) {
-            if (node.expression) walk(node.expression);
-            if (node.arguments) walk(node.arguments);
+            // 包装对象（ClassMethod.function 等）必须下钻全部子键，
+            // 否则全量叶子对账对类方法体失明
+            for (const k of Object.keys(node)) {
+                if (k === 'span' || k === 'loc') continue;
+                const v = node[k];
+                if (Array.isArray(v)) v.forEach(walk);
+                else if (v && typeof v === 'object') walk(v);
+            }
             return;
         }
         if (node.type === 'StringLiteral') out.push(node);
@@ -665,6 +899,11 @@ class Extractor {
         this.elementCalls = 0; // 识别出的元素构造调用数（渲染树重建规模）
         this.constantRefs = 0; // 显示位置通过常量引用解析命中的次数
         this.markCode = (n) => this.codeNodes.add(n);
+        // 短词锚定：祖先栈（walk 维护）、显示位字节集合、分诊丢弃清单
+        this.ancestorStack = [];
+        this.displaySpans = new Set(); // prop: 上下文 StringLiteral 的 span.start（1-based 字节）
+        this.shortDrops = []; // { value, context, span } 无安全形态被丢弃的显示位短词
+        this._litByStart = null; // span.start → StringLiteral（校验期一次性构建）
     }
 
     // ---------- 作用域构建（常量引用解析的基础） ----------
@@ -756,8 +995,14 @@ class Extractor {
         const visit = (n, currentFn) => {
             if (!n || typeof n !== 'object') return;
             if (!n.type) {
-                if (n.expression) visit(n.expression, currentFn);
-                if (n.arguments) visit(n.arguments, currentFn);
+                // 包装对象（ClassMethod.function 等）必须下钻全部子键，
+                // 否则类方法里的 return 元素调用永远发现不了
+                for (const k of Object.keys(n)) {
+                    if (k === 'span' || k === 'loc') continue;
+                    const v = n[k];
+                    if (Array.isArray(v)) for (const x of v) visit(x, currentFn);
+                    else if (v && typeof v === 'object') visit(v, currentFn);
+                }
                 return;
             }
             if (isFn(n)) {
@@ -1179,10 +1424,20 @@ class Extractor {
      */
     walk(node, parent, ctx) {
         if (!node || typeof node !== 'object') return;
-        // SWC 的包装对象（ExprOrSpread 等，如 new Map([[...]]) 的实参）没有 type：
-        // 必须穿透到实际表达式，否则 new表达式/数组字面量里的文案整体丢失
+        // SWC 的包装对象没有 type：ExprOrSpread（new Map([[...]]) 的实参）、
+        // ClassMethod.function（类方法的 body/params）等——必须下钻全部子键。
+        // 只认 expression 会让整个类方法体成为提取盲区（三元标签、状态字典、
+        // 通知文案等全部静默消失）。
         if (!node.type) {
-            if (node.expression) this.walk(node.expression, parent, ctx);
+            for (const k of Object.keys(node)) {
+                if (k === 'span' || k === 'loc') continue;
+                const v = node[k];
+                if (Array.isArray(v)) {
+                    for (const item of v) this.walk(item, parent, ctx);
+                } else if (v && typeof v === 'object') {
+                    this.walk(v, parent, ctx);
+                }
+            }
             return;
         }
         if (node.type === 'StringLiteral') this.visited.add(node);
@@ -1192,6 +1447,17 @@ class Extractor {
             return;
         }
 
+        // 短词锚定需要父链定位上下文：祖先栈由这里维护，finally 保证配对
+        this.ancestorStack.push(node);
+        try {
+            this._walkNode(node, parent, ctx);
+        } finally {
+            this.ancestorStack.pop();
+        }
+    }
+
+    /** 实际遍历体（祖先栈由 walk 维护，供短词锚定拉取上下文） */
+    _walkNode(node, parent, ctx) {
         switch (node.type) {
             case 'KeyValueProperty': {
                 // key 位置是代码；只有 key 本身是 UI 属性时才进入显示上下文
@@ -1445,6 +1711,13 @@ class Extractor {
         this.visited.add(node);
         const context = this.textContext(node.value, ctx);
         if (!context) return;
+        if (context.startsWith('prop:')) {
+            this.displaySpans.add(node.span.start);
+        } else if (isShortWord(node.value)) {
+            // 中性位短词不裸入库（设计约定）：显示位升级后走锚定路径；
+            // 永远升不到显示位 = 不是界面文案（多为模式串/检测串）
+            return;
+        }
 
         if (this.captured.has(node)) {
             // 已收录：若本次是显示上下文、原为 neutral，就地升级。
@@ -1454,6 +1727,13 @@ class Extractor {
                 for (const s of this.static) {
                     if (s.span && s.span[0] === start && s.context === 'neutral') {
                         s.context = context;
+                        // 中性首见 → 显示位升级的短词：补登记裁决元数据（裸词/逃逸/结构候选），
+                        // 最终形态由 validateShortAnchors 统一裁决
+                        if (isShortWord(node.value) && s.shortRaw === undefined) {
+                            s.shortRaw = node.raw;
+                            s.shortEscape = this.hasValueEscape();
+                            s.shortCandidates = this.buildShortAnchorCandidates(node);
+                        }
                         break;
                     }
                 }
@@ -1462,13 +1742,225 @@ class Extractor {
         }
         // 只有真正入选项才标记 captured；否则后续常量解析仍可把它升级为 display
         this.captured.add(node);
+        let original = node.raw; // 原始字节（含引号和转义），与现有 translator 的替换形态一致
+        let shortMeta = null;
+        if (context.startsWith('prop:') && isShortWord(node.value)) {
+            // 显示位短词：登记裸词 + 逃逸判定 + 结构候选，最终形态由
+            // validateShortAnchors 在全量分类后裁决：
+            //   裸词（值不逃逸且全部出现都在显示位）→ 结构锚定 → 分诊
+            shortMeta = {
+                shortRaw: node.raw,
+                shortEscape: this.hasValueEscape(),
+                shortCandidates: this.buildShortAnchorCandidates(node),
+            };
+        }
         this.static.push({
-            original: node.raw, // 原始字节（含引号和转义），与现有 translator 的替换形态一致
+            original,
             value: node.value,
             chinese: '',
             context,
             span: [node.span.start, node.span.end],
+            ...(shortMeta || {}),
         });
+    }
+
+    /**
+     * 字面量的值是否"逃逸"：祖先链上存在变量初始化器 / 赋值 / return——
+     * 值经名字流向代码，出现位全显示也不能证明裸替换安全
+     * （如 _X="Bearer|Basic" 出现位唯一且被判显示，但 _X 还喂给检测逻辑）。
+     * 例外：路径先穿过"显示汇"（元素构造调用 / UI 调用的实参）则值已被消费，不算逃逸。
+     */
+    hasValueEscape() {
+        const stack = this.ancestorStack;
+        for (let i = stack.length - 2; i >= 0; i--) {
+            const a = stack[i];
+            if (a.type === 'VariableDeclarator' || a.type === 'AssignmentExpression' || a.type === 'ReturnStatement') {
+                return true;
+            }
+            if (a.type === 'CallExpression') {
+                // 该调用是否经实参消费了我们的路径，且是显示汇（元素构造 / UI 调用）
+                const args = a.arguments || [];
+                const child = stack[i + 1];
+                const argIdx = child ? args.findIndex((w) => w && (w.expression ?? w) === child) : -1;
+                if (argIdx >= 0) {
+                    const tag = args[0] && (args[0].expression ?? args[0]);
+                    const isElement = tag && tag.type === 'StringLiteral';
+                    const isUiCall = UI_CALLS.has(this.calleeName(a.callee));
+                    if (isElement || isUiCall) return false; // 值被显示汇消费，未逃逸
+                }
+            }
+        }
+        return false;
+    }
+
+    // ---- 显示位短词的上下文锚定 ----
+
+    /**
+     * 为显示位短词生成候选锚点（源码连续片段，均以该字符串原文结尾）：
+     *   A. 最近的 UI 属性对：children:"Read"
+     *   B. A 向前扩一个同级属性：toolNameText,children:"Read"（提高独特性）
+     *   C. 元素构造调用的位置参数（children 传参形态）："span",{...},"Read"
+     *   D. UI 调用名起切：showNotification("Done")
+     * 只做结构切片不做安全判断——校验在 validateShortAnchors（需要全量显示位分类）。
+     */
+    buildShortAnchorCandidates(node) {
+        const stack = this.ancestorStack;
+        const raw = node.raw;
+        const endChar = this.toChar(node.span).end;
+        const out = [];
+        // SWC 的 KeyValueProperty 没有自己的 span，起点取 key（其次 value）
+        const startByteOf = (n) => {
+            if (!n) return null;
+            if (n.span) return n.span.start;
+            if (n.key && n.key.span) return n.key.span.start;
+            if (n.value && n.value.span) return n.value.span.start;
+            return null;
+        };
+        const push = (startByte) => {
+            if (startByte == null) return;
+            const startChar = byteToChar(this.byteStart, Math.max(0, startByte - 1));
+            if (startChar >= endChar) return;
+            const s = this.src.slice(startChar, endChar);
+            if (s.endsWith(raw) && !out.includes(s)) out.push(s);
+        };
+
+        // A/B：最近的 KeyValueProperty（它必然是显示属性对——非 UI key 的值不会带 prop: 上下文）
+        let kv = null, kvIdx = -1;
+        for (let i = stack.length - 1; i >= 0; i--) {
+            if (stack[i].type === 'KeyValueProperty') { kv = stack[i]; kvIdx = i; break; }
+        }
+        if (kv) {
+            push(startByteOf(kv.key) ?? startByteOf(kv));
+            const obj = kvIdx > 0 ? stack[kvIdx - 1] : null;
+            if (obj && obj.type === 'ObjectExpression') {
+                const props = obj.properties || [];
+                const i0 = props.indexOf(kv);
+                for (let j = i0 - 1; j >= 0; j--) {
+                    if (props[j]) {
+                        const sb = startByteOf(props[j]);
+                        if (sb != null) { push(sb); break; }
+                    }
+                }
+            }
+        }
+
+        // C：元素构造调用（首参为字符串标签）的第 3+ 实参（children 位置传参）
+        for (let i = stack.length - 1; i >= 0; i--) {
+            const a = stack[i];
+            if (a.type !== 'CallExpression') continue;
+            const args = a.arguments || [];
+            const tag = args[0] && (args[0].expression ?? args[0]);
+            if (!(tag && tag.type === 'StringLiteral')) continue;
+            const child = stack[i + 1];
+            const argIdx = args.findIndex((w) => w && (w.expression ?? w) === child);
+            if (argIdx >= 2) push(tag.span.start);
+        }
+
+        // D：UI 调用（showNotification 等）——用源码级的调用名切，不带 minified 接收者
+        for (let i = stack.length - 1; i >= 0; i--) {
+            const a = stack[i];
+            if (a.type !== 'CallExpression') continue;
+            const name = this.calleeName(a.callee);
+            if (!UI_CALLS.has(name)) continue;
+            const cal = a.callee;
+            const start = cal.type === 'Identifier' ? cal.span.start
+                : (cal.type === 'MemberExpression' && cal.property ? cal.property.span.start : null);
+            push(start);
+            break;
+        }
+
+        return out;
+    }
+
+    /** 构建 span.start → StringLiteral 映射（一次性，校验用） */
+    buildLitIndex(ast) {
+        if (this._litByStart) return this._litByStart;
+        const map = new Map();
+        for (const n of collectStringLiteralNodes(ast)) map.set(n.span.start, n);
+        this._litByStart = map;
+        return map;
+    }
+
+    /**
+     * 校验锚点安全：锚点在源码中的每一处命中，其字符串部分必须对应
+     * 一个已分类为显示位（prop: 上下文）的同原文 StringLiteral。
+     * 任何一处落在代码位/未分类位置 → 锚点作废（宁缺勿坏）。
+     */
+    validateAnchor(anchor, raw) {
+        const litByStart = this._litByStart;
+        if (!litByStart) return false;
+        let from = 0, hits = 0;
+        for (;;) {
+            const idx = this.src.indexOf(anchor, from);
+            if (idx === -1) break;
+            from = idx + anchor.length;
+            hits++;
+            const strChar = idx + anchor.length - raw.length;
+            if (strChar < 0) return false;
+            const strSpanStart = this.byteStart[strChar] + 1; // SWC 1-based 字节
+            const n = litByStart.get(strSpanStart);
+            if (!n || n.raw !== raw) return false;
+            if (!this.displaySpans.has(strSpanStart)) return false;
+        }
+        return hits > 0;
+    }
+
+    /** 按候选顺序选出第一个通过校验的锚点；全部失败返回 null */
+    pickValidAnchor(candidates, raw) {
+        for (const c of candidates) {
+            if (this.validateAnchor(c, raw)) return c;
+        }
+        return null;
+    }
+
+    /**
+     * 全量分类完成后统一校验静态条目里的短词锚点：
+     * 通过 → original 换成锚点串；全部候选失败 → 从候选清单移除并进分诊。
+     * 必须在 walk/neutralPass 之后、去重之前调用（同词不同上下文靠锚点区分）。
+     */
+    validateShortAnchors(ast) {
+        this.buildLitIndex(ast);
+        let bare = 0, anchored = 0, retried = 0;
+        const list = this.static;
+        for (let i = list.length - 1; i >= 0; i--) {
+            const s = list[i];
+            if (s.shortRaw === undefined) continue;
+            let winner = null, winnerIdx = -1;
+            const wasBare = !s.shortEscape && this.validateAnchor(s.shortRaw, s.shortRaw);
+            if (wasBare) {
+                // 裸词第0候选：值不逃逸且裸词全部出现都在显示位 → 收敛为一条裸规则
+                winner = s.shortRaw;
+            } else {
+                for (let c = 0; c < s.shortCandidates.length; c++) {
+                    if (this.validateAnchor(s.shortCandidates[c], s.shortRaw)) {
+                        winner = s.shortCandidates[c];
+                        winnerIdx = c;
+                        break;
+                    }
+                }
+            }
+            if (winner) {
+                s.original = winner;
+                delete s.shortRaw;
+                delete s.shortEscape;
+                delete s.shortCandidates;
+                if (wasBare) bare++;
+                else { anchored++; if (winnerIdx > 0) retried++; }
+            } else {
+                this.shortDrops.push({ value: s.value, context: s.context, span: s.span });
+                list.splice(i, 1);
+            }
+        }
+        const drops = this.shortDrops.length;
+        console.log(`短词入库: 裸词 ${bare} | 上下文锚定 ${anchored}（换锚 ${retried}）| 无安全形态丢弃 ${drops} 条`);
+        if (drops > 0) {
+            console.log('  分诊清单（显示位短词，需人工构造锚点或确认放弃）:');
+            for (const d of this.shortDrops.slice(0, 15)) {
+                const ex = this.excerpt({ start: d.span[0], end: d.span[1] }, 36);
+                console.log(`    "${d.value}" [${d.context}] …${ex.replace(/\s+/g, ' ')}…`);
+            }
+            if (drops > 15) console.log(`    …共 ${drops} 条`);
+        }
     }
 
     /** 字符串在给定上下文中的显示角色（null = 不是文案） */
@@ -1491,6 +1983,17 @@ class Extractor {
         const context = this.textContext(node.value, ctx);
         if (!context) return;
         this.leafNodes.add(node);
+        // 叶子同样算显示位分类——不登记的话它自己的锚点校验会把自己判死
+        if (context.startsWith('prop:')) this.displaySpans.add(node.span.start);
+        // 显示位短词叶子：登记裁决元数据，提升时（全量分类已完成）统一裁决
+        let shortMeta = null;
+        if (context.startsWith('prop:') && isShortWord(node.value)) {
+            shortMeta = {
+                shortRaw: node.raw,
+                shortEscape: this.hasValueEscape(),
+                shortCandidates: this.buildShortAnchorCandidates(node),
+            };
+        }
         this.grouped.push({
             original: node.raw,
             value: node.value,
@@ -1498,6 +2001,7 @@ class Extractor {
             context,
             span: [node.span.start, node.span.end],
             groupedBy: parent,
+            ...(shortMeta || {}),
         });
     }
 
@@ -1673,7 +2177,18 @@ class Extractor {
     /** 第二遍：中性兜底——未被锚点收编、又不像代码的散串 */
     neutralPass(root) {
         const walk = (node, insideCaptured) => {
-            if (!node || typeof node !== 'object' || !node.type) return;
+            if (!node || typeof node !== 'object') return;
+            if (!node.type) {
+                // 包装对象（ClassMethod.function 等）无 type：必须下钻，
+                // 否则类方法体的散串进不了中性兜底
+                for (const k of Object.keys(node)) {
+                    if (k === 'span' || k === 'loc') continue;
+                    const v = node[k];
+                    if (Array.isArray(v)) for (const item of v) walk(item, insideCaptured);
+                    else if (v && typeof v === 'object') walk(v, insideCaptured);
+                }
+                return;
+            }
             if (this.codeNodes.has(node)) return;
             if (!insideCaptured && this.captured.has(node)) insideCaptured = true;
             if (!insideCaptured) {
@@ -1806,8 +2321,17 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
         }
     }
     let appended = 0;
+    let inherited = 0;
     for (const t of fresh.translations) {
         if (!known.has(t.original)) {
+            // 译文继承：同尾词旧条目（多为前缀失效被标过期的旧锚点）把译文传下来
+            if (!t.regex && !t.chinese) {
+                const zh = inheritChineseByTail(t.original, master.translations);
+                if (zh) {
+                    t.chinese = zh;
+                    inherited++;
+                }
+            }
             merged.push(t);
             appended++;
         }
@@ -1828,7 +2352,7 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
     // 保留母版原有行尾（LF/CRLF），避免整文件行尾翻转造成海量 diff
     const eol = raw.includes('\r\n') ? '\r\n' : '\n';
     fs.writeFileSync(masterPath, JSON.stringify(master, null, 2).replace(/\n/g, eol) + eol);
-    return { kept, blind, cleared, stamped, missingKept, removed, appended, total: merged.length };
+    return { kept, blind, cleared, stamped, missingKept, removed, appended, inherited, total: merged.length };
 }
 
 
@@ -1905,6 +2429,9 @@ function main() {
     ex.buildScopes(ast);
     ex.walk(ast, null, {});
     ex.neutralPass(ast);
+    // 短词锚点校验必须在全量分类（walk/neutralPass）之后、静态去重之前：
+    // 同一短词不同显示上下文靠不同锚点区分，先去重会丢上下文
+    ex.validateShortAnchors(ast);
 
     // ---------- 全量叶子对账 ----------
     // 独立遍历 AST，找出"像人话、但提取流程从未看见/收编"的字符串字面量。
@@ -1953,6 +2480,90 @@ function main() {
         }
         dynList.sort((a, b) => b.hits - a.hits);
         console.log(`动态校验: ${dynList.length} 条（锚点窗口）${Date.now() - tVal}ms`);
+    }
+
+    // ---------- 复合结构叶子提升 ----------
+    // registerGroupedLeaf 登记的叶子依赖父动态规则生效；父规则被丢弃
+    // （弱锚点/零命中）时，叶子必须提升为独立静态候选——兑现
+    // "父失败叶子不消失" 的承诺。leaf对账明确排除了 leafNodes（1917 行），
+    // 假设此处负责处理；此前该提升逻辑缺失，导致混合数组/拼接链的
+    // 字符串叶子在父规则失败时永久静默。
+    {
+        const adopted = new Set(
+            dynList
+                .filter((d) => d.hits > 0 && hasStrongStaticAnchor(d.segments || []))
+                .map((d) => d.regex)
+        );
+        const byOriginal = new Map(staticList.map((s) => [s.original, s]));
+        let promoted = 0, leafNoForm = 0, leafDup = 0;
+        for (const leaf of ex.grouped) {
+            if (adopted.has(leaf.groupedBy)) continue; // 父规则有效，叶子由父覆盖
+            let original = leaf.original;
+            if (leaf.shortRaw !== undefined) {
+                // 全量显示位分类已完成：裸词优先 → 结构候选 → 丢弃
+                let winner = null;
+                if (!leaf.shortEscape && ex.validateAnchor(leaf.shortRaw, leaf.shortRaw)) {
+                    winner = leaf.shortRaw;
+                } else {
+                    for (const c of leaf.shortCandidates) {
+                        if (ex.validateAnchor(c, leaf.shortRaw)) { winner = c; break; }
+                    }
+                }
+                if (!winner) { leafNoForm++; continue; }
+                original = winner;
+            }
+            if (byOriginal.has(original)) { leafDup++; continue; }
+            const entry = {
+                original,
+                value: leaf.value,
+                chinese: '',
+                context: leaf.context,
+                span: leaf.span,
+            };
+            staticList.push(entry);
+            byOriginal.set(original, entry);
+            promoted++;
+        }
+        if (promoted > 0 || leafNoForm > 0 || leafDup > 0) {
+            console.log(`叶子提升: ${promoted} 条（父动态规则未被采纳）` +
+                (leafDup > 0 ? ` | 已有同形态 ${leafDup}` : '') +
+                (leafNoForm > 0 ? ` | 短词叶子丢弃 ${leafNoForm} 条（无安全形态）` : ''));
+        }
+    }
+
+    // ---------- 锚点正则化（前缀含压缩变量 → 捕获组，改名免疫） ----------
+    // 字面锚的前缀一旦混入 minified 标识符（ae / OLt / r.notice），下个版本
+    // minify 重排就失效。把压缩变量位置换成 ([\w$]+) 捕获组、中文侧换成 $N，
+    // 结构其余部分（属性名/字符串/运算符）仍是字面匹配——改名免疫且保留位置精度。
+    {
+        const convCtx = {
+            src,
+            byteStart: ex.byteStart,
+            displaySpans: ex.displaySpans,
+            litByStart: ex._litByStart,
+        };
+        let conv = 0;
+        for (let i = staticList.length - 1; i >= 0; i--) {
+            const s = staticList[i];
+            if (s.regex || SINGLE_QUOTED.test(s.original) || s.original.startsWith('`')) continue;
+            const r = convertAnchorToRegex(s.original, s.chinese, convCtx);
+            if (!r) continue;
+            staticList.splice(i, 1);
+            dynList.push({
+                regex: r.pattern,
+                flags: 'g',
+                chinese: r.chinese,
+                context: s.context,
+                span: s.span,
+                hits: r.hits,
+                sample: r.sample,
+                segments: r.segments,
+            });
+            conv++;
+        }
+        if (conv > 0) {
+            console.log(`锚点正则化: ${conv} 条（前缀含压缩变量 → 捕获组正则，改名免疫）`);
+        }
     }
 
     // ---------- 干净识别模式（--clean）----------
@@ -2008,7 +2619,7 @@ function main() {
             `token ${dropCounts['blacklist-token']} / 快捷键 ${dropCounts.shortcut} / 标记 ${dropCounts.marker} / 连接词 ${dropCounts['pure-connective']}）`);
         console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
         if (mergeStats) {
-            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} → 总计 ${mergeStats.total}）`);
+            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} / 译文继承 ${mergeStats.inherited} → 总计 ${mergeStats.total}）`);
         } else {
             console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
         }
@@ -2020,4 +2631,14 @@ function main() {
 if (require.main === module) {
     main();
 }
-module.exports = { Extractor, isTranslatableText, isProseLike, countRegexHits, longestLiteralRun };
+module.exports = {
+    Extractor,
+    isTranslatableText,
+    isProseLike,
+    countRegexHits,
+    longestLiteralRun,
+    convertAnchorToRegex,
+    buildAnchorPattern,
+    trailingQuoted,
+    SINGLE_QUOTED,
+};
