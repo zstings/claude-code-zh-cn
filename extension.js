@@ -31,7 +31,7 @@ async function activate(context) {
         vscode.StatusBarAlignment.Right,
         100
     );
-    statusBarItem.text = "$(globe) Claude 汉化";
+    statusBarItem.text = "$(globe) Claude Code 汉化";
     statusBarItem.tooltip = "Claude Code 汉化：点击显示命令";
     statusBarItem.command = 'claudeCodeZhCn.showMenu';
     statusBarItem.show();
