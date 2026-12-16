@@ -1,12 +1,12 @@
 {
-  "version": "2.1.347",
-  "updatedAt": "2026-12-15",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.347-win32-x64\\webview\\index.js.bak",
+  "version": "2.1.348",
+  "updatedAt": "2026-12-16",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.348-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3251,
-    "static": 2609,
+    "total": 3261,
+    "static": 2619,
     "dynamic": 642,
     "dynamicWithSample": 625
   },
@@ -7187,7 +7187,9 @@
     {
       "original": "\"Leaves out files changed only by shell commands, and may miss others.\"",
       "chinese": "\"不包括仅由 shell 命令更改的文件，且可能遗漏其他文件。\"",
-      "context": "prop:aria-description"
+      "context": "prop:aria-description",
+      "expireAt": "2026-12-16",
+      "removeAt": "2027-01-25"
     },
     {
       "original": "\"An agent is waiting for your permission · Click to open the agent map\"",
@@ -19910,6 +19912,56 @@
       "regex": true,
       "flags": "g",
       "context": "人工"
+    },
+    {
+      "original": "\"Took a first look\"",
+      "chinese": "\"已初步查看\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Second look didn\\u2019t finish\"",
+      "chinese": "\"二次复查未完成\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Show the text that was sent\"",
+      "chinese": "\"显示已发送的文本\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Turn off Remote Control for this session\"",
+      "chinese": "\"关闭本会话的远程控制\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Stop this session from reconnecting to claude.ai/code\"",
+      "chinese": "\"阻止此会话重新连接 claude.ai/code\"",
+      "context": "prop:description"
+    },
+    {
+      "original": "\"Choosing Yes applies the version you saved in the diff tab.\"",
+      "chinese": "\"选择“是”将应用你在差异标签页保存的版本。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Outdated: these lines were edited after they were selected. Read the file for the current text. \"",
+      "chinese": "\"已过时：这些行在选中后被修改过。请查看文件获取当前文本。 \"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"May miss some files, mainly those changed by shell commands, and may include changes made outside this session.\"",
+      "chinese": "\"可能会遗漏一些文件（主要是由 shell 命令修改的），也可能包含本次会话之外所做的更改。\"",
+      "context": "prop:aria-description"
+    },
+    {
+      "original": "\"No important findings\"",
+      "chinese": "\"无重要发现\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Remote Control disconnected \\u00b7 To keep it from reconnecting, turn it off in the / menu\"",
+      "chinese": "\"远程控制已断开 \\u00b7 要防止其重新连接，请在 / 菜单中将其关闭\"",
+      "context": "neutral"
     }
   ]
 }
