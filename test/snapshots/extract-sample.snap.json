@@ -1,0 +1,104 @@
+{
+  "note": "extract-ast.js 合成 fixture 快照。由 node test/extract-ast.test.js --update 生成；规则改动导致候选变化会在此暴露。",
+  "fixture": "test/fixtures/extract-sample.js",
+  "stats": {
+    "elementCalls": 10,
+    "constantRefs": 3,
+    "literalNodes": 32,
+    "unaccountedProse": 0,
+    "leafPromoted": 2,
+    "anchorConverted": 0
+  },
+  "static": [
+    {
+      "original": "\"⌘K\"",
+      "value": "⌘K",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Open\"",
+      "value": "Open",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Confirm\"",
+      "value": "Confirm",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Delete file\"",
+      "value": "Delete file",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Type a name\"",
+      "value": "Type a name",
+      "context": "prop:placeholder"
+    },
+    {
+      "original": "\"Save changes\"",
+      "value": "Save changes",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Save session\"",
+      "value": "Save session",
+      "context": "prop:save"
+    },
+    {
+      "original": "\"Close window\"",
+      "value": "Close window",
+      "context": "prop:close"
+    },
+    {
+      "original": "\"Operation completed successfully\"",
+      "value": "Operation completed successfully",
+      "context": "prop:showNotification"
+    },
+    {
+      "original": "\"Are you sure you want to continue?\"",
+      "value": "Are you sure you want to continue?",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"This project works entirely on your local machine and never uploads your data.\"",
+      "value": "This project works entirely on your local machine and never uploads your data.",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Refresh workspace\"",
+      "value": "Refresh workspace",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Selected \"",
+      "value": "Selected ",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" items\"",
+      "value": " items",
+      "context": "prop:children"
+    }
+  ],
+  "dynamic": [
+    {
+      "regex": "`Run (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) in terminal`",
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Run ${name} in terminal`"
+    },
+    {
+      "regex": "\"Deleted \"\\s*\\+\\s*([\\s\\S]{1,600}?)\\s*\\+\\s*\" files\"",
+      "flags": "g",
+      "hits": 1,
+      "sample": "\"Deleted \" + n + \" files\""
+    },
+    {
+      "regex": "\"Selected \",([\\s\\S]{1,600}?),\" items\"",
+      "flags": "g",
+      "hits": 0,
+      "sample": null
+    }
+  ]
+}

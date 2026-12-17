@@ -3,3 +3,4 @@ node_modules
 modules
 *.vsix
 scripts/out
+.workbuddy

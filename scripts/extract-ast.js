@@ -2417,6 +2417,175 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
 }
 
 
+// ---------- 共享提取流水线（生产 main 与回归测试共用） ----------
+
+/**
+ * 从源码提取候选：不读文件、不写文件、不合并母版。
+ * 生产 main() 与 test/*.test.js 共用这一条流水线——快照测试锁定的就是这段行为。
+ * 任何提取规则的改动，若改变了候选集合，都会让快照 diff 显现。
+ *
+ * @param {string} src 原始 bundle 文本
+ * @param {{quiet?: boolean}} opts quiet=true 时抑制进度日志
+ * @returns {{staticList: Array, dynList: Array, ex: Extractor, ast: any, stats: object}}
+ */
+function extractFromSource(src, opts = {}) {
+    const log = opts.quiet ? () => {} : (...a) => console.log(...a);
+    const stats = {};
+
+    const t0 = Date.now();
+    let ast;
+    try {
+        ast = parseSync(src, { syntax: 'ecmascript', isModule: false });
+    } catch (e) {
+        log('script 模式解析失败，改用 module 模式...');
+        ast = parseSync(src, { syntax: 'ecmascript', isModule: true });
+    }
+    stats.parseMs = Date.now() - t0;
+
+    const ex = new Extractor(src);
+    ex.buildScopes(ast);
+    ex.walk(ast, null, {});
+    ex.neutralPass(ast);
+    // 短词锚点校验必须在全量分类（walk/neutralPass）之后、静态去重之前：
+    // 同一短词不同显示上下文靠不同锚点区分，先去重会丢上下文
+    ex.validateShortAnchors(ast);
+    stats.elementCalls = ex.elementCalls;
+    stats.constantRefs = ex.constantRefs;
+    stats.shortDrops = ex.shortDrops.length;
+
+    // ---------- 全量叶子对账 ----------
+    const literalNodes = collectStringLiteralNodes(ast);
+    const unaccountedProse = literalNodes.filter((n) =>
+        isProseLike(n.value) &&
+        !ex.captured.has(n) &&
+        !ex.leafNodes.has(n) &&
+        !ex.codeNodes.has(n) &&
+        !ex.visited.has(n));
+    for (const n of unaccountedProse) {
+        ex.static.push({
+            original: n.raw,
+            value: n.value,
+            chinese: '',
+            context: 'neutral',
+            span: [n.span.start, n.span.end],
+        });
+    }
+    stats.literalNodes = literalNodes.length;
+    stats.unaccountedProse = unaccountedProse.length;
+
+    // 去重静态条目（同一原文多次出现）
+    const seenStatic = new Map();
+    for (const s of ex.static) {
+        if (!seenStatic.has(s.original)) seenStatic.set(s.original, s);
+    }
+    const staticList = [...seenStatic.values()].sort((a, b) =>
+        (a.context.startsWith('prop:') ? 0 : 1) - (b.context.startsWith('prop:') ? 0 : 1) || a.value.length - b.value.length
+    );
+
+    // 动态候选去重 + 延迟校验（字面量锚点窗口，避免 walk 阶段每条全文扫 2.8MB）
+    const seenDyn = new Map();
+    for (const d of ex.dynamic) {
+        const key = d.regex;
+        if (!seenDyn.has(key)) seenDyn.set(key, d);
+    }
+    const dynList = [...seenDyn.values()];
+    {
+        const tVal = Date.now();
+        for (const d of dynList) {
+            const r = countRegexHits(src, d.regex, { maxHits: 100, needSample: true });
+            d.hits = r.hits;
+            d.sample = r.sample;
+            d.compileOk = r.compileOk;
+        }
+        dynList.sort((a, b) => b.hits - a.hits);
+        log(`动态校验: ${dynList.length} 条（锚点窗口）${Date.now() - tVal}ms`);
+    }
+    stats.dynBeforeLeafPromote = dynList.length;
+
+    // ---------- 复合结构叶子提升 ----------
+    {
+        const adopted = new Set(
+            dynList
+                .filter((d) => d.hits > 0 && hasStrongStaticAnchor(d.segments || []))
+                .map((d) => d.regex)
+        );
+        const byOriginal = new Map(staticList.map((s) => [s.original, s]));
+        let promoted = 0, leafNoForm = 0, leafDup = 0;
+        for (const leaf of ex.grouped) {
+            if (adopted.has(leaf.groupedBy)) continue;
+            let original = leaf.original;
+            if (leaf.shortRaw !== undefined) {
+                let winner = null;
+                if (!leaf.shortEscape && ex.validateAnchor(leaf.shortRaw, leaf.shortRaw)) {
+                    winner = leaf.shortRaw;
+                } else {
+                    for (const c of leaf.shortCandidates) {
+                        if (ex.validateAnchor(c, leaf.shortRaw)) { winner = c; break; }
+                    }
+                }
+                if (!winner) { leafNoForm++; continue; }
+                original = winner;
+            }
+            if (byOriginal.has(original)) { leafDup++; continue; }
+            const entry = {
+                original,
+                value: leaf.value,
+                chinese: '',
+                context: leaf.context,
+                span: leaf.span,
+            };
+            staticList.push(entry);
+            byOriginal.set(original, entry);
+            promoted++;
+        }
+        stats.leafPromoted = promoted;
+        stats.leafNoForm = leafNoForm;
+        stats.leafDup = leafDup;
+        if (promoted > 0 || leafNoForm > 0 || leafDup > 0) {
+            log(`叶子提升: ${promoted} 条（父动态规则未被采纳）` +
+                (leafDup > 0 ? ` | 已有同形态 ${leafDup}` : '') +
+                (leafNoForm > 0 ? ` | 短词叶子丢弃 ${leafNoForm} 条（无安全形态）` : ''));
+        }
+    }
+
+    // ---------- 锚点正则化（前缀含压缩变量 → 捕获组，改名免疫） ----------
+    {
+        const convCtx = {
+            src,
+            byteStart: ex.byteStart,
+            displaySpans: ex.displaySpans,
+            litByStart: ex._litByStart,
+        };
+        let conv = 0;
+        for (let i = staticList.length - 1; i >= 0; i--) {
+            const s = staticList[i];
+            if (s.regex || SINGLE_QUOTED.test(s.original) || s.original.startsWith('`')) continue;
+            const r = convertAnchorToRegex(s.original, s.chinese, convCtx);
+            if (!r) continue;
+            staticList.splice(i, 1);
+            dynList.push({
+                regex: r.pattern,
+                flags: 'g',
+                chinese: r.chinese,
+                context: s.context,
+                span: s.span,
+                hits: r.hits,
+                sample: r.sample,
+                segments: r.segments,
+            });
+            conv++;
+        }
+        stats.anchorConverted = conv;
+        if (conv > 0) {
+            log(`锚点正则化: ${conv} 条（前缀含压缩变量 → 捕获组正则，改名免疫）`);
+        }
+    }
+
+    stats.staticFinal = staticList.length;
+    stats.dynFinal = dynList.length;
+    return { staticList, dynList, ex, ast, stats };
+}
+
 // ---------- 主流程 ----------
 
 function main() {
@@ -2476,156 +2645,9 @@ function main() {
     }
     console.log(`目标: ${bundlePath} (${(src.length / 1024 / 1024).toFixed(1)} MB)`);
 
-    const t0 = Date.now();
-    let ast;
-    try {
-        ast = parseSync(src, { syntax: 'ecmascript', isModule: false });
-    } catch (e) {
-        console.log('script 模式解析失败，改用 module 模式...');
-        ast = parseSync(src, { syntax: 'ecmascript', isModule: true });
-    }
-    const parseMs = Date.now() - t0;
+    // 提取流水线（与回归测试共用同一实现，见 extractFromSource）
+    const { staticList, dynList } = extractFromSource(src);
 
-    const ex = new Extractor(src);
-    ex.buildScopes(ast);
-    ex.walk(ast, null, {});
-    ex.neutralPass(ast);
-    // 短词锚点校验必须在全量分类（walk/neutralPass）之后、静态去重之前：
-    // 同一短词不同显示上下文靠不同锚点区分，先去重会丢上下文
-    ex.validateShortAnchors(ast);
-
-    // ---------- 全量叶子对账 ----------
-    // 独立遍历 AST，找出"像人话、但提取流程从未看见/收编"的字符串字面量。
-    // 它们会被兜底成中性候选（进 pending 分诊），不允许静默消失。
-    // 这一步不依赖任何手写样例，对所有结构和版本生效。
-    const literalNodes = collectStringLiteralNodes(ast);
-    const unaccountedProse = literalNodes.filter((n) =>
-        isProseLike(n.value) &&
-        !ex.captured.has(n) &&
-        !ex.leafNodes.has(n) &&
-        !ex.codeNodes.has(n) &&
-        !ex.visited.has(n));
-    for (const n of unaccountedProse) {
-        ex.static.push({
-            original: n.raw,
-            value: n.value,
-            chinese: '',
-            context: 'neutral',
-            span: [n.span.start, n.span.end],
-        });
-    }
-
-    // 去重静态条目（同一原文多次出现）
-    const seenStatic = new Map();
-    for (const s of ex.static) {
-        if (!seenStatic.has(s.original)) seenStatic.set(s.original, s);
-    }
-    const staticList = [...seenStatic.values()].sort((a, b) =>
-        (a.context.startsWith('prop:') ? 0 : 1) - (b.context.startsWith('prop:') ? 0 : 1) || a.value.length - b.value.length
-    );
-
-    // 动态候选去重 + 延迟校验（字面量锚点窗口，避免 walk 阶段每条全文扫 2.8MB）
-    const seenDyn = new Map();
-    for (const d of ex.dynamic) {
-        const key = d.regex;
-        if (!seenDyn.has(key)) seenDyn.set(key, d);
-    }
-    const dynList = [...seenDyn.values()];
-    {
-        const tVal = Date.now();
-        for (const d of dynList) {
-            const r = countRegexHits(src, d.regex, { maxHits: 100, needSample: true });
-            d.hits = r.hits;
-            d.sample = r.sample;
-            d.compileOk = r.compileOk;
-        }
-        dynList.sort((a, b) => b.hits - a.hits);
-        console.log(`动态校验: ${dynList.length} 条（锚点窗口）${Date.now() - tVal}ms`);
-    }
-
-    // ---------- 复合结构叶子提升 ----------
-    // registerGroupedLeaf 登记的叶子依赖父动态规则生效；父规则被丢弃
-    // （弱锚点/零命中）时，叶子必须提升为独立静态候选——兑现
-    // "父失败叶子不消失" 的承诺。leaf对账明确排除了 leafNodes（1917 行），
-    // 假设此处负责处理；此前该提升逻辑缺失，导致混合数组/拼接链的
-    // 字符串叶子在父规则失败时永久静默。
-    {
-        const adopted = new Set(
-            dynList
-                .filter((d) => d.hits > 0 && hasStrongStaticAnchor(d.segments || []))
-                .map((d) => d.regex)
-        );
-        const byOriginal = new Map(staticList.map((s) => [s.original, s]));
-        let promoted = 0, leafNoForm = 0, leafDup = 0;
-        for (const leaf of ex.grouped) {
-            if (adopted.has(leaf.groupedBy)) continue; // 父规则有效，叶子由父覆盖
-            let original = leaf.original;
-            if (leaf.shortRaw !== undefined) {
-                // 全量显示位分类已完成：裸词优先 → 结构候选 → 丢弃
-                let winner = null;
-                if (!leaf.shortEscape && ex.validateAnchor(leaf.shortRaw, leaf.shortRaw)) {
-                    winner = leaf.shortRaw;
-                } else {
-                    for (const c of leaf.shortCandidates) {
-                        if (ex.validateAnchor(c, leaf.shortRaw)) { winner = c; break; }
-                    }
-                }
-                if (!winner) { leafNoForm++; continue; }
-                original = winner;
-            }
-            if (byOriginal.has(original)) { leafDup++; continue; }
-            const entry = {
-                original,
-                value: leaf.value,
-                chinese: '',
-                context: leaf.context,
-                span: leaf.span,
-            };
-            staticList.push(entry);
-            byOriginal.set(original, entry);
-            promoted++;
-        }
-        if (promoted > 0 || leafNoForm > 0 || leafDup > 0) {
-            console.log(`叶子提升: ${promoted} 条（父动态规则未被采纳）` +
-                (leafDup > 0 ? ` | 已有同形态 ${leafDup}` : '') +
-                (leafNoForm > 0 ? ` | 短词叶子丢弃 ${leafNoForm} 条（无安全形态）` : ''));
-        }
-    }
-
-    // ---------- 锚点正则化（前缀含压缩变量 → 捕获组，改名免疫） ----------
-    // 字面锚的前缀一旦混入 minified 标识符（ae / OLt / r.notice），下个版本
-    // minify 重排就失效。把压缩变量位置换成 ([\w$]+) 捕获组、中文侧换成 $N，
-    // 结构其余部分（属性名/字符串/运算符）仍是字面匹配——改名免疫且保留位置精度。
-    {
-        const convCtx = {
-            src,
-            byteStart: ex.byteStart,
-            displaySpans: ex.displaySpans,
-            litByStart: ex._litByStart,
-        };
-        let conv = 0;
-        for (let i = staticList.length - 1; i >= 0; i--) {
-            const s = staticList[i];
-            if (s.regex || SINGLE_QUOTED.test(s.original) || s.original.startsWith('`')) continue;
-            const r = convertAnchorToRegex(s.original, s.chinese, convCtx);
-            if (!r) continue;
-            staticList.splice(i, 1);
-            dynList.push({
-                regex: r.pattern,
-                flags: 'g',
-                chinese: r.chinese,
-                context: s.context,
-                span: s.span,
-                hits: r.hits,
-                sample: r.sample,
-                segments: r.segments,
-            });
-            conv++;
-        }
-        if (conv > 0) {
-            console.log(`锚点正则化: ${conv} 条（前缀含压缩变量 → 捕获组正则，改名免疫）`);
-        }
-    }
 
     // ---------- 干净识别模式（--clean）----------
     // 只输出候选清单：chinese 全空、不合并旧目录、不写 JS。
@@ -2694,8 +2716,16 @@ if (require.main === module) {
 }
 module.exports = {
     Extractor,
+    extractFromSource,
     isTranslatableText,
     isProseLike,
+    isShortWord,
+    isSystemPromptText,
+    isPathData,
+    staticDropReason,
+    looksMinifiedIdent,
+    classifyRisk,
+    inheritChineseByTail,
     countRegexHits,
     longestLiteralRun,
     convertAnchorToRegex,

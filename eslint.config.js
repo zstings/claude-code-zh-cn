@@ -2,7 +2,8 @@
 // 生成物（scripts/out）、依赖、打包产物不参与 lint。
 module.exports = [
     {
-        ignores: ['node_modules/**', 'scripts/out/**', '*.vsix', '.vscode-test/**'],
+        // test/fixtures 是供 AST 解析的合成样本，刻意含未被调用的声明，不做未使用变量检查
+        ignores: ['node_modules/**', 'scripts/out/**', '*.vsix', '.vscode-test/**', 'test/fixtures/**'],
     },
     {
         files: ['**/*.js'],
