@@ -301,11 +301,13 @@ function countRegexHits(src, pattern, { maxHits = 100, needSample = true } = {})
     let hits = 0;
     let sample = null;
     let compileOk = true;
+    let firstPos = null;   // 最早命中绝对位置（同站点去重用）
+    let firstLen = 0;
     let re;
     try {
         re = new RegExp(pattern, 'g');
     } catch (e) {
-        return { hits: 0, sample: null, compileOk: false };
+        return { hits: 0, sample: null, compileOk: false, firstPos: null, firstLen: 0 };
     }
 
     const collect = (text, offset) => {
@@ -313,13 +315,17 @@ function countRegexHits(src, pattern, { maxHits = 100, needSample = true } = {})
         let m;
         while ((m = re.exec(text)) !== null) {
             hits++;
+            const abs = (offset || 0) + m.index;
+            if (firstPos === null || abs < firstPos) {
+                firstPos = abs;
+                firstLen = m[0].length;
+            }
             if (sample === null && needSample && m[0]) {
                 sample = m[0].length > 300 ? m[0].slice(0, 300) + '…' : m[0];
             }
             if (m.index === re.lastIndex) re.lastIndex++;
             if (hits >= maxHits) return;
         }
-        void offset;
     };
 
     const literal = longestLiteralRun(pattern);
@@ -331,7 +337,7 @@ function countRegexHits(src, pattern, { maxHits = 100, needSample = true } = {})
             pos = src.indexOf(literal, pos + 1);
         }
         if (positions.length === 0) {
-            return { hits: 0, sample: null, compileOk: true };
+            return { hits: 0, sample: null, compileOk: true, firstPos: null, firstLen: 0 };
         }
         // 窗口：锚点前后各留足模式跨度（含惰性占位上限 300 + 静态段）
         const MARGIN = 4000;
@@ -348,12 +354,12 @@ function countRegexHits(src, pattern, { maxHits = 100, needSample = true } = {})
             collect(src.slice(ws, we), ws);
             if (hits >= maxHits) break;
         }
-        return { hits, sample, compileOk };
+        return { hits, sample, compileOk, firstPos, firstLen };
     }
 
     // 无锚点：全文扫描（封顶 maxHits）
     collect(src, 0);
-    return { hits, sample, compileOk };
+    return { hits, sample, compileOk, firstPos, firstLen };
 }
 
 /**
@@ -1873,6 +1879,10 @@ class Extractor {
 
     /**
      * 为显示位短词生成候选锚点（源码连续片段，均以该字符串原文结尾）：
+     *   A0. 中间粒度：字面量向上的表达式/语句级起点（三元、赋值、return、
+     *       表达式语句、函数体、内层调用……）——短词深嵌套在巨型表达式里时，
+     *       若直接跳到最近 KV（A），锚点=整个属性值（数千字符 → 整链巨型规则）。
+     *       A0 提供几百字符级的候选，配合"最短优先"择优把锚点收窄到够用即可。
      *   A. 最近的 UI 属性对：children:"Read"
      *   B. A 向前扩一个同级属性：toolNameText,children:"Read"（提高独特性）
      *   C. 元素构造调用的位置参数（children 传参形态）："span",{...},"Read"
@@ -1899,6 +1909,20 @@ class Extractor {
             const s = this.src.slice(startChar, endChar);
             if (s.endsWith(raw) && !out.includes(s)) out.push(s);
         };
+
+        // A0：中间粒度锚——由内向外收集表达式/语句级起点，遇最近 KV 即止
+        // （KV 及更外层由 A/B/C/D 覆盖，无需重复）
+        const MID_ANCHOR_TYPES = new Set([
+            'ConditionalExpression', 'AssignmentExpression', 'LogicalExpression',
+            'ReturnStatement', 'ExpressionStatement',
+            'ArrowFunctionExpression', 'FunctionExpression',
+            'VariableDeclarator', 'CallExpression',
+        ]);
+        for (let i = stack.length - 1; i >= 0; i--) {
+            const n = stack[i];
+            if (n.type === 'KeyValueProperty') break;
+            if (MID_ANCHOR_TYPES.has(n.type)) push(startByteOf(n));
+        }
 
         // A/B：最近的 KeyValueProperty（它必然是显示属性对——非 UI key 的值不会带 prop: 上下文）
         let kv = null, kvIdx = -1;
@@ -2066,12 +2090,20 @@ class Extractor {
                 // 裸词第0候选：值不逃逸且裸词全部出现都在显示位 → 收敛为一条裸规则
                 winner = s.shortRaw;
             } else {
-                for (let c = 0; c < s.shortCandidates.length; c++) {
-                    if (this.validateAnchor(s.shortCandidates[c], s.shortRaw)) {
-                        winner = s.shortCandidates[c];
-                        winnerIdx = c;
+                // 最短优先：所有候选安全性等价（validateAnchor 要求每个命中都是显示位），
+                // 选最短的即可——防止"先到先得"偏向 A/B 的巨型锚（整段 KV 表达式）。
+                const cands = s.shortCandidates;
+                const order = cands.map((_, idx) => idx)
+                    .sort((a, b) => cands[a].length - cands[b].length);
+                for (const idx of order) {
+                    if (this.validateAnchor(cands[idx], s.shortRaw)) {
+                        winner = cands[idx];
+                        winnerIdx = idx;
                         break;
                     }
+                }
+                if (winner && winner.length > 1500) {
+                    this.log(`  长锚警告: "${s.value}" 锚点 ${winner.length} 字符（建议人工检查是否有更细粒度形态）`);
                 }
             }
             if (winner) {
@@ -2407,6 +2439,143 @@ function renderCleanCatalogJson({ staticList, dynList, version, bundlePath }) {
  * - 新版本新增的候选 → 追加到 translations 末尾
  * 只做上述定点修改后写回：条目顺序、字段顺序、格式与母版一致，diff 仅含实际变更行。
  */
+/**
+ * 条目在源码中的首命中跨度 {start,end,multi}；无命中 null。
+ * static：indexOf（含第二次出现判定 multi）；regex：countRegexHits 窗口定位。
+ */
+function firstMatchSpan(src, entry) {
+    if (!entry || !entry.original) return null;
+    if (!entry.regex) {
+        const first = src.indexOf(entry.original);
+        if (first < 0) return null;
+        const second = src.indexOf(entry.original, first + entry.original.length);
+        return { start: first, end: first + entry.original.length, multi: second >= 0 };
+    }
+    const r = countRegexHits(src, entry.original, { maxHits: 2, needSample: false });
+    if (!r.compileOk || r.hits === 0 || r.firstPos == null) return null;
+    return { start: r.firstPos, end: r.firstPos + r.firstLen, multi: r.hits > 1 };
+}
+
+/** 整译判定：有中文译文且非 skip（noop 假译文——无中文——不算覆盖） */
+function isTranslatedRule(e) {
+    return !!e.chinese && !e.skip && /[㐀-鿿]/.test(e.chinese);
+}
+/** 待译判定：无译文且非 skip */
+function isPendingRule(e) {
+    return !e.chinese && !e.skip;
+}
+/** 首命中跨度缓存（同一轮合并内多处复用，避免重复全文定位） */
+function makeSpanCacher(srcText) {
+    const cache = new Map();
+    return (e) => {
+        let s = cache.get(e);
+        if (s === undefined) {
+            s = firstMatchSpan(srcText, e);
+            cache.set(e, s);
+        }
+        return s;
+    };
+}
+
+/**
+ * 新候选同站点冗余判定（追加拦截，与 dedupSameSite 同源逻辑）：
+ *  规则1：存在整译容器 E 满足 spanE ⊇ spanT → 冗余
+ *  规则2：同尾词、双未译、嵌套，且已有更短（或等长——已占位）形态 → 冗余
+ * 用途：上轮去重删掉的候选会被扫描每轮重新提议——不拦截就会
+ *   「追加 → 再删」永远抖动、日志永不幂等。
+ * spanOf：makeSpanCacher 实例（跨调用复用）。
+ */
+function isRedundantFresh(t, list, spanOf) {
+    const ts = spanOf(t);
+    if (!ts || ts.multi) return false; // 无命中交给过期生命周期；多命中保守保留
+    const contains = (a, b) => a && b && a.start <= b.start && b.end <= a.end;
+    // 规则1：被整译容器覆盖
+    for (const e of list) {
+        if (e === t || !isTranslatedRule(e)) continue;
+        if (contains(spanOf(e), ts)) return true;
+    }
+    // 规则2：同尾词嵌套且已有更短/等长占位形态
+    if (!isPendingRule(t)) return false;
+    const tail = trailingQuoted(t.original);
+    if (!tail) return false;
+    for (const e of list) {
+        if (e === t || !isPendingRule(e)) continue;
+        if (e.original.length > t.original.length) continue; // 只怕已有更短或等长
+        const es = spanOf(e);
+        if (!es || es.multi) continue;
+        if (trailingQuoted(e.original) !== tail) continue;
+        if (contains(es, ts) || contains(ts, es)) return true;
+    }
+    return false;
+}
+
+/**
+ * 同站点去重：同一显示位常并存多种锚形态（长前缀/短前缀/静态包裹……——
+ * 短词换锚、A0 中间锚引入后尤其常见）。按「首命中跨度包含关系」判定同站点：
+ *
+ *  规则1（整译容器覆盖）：F 单命中、非 skip，且存在整译条目 E（有译文且非 skip）
+ *    满足 spanE ⊇ spanF → F 冗余删除（E 的译文覆盖 F 的全部显示内容）。
+ *    skip 是人工决定，不参与删除；多命中条目可能还覆盖其它站点，不作 F。
+ *  规则2（双未译嵌套留短）：F、E 均未译、单命中、同尾词（同一显示目标）、
+ *    嵌套 → 留更短形态（改名影响面小、可读），删更长者；等长留索引靠前。
+ *
+ * 无命中条目不在此处理（交给过期生命周期）。返回 { list, removed }。
+ */
+function dedupSameSite(entries, src, externalSpanOf) {
+    const n = entries.length;
+    const spanOf = externalSpanOf || makeSpanCacher(src);
+    const spans = new Array(n);
+    const tails = new Array(n);
+    for (let i = 0; i < n; i++) {
+        tails[i] = trailingQuoted(entries[i].original);
+        spans[i] = spanOf(entries[i]);
+    }
+    const contains = (a, b) => a && b && a.start <= b.start && b.end <= a.end;
+    const translated = isTranslatedRule;
+    const pending = isPendingRule;
+    const drop = new Map(); // idx → keeper original（用于日志）
+
+    // 规则1：被整译容器覆盖的单命中非 skip 条目
+    for (let f = 0; f < n; f++) {
+        const F = entries[f];
+        if (F.skip || !spans[f] || spans[f].multi) continue;
+        for (let e = 0; e < n; e++) {
+            if (e === f || !translated(entries[e])) continue;
+            if (contains(spans[e], spans[f])) {
+                drop.set(f, entries[e].original);
+                break;
+            }
+        }
+    }
+    // 规则2：双未译、单命中、同尾词、嵌套 → 留短
+    for (let f = 0; f < n; f++) {
+        if (drop.has(f)) continue;
+        const F = entries[f];
+        if (!pending(F) || !spans[f] || spans[f].multi || !tails[f]) continue;
+        for (let e = f + 1; e < n; e++) {
+            if (drop.has(e)) continue;
+            const E = entries[e];
+            if (!pending(E) || !spans[e] || spans[e].multi || tails[e] !== tails[f]) continue;
+            if (!contains(spans[e], spans[f]) && !contains(spans[f], spans[e])) continue;
+            // 嵌套同目标：留短；等长留索引小（f < e）
+            const longer = F.original.length > E.original.length ? f : e;
+            const keeper = longer === f ? e : f;
+            drop.set(longer, entries[keeper].original);
+            if (longer === f) break; // f 已删，跳出内层
+        }
+    }
+    if (drop.size === 0) return { list: entries, removed: [] };
+    const removed = [];
+    const list = entries.filter((e, idx) => {
+        if (drop.has(idx)) {
+            removed.push({ original: e.original, kept: drop.get(idx) });
+            return false;
+        }
+        return true;
+    });
+    return { list, removed };
+}
+
 function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
     const raw = fs.readFileSync(masterPath, 'utf8');
     const master = JSON.parse(raw);
@@ -2433,8 +2602,15 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
             // 正则条目无法子串反查，维持候选判定。
             // 存在性反查：静态条目搜原文；正则条目搜模式里最长静态片段（解转义后 ≥6 字符，
             // 过短易误报存活）——手工补的正则规则（提取器盲区）同样不会被误标过期。
+            // 巨型整链正则（锚点=整段代码，如插件列表 children:...map 整链）例外：
+            // 片段法会误豁免——片段（children: 等）永远在，整链却已随版本改名失配 → 死重永不过期。
+            // 改用完整匹配判定：整链在当前源码命中才算存在；数量个位数，3MB 全扫代价可忽略。
+            const GIANT_REGEX_LEN = 4000;
             const presentInSource = t.regex
                 ? (() => {
+                    if (t.original.length > GIANT_REGEX_LEN) {
+                        try { return new RegExp(t.original).test(srcText); } catch { return false; }
+                    }
                     const lit = longestLiteralRun(t.original);
                     return lit.length >= 6 && srcText.includes(lit);
                 })()
@@ -2466,37 +2642,53 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
     }
     let appended = 0;
     let inherited = 0;
+    let blocked = 0;
+    const spanOf = makeSpanCacher(srcText);
     for (const t of fresh.translations) {
-        if (!known.has(t.original)) {
-            // 译文继承：同尾词旧条目（多为前缀失效被标过期的旧锚点）把译文传下来
-            if (!t.regex && !t.chinese) {
-                const zh = inheritChineseByTail(t.original, master.translations);
-                if (zh) {
-                    t.chinese = zh;
-                    inherited++;
-                }
-            }
-            merged.push(t);
-            appended++;
+        if (known.has(t.original)) continue;
+        // 同站点冗余拦截：上轮去重删掉的候选会被扫描每轮重新提议——
+        // 不在此拦截就会「追加 → 再删」永远抖动、日志永不幂等
+        if (isRedundantFresh(t, merged, spanOf)) {
+            blocked++;
+            continue;
         }
+        // 译文继承：同尾词旧条目（多为前缀失效被标过期的旧锚点）把译文传下来
+        if (!t.regex && !t.chinese) {
+            const zh = inheritChineseByTail(t.original, master.translations);
+            if (zh) {
+                t.chinese = zh;
+                inherited++;
+            }
+        }
+        merged.push(t);
+        appended++;
     }
 
-    master.translations = merged;
+    // 同站点去重：同一显示位的多种锚形态只留最优（整译容器优先 > 双未译留短）
+    const dedup = dedupSameSite(merged, srcText, spanOf);
+    const finalList = dedup.list;
+
+    master.translations = finalList;
     master.version = version;
     master.updatedAt = today;
     master.source = bundlePath;
-    master.note = '母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。';
-    const staticN = merged.filter((t) => !t.regex).length;
+    master.note = '母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。';
+    const staticN = finalList.filter((t) => !t.regex).length;
     master.counts = {
-        total: merged.length,
+        total: finalList.length,
         static: staticN,
-        dynamic: merged.length - staticN,
-        dynamicWithSample: merged.filter((t) => t.regex && t.sample != null).length,
+        dynamic: finalList.length - staticN,
+        dynamicWithSample: finalList.filter((t) => t.regex && t.sample != null).length,
     };
     // 保留母版原有行尾（LF/CRLF），避免整文件行尾翻转造成海量 diff
     const eol = raw.includes('\r\n') ? '\r\n' : '\n';
     fs.writeFileSync(masterPath, JSON.stringify(master, null, 2).replace(/\n/g, eol) + eol);
-    return { kept, blind, cleared, stamped, missingKept, removed, appended, inherited, total: merged.length };
+    return {
+        kept, blind, cleared, stamped, missingKept, removed, appended, inherited, blocked,
+        deduped: dedup.removed.length,
+        dedupSamples: dedup.removed.slice(0, 3).map((r) => `${r.original.slice(0, 50)}… ⇐ ${r.kept.slice(0, 40)}…`),
+        total: finalList.length,
+    };
 }
 
 
@@ -2979,7 +3171,10 @@ function main() {
             `token ${dropCounts['blacklist-token']} / 快捷键 ${dropCounts.shortcut} / 标记 ${dropCounts.marker} / 连接词 ${dropCounts['pure-connective']}）`);
         console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
         if (mergeStats) {
-            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} / 译文继承 ${mergeStats.inherited} → 总计 ${mergeStats.total}）`);
+            console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} / 冗余拦截 ${mergeStats.blocked} / 译文继承 ${mergeStats.inherited} / 同站点去重 ${mergeStats.deduped} → 总计 ${mergeStats.total}）`);
+            if (mergeStats.deduped > 0) {
+                for (const s of mergeStats.dedupSamples) console.log(`  去重: ${s}`);
+            }
             const cov = computeCoverage(mergeStats);
             console.log(`提取覆盖率: ${(cov.recallRate * 100).toFixed(1)}%（识别 ${cov.detected} / 盲区豁免 ${cov.blind} / 本轮新过期 ${cov.newlyExpired} / 母版 ${cov.masterTotal} 条）`);
         } else {
@@ -3008,6 +3203,10 @@ module.exports = {
     classifyRisk,
     inheritChineseByTail,
     countRegexHits,
+    firstMatchSpan,
+    dedupSameSite,
+    isRedundantFresh,
+    makeSpanCacher,
     longestLiteralRun,
     convertAnchorToRegex,
     buildAnchorPattern,

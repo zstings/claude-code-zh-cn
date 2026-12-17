@@ -26,6 +26,10 @@ const {
     inheritChineseByTail,
     longestLiteralRun,
     countRegexHits,
+    firstMatchSpan,
+    dedupSameSite,
+    isRedundantFresh,
+    makeSpanCacher,
     explainString,
     computeCoverage,
 } = require('../scripts/extract-ast.js');
@@ -268,6 +272,64 @@ assert(Math.abs(cov.recallRate - 3005 / 3068) < 1e-9, 'coverage: 召回率公式
 eq(computeCoverage(null), null, 'coverage: 无合并统计返回 null');
 const covFull = computeCoverage({ kept: 10, cleared: 0, blind: 0, stamped: 0, missingKept: 0, total: 10 });
 eq(covFull.recallRate, 1, 'coverage: 全识别时召回率 100%');
+
+// ============================================================
+// 5. 同站点去重（锚点命中位置重叠 → 只留最优形态）
+// ============================================================
+
+console.log('\n=== 5. 同站点去重 ===');
+{
+    const ddSrc = 'A?(m?"below":"above"):z;ariaLabel:q.folded?"Expand";r.folded?"Expand" x';
+    const mk = (original, extra) => ({ original, chinese: '', ...extra });
+    const entries = [
+        mk('m?"below":"above"', { chinese: 'm?"下方":"上方"' }), // 整译容器（E1）
+        mk('m?"below"'),                                          // ⊂ E1 → 规则1 删除
+        mk('?"below"', { skip: 1, remark: '测试' }),              // skip 人工决定，不删
+        mk('ariaLabel:q.folded?"Expand"'),                        // 双未译同尾词长形态（E2）
+        mk('q.folded?"Expand"'),                                  // 短形态 → 规则2 留短删 E2
+        mk('r.folded?"Expand"'),                                  // 独立站点，不嵌套 → 保留
+        mk('"Expand"'),                                           // 多命中 → 永不删
+        mk('zzz-not-in-src'),                                     // 无命中 → 交给过期生命周期
+    ];
+    const r = dedupSameSite(entries, ddSrc);
+    eq(r.removed.length, 2, 'dedup: 移除数 = 2');
+    assert(r.removed.some((x) => x.original === 'm?"below"'), 'dedup: 规则1 删被整译容器覆盖的短形态');
+    assert(r.removed.some((x) => x.original === 'ariaLabel:q.folded?"Expand"'), 'dedup: 规则2 双未译同尾词留短');
+    eq(r.list.length, 6, 'dedup: 保留数 = 6');
+    assert(r.list.some((e) => e.original === '?"below"' && e.skip), 'dedup: skip 条目不被删除');
+    assert(r.list.some((e) => e.original === '"Expand"'), 'dedup: 多命中条目不被删除');
+    assert(r.list.some((e) => e.original === 'zzz-not-in-src'), 'dedup: 无命中条目不被删除');
+    assert(r.list.some((e) => e.original === 'r.folded?"Expand"'), 'dedup: 非嵌套同尾词条目保留');
+    assert(r.list.some((e) => e.original === 'q.folded?"Expand"'), 'dedup: 同尾词短形态保留');
+
+    // firstMatchSpan：静态单/多/无命中 + 正则定位
+    const sp1 = firstMatchSpan(ddSrc, { original: 'r.folded?"Expand"' });
+    assert(sp1 && !sp1.multi && ddSrc.slice(sp1.start, sp1.end) === 'r.folded?"Expand"',
+        'firstMatchSpan: 静态单命中', JSON.stringify(sp1));
+    const sp2 = firstMatchSpan(ddSrc, { original: '"Expand"' });
+    assert(sp2 && sp2.multi, 'firstMatchSpan: 静态多命中标记');
+    eq(firstMatchSpan(ddSrc, { original: 'nope' }), null, 'firstMatchSpan: 无命中返回 null');
+    const sp3 = firstMatchSpan(ddSrc, { original: 'q\\.(folded)\\?"Expand"', regex: true });
+    assert(sp3 && ddSrc.slice(sp3.start, sp3.end) === 'q.folded?"Expand"',
+        'firstMatchSpan: 正则首命中定位', JSON.stringify(sp3));
+
+    // 追加拦截：去重删掉的候选每轮被扫描重新提议，必须在追加前拦住（防抖动）
+    const irSrc = 'A?(m?"below":"above"):z;ariaLabel:q.folded?"Expand"';
+    const irList = [
+        { original: 'm?"below":"above"', chinese: 'm?"下方":"上方"' },   // 整译容器
+        { original: 'q.folded?"Expand"' },                               // 更短的同尾词占位（未译）
+    ];
+    const spanOf = makeSpanCacher(irSrc);
+    assert(isRedundantFresh({ original: 'm?"below"' }, irList, spanOf),
+        'isRedundantFresh: 规则1 整译容器覆盖 → 拦截');
+    assert(isRedundantFresh({ original: 'ariaLabel:q.folded?"Expand"' }, irList, spanOf),
+        'isRedundantFresh: 规则2 已有更短同尾词 → 拦截');
+    assert(!isRedundantFresh({ original: 'q.folded?"ExpandX"' }, irList, spanOf) &&
+        !isRedundantFresh({ original: 'zzz-missing' }, irList, spanOf),
+        'isRedundantFresh: 无重叠/无命中 → 放行');
+    assert(!isRedundantFresh({ original: 'm?"below"', }, [{ original: 'm?"below":"above"' }], makeSpanCacher(irSrc)),
+        'isRedundantFresh: 容器未译不拦截');
+}
 
 // ============================================================
 
