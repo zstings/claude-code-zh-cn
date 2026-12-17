@@ -28,6 +28,9 @@ pnpm run merge-pkg -- --ver 340
 # 套用目录后扫描残留英文（结果安全网）
 pnpm run check
 
+# 对本机各已安装版本做模拟翻译并三层校验：语法（硬失败）/ 结构等价 / 逻辑位（告警）
+pnpm run verify
+
 # 全部单元检查（IPC 保护 / 目录不变量 / 提取器回归快照+判定轨迹）
 pnpm run test
 
