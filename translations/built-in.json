@@ -1,14 +1,14 @@
 {
   "version": "2.1.348",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.348-win32-x64\\webview\\index.js.bak",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3703,
-    "static": 2898,
-    "dynamic": 805,
-    "dynamicWithSample": 700
+    "total": 3736,
+    "static": 2921,
+    "dynamic": 815,
+    "dynamicWithSample": 710
   },
   "translations": [
     {
@@ -22692,6 +22692,211 @@
       "original": "\": it waited too long, or too many messages were held. Ask the sender to send it again\"",
       "chinese": "\"：等待过久，或保留的消息过多。请让发送方重新发送\"",
       "context": "prop:text"
+    },
+    {
+      "original": "\"Host\"",
+      "chinese": "\"主机\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "ariaLabel:\"Back\"",
+      "chinese": "ariaLabel:\"返回\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "\"Stop\"",
+      "chinese": "\"停止\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "ariaLabel:\"Close\"",
+      "chinese": "ariaLabel:\"关闭\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "\"Query\"",
+      "chinese": "\"查询\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "closeLabel:\"Close\"",
+      "chinese": "closeLabel:\"关闭\"",
+      "context": "prop:closeLabel"
+    },
+    {
+      "original": "ariaLabel:\"Cancel\"",
+      "chinese": "ariaLabel:\"取消\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "\" cell \"",
+      "chinese": "\" 个单元格 \"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Found \"",
+      "chinese": "\"找到 \"",
+      "context": "prop:children"
+    },
+    {
+      "original": "closeLabel:\"Cancel\"",
+      "chinese": "closeLabel:\"取消\"",
+      "context": "prop:closeLabel"
+    },
+    {
+      "original": "\"Empties\"",
+      "chinese": "\"已清空\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Entered\"",
+      "chinese": "\"已进入\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Fetched\"",
+      "chinese": "\"已获取\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"/memory\"",
+      "chinese": "\"/memory\"",
+      "context": "prop:hint"
+    },
+    {
+      "original": "\"Approve\"",
+      "chinese": "\"批准\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Ending\\u2026\"",
+      "chinese": "\"结束中…\"",
+      "context": "prop:ending"
+    },
+    {
+      "original": "\"Collapse\"",
+      "chinese": "\"收起\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "\"Replaces\"",
+      "chinese": "\"已替换\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Bookmarks\"",
+      "chinese": "\"书签\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "\"Thinking\\u2026\"",
+      "chinese": "\"深度思考…\"",
+      "context": "prop:replying"
+    },
+    {
+      "original": "\"Updating\\u2026\"",
+      "chinese": "\"更新中…\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Uninstall\"",
+      "chinese": "\"卸载\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Organization\"",
+      "chinese": "\"组织\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) after the change`",
+      "chinese": "`$1 更改后`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${o} after the change`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) before the change`",
+      "chinese": "`$1 更改前`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${o} before the change`"
+    },
+    {
+      "original": "`Footnote (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`脚注（$1）`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Footnote ${EL(n)?.value}`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) \\((\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) scope\\)`",
+      "chinese": "`$1（$2 作用域）`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${Us} (${Hs} scope)`"
+    },
+    {
+      "original": "`Updating (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`正在更新（$1）`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Updating ${gu}`"
+    },
+    {
+      "original": "`Update (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`更新（$1）`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Update ${gu}`"
+    },
+    {
+      "original": "`Uninstall (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`卸载（$1）`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Uninstall ${gu}`"
+    },
+    {
+      "original": "`Why (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) can't be uninstalled here`",
+      "chinese": "`为什么（$1）无法在此卸载`",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Why ${gu} can't be uninstalled here`"
+    },
+    {
+      "original": "ariaLabel:([A-Za-z_$][\\w$]*)\\.folded\\?\"Expand\"",
+      "chinese": "ariaLabel:$1.folded?\"展开\"",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "ariaLabel:t.folded?\"Expand\""
+    },
+    {
+      "original": "ariaLabel:([A-Za-z_$][\\w$]*)===\"tooltip\"\\?\"Close\"",
+      "chinese": "ariaLabel:$1===\"tooltip\"?\"关闭\"",
+      "context": "prop:ariaLabel",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "ariaLabel:t===\"tooltip\"?\"Close\""
     }
   ]
 }

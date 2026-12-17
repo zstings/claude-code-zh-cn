@@ -143,6 +143,12 @@ const UI_PROPS = new Set([
     'heading', 'tooltip', 'children', 'message', 'detail', 'summary',
     'header', 'hint', 'emptyText', 'confirmation', 'aria-label', 'alt',
     'aria-description', 'aria-valuetext',
+    // 驼峰孪生：与 aria-label 同语义的组件 prop 写法（kr 组件收 ariaLabel）。
+    // 不加则 tooltip 类单 token（Bookmarks/Close/Cancel/Back）落 soft 路径
+    // 被 proseLike 的 identifier 形态检查误杀。ariaHidden/ariaHasPopup 等
+    // ARIA 枚举值刻意不收（语义值非文案）。
+    'ariaLabel',
+    'closeLabel',
 ]);
 
 /**
@@ -1833,7 +1839,7 @@ class Extractor {
                 return true;
             }
             if (a.type === 'CallExpression') {
-                // 该调用是否经实参消费了我们的路径，且是显示汇（元素构造 / UI 调用）
+                // 该调用是否经实参消费了我们的路径，且是显示汇（元素构造 / 组件构造 / UI 调用）
                 const args = a.arguments || [];
                 const child = stack[i + 1];
                 const argIdx = child ? args.findIndex((w) => w && (w.expression ?? w) === child) : -1;
@@ -1841,7 +1847,22 @@ class Extractor {
                     const tag = args[0] && (args[0].expression ?? args[0]);
                     const isElement = tag && tag.type === 'StringLiteral';
                     const isUiCall = UI_CALLS.has(this.calleeName(a.callee));
-                    if (isElement || isUiCall) return false; // 值被显示汇消费，未逃逸
+                    // 组件构造 d(kr,{...})：与元素构造同理——值被组件消费渲染，
+                    // 逃逸的是元素实例而非字符串本身（形状判定与 handleComponentCall 对齐）。
+                    // 注意 SWC 的 arguments 是无类型包装 {expression:...}，必须解包再解析
+                    const isComponent = (function () {
+                        if (!tag || (tag.type !== 'Identifier' && tag.type !== 'MemberExpression')) return false;
+                        const cal = a.callee;
+                        if (!cal || (cal.type !== 'Identifier' && this.calleeName(cal) !== 'createElement')) return false;
+                        const secondArg = args[1] && (args[1].expression ?? args[1]);
+                        const second = secondArg && this.resolveValueNode(secondArg);
+                        return args.length >= 2 && second && (
+                            second.type === 'ObjectExpression' ||
+                            second.type === 'NullLiteral' ||
+                            this.isObjectAssignCall(second)
+                        );
+                    }).call(this);
+                    if (isElement || isUiCall || isComponent) return false; // 值被显示汇消费，未逃逸
                 }
             }
         }
@@ -1931,9 +1952,60 @@ class Extractor {
     buildLitIndex(ast) {
         if (this._litByStart) return this._litByStart;
         const map = new Map();
-        for (const n of collectStringLiteralNodes(ast)) map.set(n.span.start, n);
+        const ranges = [];
+        for (const n of collectStringLiteralNodes(ast)) {
+            map.set(n.span.start, n);
+            ranges.push(n);
+        }
+        // 模板静态段也纳入区间（选择器可能写在模板里）
+        (function collectTpl(node) {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node)) { node.forEach(collectTpl); return; }
+            if (!node.type) { for (const k of Object.keys(node)) { if (k === 'span' || k === 'loc') continue; const v = node[k]; if (v && typeof v === 'object') collectTpl(v); } return; }
+            if (node.type === 'TemplateElement' && node.span) ranges.push(node);
+            for (const k of Object.keys(node)) { if (k === 'span' || k === 'loc') continue; const v = node[k]; if (v && typeof v === 'object') collectTpl(v); }
+        })(ast);
+        ranges.sort((a, b) => a.span.start - b.span.start);
+        this._litRanges = ranges;
         this._litByStart = map;
         return map;
+    }
+
+    /** 覆盖指定 1-based 字节位置的最大字符串/模板段节点（无则 null） */
+    findContainingLiteral(bytePos) {
+        const ranges = this._litRanges;
+        if (!ranges || ranges.length === 0) return null;
+        let lo = 0, hi = ranges.length - 1, hit = null;
+        while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            const n = ranges[mid];
+            if (n.span.start > bytePos) hi = mid - 1;
+            else if (n.span.end <= bytePos) lo = mid + 1;
+            else { hit = n; break; }
+        }
+        return hit;
+    }
+
+    /**
+     * 该字面量是否为「可翻译属性」的属性选择器且值等于 word：
+     *   button[aria-label="Bookmarks"]
+     * 选择器引用的是本地渲染的显示值，必须与属性同翻（双侧一致）——不算钉死位。
+     * class/id 等结构属性选择器、任意其他大字符串一律不算（仍走否决）。
+     */
+    isTranslatableAttrSelector(node, word) {
+        if (!node || typeof word !== 'string' || !word) return false;
+        let v;
+        if (node.type === 'TemplateElement') v = node.value && node.value.cooked;
+        else v = node.value;
+        if (typeof v !== 'string') return false;
+        const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        for (const attr of UI_PROPS) {
+            const a = attr.replace(/-/g, '\\-');
+            try {
+                if (new RegExp('\\[' + a + '=\\s*([\'"])' + esc + '\\1\\s*\\]').test(v)) return true;
+            } catch { /* 属性名不含元字符，理论不会失败 */ }
+        }
+        return false;
     }
 
     /**
@@ -1954,7 +2026,15 @@ class Extractor {
             if (strChar < 0) return false;
             const strSpanStart = this.byteStart[strChar] + 1; // SWC 1-based 字节
             const n = litByStart.get(strSpanStart);
-            if (!n || n.raw !== raw) return false;
+            if (!n || n.raw !== raw) {
+                // 裸词作为子串出现在更大的字符串里——若那是「可翻译属性」的
+                // 属性选择器（button[aria-label="Bookmarks"]），选择器查的就是
+                // 本地渲染的显示值，必须与属性同翻（双侧一致）→ 不否决。
+                // class/id 结构选择器与任意其他大字符串仍走否决。
+                const containing = this.findContainingLiteral(strSpanStart);
+                if (containing && this.isTranslatableAttrSelector(containing, decodeLiteralRaw(raw))) continue;
+                return false;
+            }
             if (!this.displaySpans.has(strSpanStart)) return false;
         }
         return hits > 0;
