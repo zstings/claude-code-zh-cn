@@ -267,7 +267,7 @@ const cov = computeCoverage({ kept: 3000, cleared: 5, blind: 50, stamped: 10, mi
 eq(cov.detected, 3005, 'coverage: 识别数 = kept + cleared');
 eq(cov.blind, 50, 'coverage: 盲区豁免数透传');
 eq(cov.newlyExpired, 10, 'coverage: 本轮新过期数透传');
-assert(Math.abs(cov.recallRate - 3005 / 3068) < 1e-9, 'coverage: 召回率公式正确',
+assert(Math.abs(cov.recallRate - 3005 / 3055) < 1e-9, 'coverage: 召回率公式正确（不含过期）',
     `实际 ${cov.recallRate}`);
 eq(computeCoverage(null), null, 'coverage: 无合并统计返回 null');
 const covFull = computeCoverage({ kept: 10, cleared: 0, blind: 0, stamped: 0, missingKept: 0, total: 10 });
@@ -320,15 +320,56 @@ console.log('\n=== 5. 同站点去重 ===');
         { original: 'q.folded?"Expand"' },                               // 更短的同尾词占位（未译）
     ];
     const spanOf = makeSpanCacher(irSrc);
-    assert(isRedundantFresh({ original: 'm?"below"' }, irList, spanOf),
+    assert(isRedundantFresh({ original: 'm?"below"' }, irList, spanOf, irSrc),
         'isRedundantFresh: 规则1 整译容器覆盖 → 拦截');
-    assert(isRedundantFresh({ original: 'ariaLabel:q.folded?"Expand"' }, irList, spanOf),
+    assert(isRedundantFresh({ original: 'ariaLabel:q.folded?"Expand"' }, irList, spanOf, irSrc),
         'isRedundantFresh: 规则2 已有更短同尾词 → 拦截');
-    assert(!isRedundantFresh({ original: 'q.folded?"ExpandX"' }, irList, spanOf) &&
-        !isRedundantFresh({ original: 'zzz-missing' }, irList, spanOf),
+    assert(!isRedundantFresh({ original: 'q.folded?"ExpandX"' }, irList, spanOf, irSrc) &&
+        !isRedundantFresh({ original: 'zzz-missing' }, irList, spanOf, irSrc),
         'isRedundantFresh: 无重叠/无命中 → 放行');
-    assert(!isRedundantFresh({ original: 'm?"below"', }, [{ original: 'm?"below":"above"' }], makeSpanCacher(irSrc)),
+    assert(!isRedundantFresh({ original: 'm?"below"', }, [{ original: 'm?"below":"above"' }], makeSpanCacher(irSrc), irSrc),
         'isRedundantFresh: 容器未译不拦截');
+
+    // 捕获组回插区不算覆盖：语音重连正则的 $1 会把 mic 字面量原样带回（英文保留）
+    const micSrc = 'x`Voice call reconnecting${e.muted?", microphone muted":""}`y';
+    const micE = { original: '`Voice call reconnecting(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`', chinese: '`语音通话重连中$1`', regex: true };
+    const micF = { original: '", microphone muted":""', chinese: '"，麦克风已静音":""' };
+    const rMic = dedupSameSite([micE, micF], micSrc);
+    eq(rMic.removed.length, 0, 'dedup: 捕获组回插区的字面量不被正则容器误删');
+    assert(isRedundantFresh(micF, [micE], makeSpanCacher(micSrc), micSrc) === false,
+        'isRedundantFresh: 同上（回插区不拦截）');
+}
+
+// ============================================================
+// 6. 混合位强制锚定（显示位+代码位同值 → 裸静态必须锚到显示位）
+// ============================================================
+
+console.log('\n=== 6. 混合位强制锚定 ===');
+{
+    // 同一字符串：一处比较位（=== 右值，翻了会破坏判断）+ 一处显示位
+    const mixedSrc =
+        'function a(o){return o==="No files found"?1:0;}' +
+        'function b(n){return d("div",{children:n===0?"No files found":"x"});}';
+    const mixed = extractFromSource(mixedSrc, { quiet: true });
+    const bare = mixed.staticList.filter((s) => s.original === '"No files found"');
+    eq(bare.length, 0, '混合位: 裸静态不入库（比较位受保护）');
+    // 改锚后的形态可能被「锚点正则化」转为正则（前缀含压缩变量）——动态条目字段是 regex
+    const anchored = [...mixed.staticList, ...mixed.dynList]
+        .find((s) => (s.original || s.regex || '').includes('No files found'));
+    assert(anchored && (anchored.original || anchored.regex) !== '"No files found"',
+        '混合位: 改锚到显示位现场（或转为显示位正则）',
+        anchored ? (anchored.original || anchored.regex) : '未找到条目');
+    assert(anchored && (anchored.original || anchored.regex).includes('===0'),
+        '混合位: 锚点含显示位上下文（n===0 前缀）',
+        anchored ? (anchored.original || anchored.regex) : '');
+    eq(mixed.stats.mixedAnchored, 1, '混合位: 统计 mixedAnchored = 1');
+
+    // 纯显示位（无代码位出现点）维持裸静态
+    const cleanSrc = 'function b(n){return d("div",{children:"Only display here"});}';
+    const clean = extractFromSource(cleanSrc, { quiet: true });
+    assert(clean.staticList.some((s) => s.original === '"Only display here"'),
+        '纯显示位: 裸静态保留不受影响');
+    eq(clean.stats.mixedAnchored, 0, '纯显示位: 无混合位改锚');
 }
 
 // ============================================================

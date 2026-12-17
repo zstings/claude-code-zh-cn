@@ -1,14 +1,14 @@
 {
-  "version": "2.1.348",
+  "version": "2.1.349",
   "updatedAt": "2026-12-17",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.348-win32-x64\\webview\\index.js.bak",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.349-win32-x64\\webview\\index.js.bak",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3675,
-    "static": 2878,
-    "dynamic": 797,
-    "dynamicWithSample": 707
+    "total": 3746,
+    "static": 2936,
+    "dynamic": 810,
+    "dynamicWithSample": 720
   },
   "translations": [
     {
@@ -1361,7 +1361,9 @@
     {
       "original": "\" to stop\"",
       "chinese": "\" 以停止\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Closing…\"",
@@ -1650,7 +1652,9 @@
     {
       "original": "\" Details:\"",
       "chinese": "\" 详情：\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Overrides\"",
@@ -1885,7 +1889,9 @@
     {
       "original": "\"Authorized\"",
       "chinese": "\"已授权\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"No sandbox\"",
@@ -2177,7 +2183,9 @@
     {
       "original": "\"Esc to stop\"",
       "chinese": "\"按 Esc 停止\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Other model\"",
@@ -2743,7 +2751,9 @@
     {
       "original": "\"Claude Design\"",
       "chinese": "\"Claude 设计\"",
-      "context": "prop:title"
+      "context": "prop:title",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Not in effect\"",
@@ -2815,7 +2825,9 @@
     {
       "original": "label:\"/design-login\"",
       "chinese": "label:\"/design-login\"",
-      "context": "prop:label"
+      "context": "prop:label",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Move to group\"",
@@ -2961,7 +2973,9 @@
     {
       "original": "\"Not authorized\"",
       "chinese": "\"未授权\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Amazon Bedrock\"",
@@ -2984,11 +2998,6 @@
       "context": "prop:waiting",
       "expireAt": "2026-12-10",
       "removeAt": "2027-01-19"
-    },
-    {
-      "original": "\"No files found\"",
-      "chinese": "\"未找到文件\"",
-      "context": "prop:children"
     },
     {
       "original": "\"Dismiss survey\"",
@@ -4135,7 +4144,9 @@
     {
       "original": "\"Paste the code here:\"",
       "chinese": "\"在此粘贴授权码:\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Total duration (API)\"",
@@ -4257,11 +4268,6 @@
       "original": "\"Total duration (wall)\"",
       "chinese": "\"总时长 (实际)\"",
       "context": "prop:label"
-    },
-    {
-      "original": "\"No browser tabs found\"",
-      "chinese": "\"未找到浏览器标签页\"",
-      "context": "prop:children"
     },
     {
       "original": "\"Add a note (optional)\"",
@@ -5384,7 +5390,9 @@
     {
       "original": "\"The sign-in did not complete.\"",
       "chinese": "\"登录未完成。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Not saved in a settings file.\"",
@@ -5662,7 +5670,9 @@
     {
       "original": "\"Design-system access authorized.\"",
       "chinese": "\"设计系统访问已授权。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Commands run outside the sandbox\"",
@@ -5939,7 +5949,9 @@
     {
       "original": "\"Sign in with your claude.ai account\"",
       "chinese": "\"使用你的 claude.ai 账户登录\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Asks before edits and most commands\"",
@@ -6629,7 +6641,9 @@
     {
       "original": "\"The sign-in cannot complete from this session.\"",
       "chinese": "\"登录无法从此会话完成。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Edits and deletes project files without asking\"",
@@ -6841,7 +6855,9 @@
     {
       "original": "\"Signing in again replaces the stored authorization.\"",
       "chinese": "\"重新登录将替换已存储的授权。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Sandboxing needs WSL2; it is not available on WSL1.\"",
@@ -6900,7 +6916,9 @@
     {
       "original": "\"Claude Design sync is not available in this session.\"",
       "chinese": "\"此会话不支持 Claude Design 同步。\"",
-      "context": "prop:component"
+      "context": "prop:component",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"This plugin's download doesn't match what was shown.\"",
@@ -7121,7 +7139,9 @@
     {
       "original": "\"Authorize design-system access with your claude.ai account\"",
       "chinese": "\"使用您的 claude.ai 账户授权访问设计系统\"",
-      "context": "prop:description"
+      "context": "prop:description",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Asks Claude to stop after each step and show you the change\"",
@@ -7832,7 +7852,9 @@
     {
       "original": "\"Complete the sign-in in the browser window that opened. You have five minutes; closing this dialog cancels it.\"",
       "chinese": "\"在已打开的浏览器窗口中完成登录。你有五分钟时间；关闭此对话框将取消登录。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"May use excessive tokens resulting in long response times or overthinking. Use sparingly for the hardest tasks.\"",
@@ -8013,7 +8035,9 @@
     {
       "original": "\"Complete the sign-in in the browser window that opened; it ends on a page that shows a code to paste below. You have five minutes; closing this dialog cancels it.\"",
       "chinese": "\"在已打开的浏览器窗口中完成登录；最后会显示一个需粘贴到下方的授权码页面。你有五分钟时间；关闭此对话框将取消登录。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Your organization restricts hooks to managed and plugin sources. Hooks from user, project, local, and flag settings will not run, and managed hooks are not shown here.\"",
@@ -8080,7 +8104,9 @@
     {
       "original": "\"Authorize design-system access with your claude.ai account. This is separate from this session's sign-in and changes nothing else. The authorization is stored on this machine and used by every session on it.\"",
       "chinese": "\"使用你的 claude.ai 账户授权设计系统访问。这与本会话的登录相互独立，不会更改其他内容。授权保存在本机上，供本机上的所有会话使用。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.\"",
@@ -8095,7 +8121,9 @@
     {
       "original": "\"This sign-in is only for standalone Claude Design (claude.ai/design). It goes away when standalone closes, by December 14, 2026. Until then it still works, so sign in if /design-sync or /design consent sent you here.\"",
       "chinese": "\"此登录仅用于独立 Claude Design (claude.ai/design)。独立版关闭时（2026 年 12 月 14 日前）它会失效。在此之前仍然有效，如果 /design-sync 或 /design 同意页让你来到这里，请登录。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Claude in Chrome works with the Chrome extension to let you control your browser directly from Claude Code. Navigate websites, fill forms, capture screenshots, record GIFs, and debug with console logs and network requests.\"",
@@ -9044,7 +9072,9 @@
     {
       "original": "\"Design system access\"",
       "chinese": "\"设计系统访问\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Writing the command…\"",
@@ -14299,7 +14329,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "\" \",\"If no window opened,\",\" \",d(\"a\",{href:u,className:Ci.link,onClick:(p)=>{p.preventDefault(),i(u)},children:\"open the sign-in page\"}),\".\""
+      "sample": "\" \",\"If no window opened,\",\" \",d(\"a\",{href:u,className:Ci.link,onClick:(p)=>{p.preventDefault(),i(u)},children:\"open the sign-in page\"}),\".\"",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Or\",\" \",([\\s\\S]{1,600}?),\", and paste the code here:\"",
@@ -14308,7 +14340,9 @@
       "regex": true,
       "flags": "g",
       "hits": 1,
-      "sample": "\"Or\",\" \",d(\"a\",{href:l,className:Ci.link,onClick:(p)=>{p.preventDefault(),i(l)},children:\"sign in on a page that shows a code\"}),\", and paste the code here:\""
+      "sample": "\"Or\",\" \",d(\"a\",{href:l,className:Ci.link,onClick:(p)=>{p.preventDefault(),i(l)},children:\"sign in on a page that shows a code\"}),\", and paste the code here:\"",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\. If the rule is still shown after you reopen this dialog, try again\\.`",
@@ -17564,7 +17598,9 @@
     {
       "original": "\"chat memory\"",
       "chinese": "\"对话记忆\"",
-      "context": "prop:label"
+      "context": "prop:label",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Signing in\\u2026\"",
@@ -17679,7 +17715,9 @@
     {
       "original": "\"chat memory \\u00b7 \"",
       "chinese": "\"对话记忆 · \"",
-      "context": "prop:label"
+      "context": "prop:label",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"\\u2190 Back to list\"",
@@ -18139,7 +18177,9 @@
     {
       "original": "\"Waiting for the sign-in in your browser\\u2026\"",
       "chinese": "\"正在等待浏览器中的登录…\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Couldn\\u2019t send the message now. Try again.\"",
@@ -20016,7 +20056,9 @@
     {
       "original": "label:\"Host\"",
       "chinese": "label:\"主机\"",
-      "context": "prop:label"
+      "context": "prop:label",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Read \"",
@@ -20239,11 +20281,6 @@
       "context": "prop:children"
     },
     {
-      "original": "\"Partly delivered\"",
-      "chinese": "\"部分已送达\"",
-      "context": "prop:children"
-    },
-    {
       "original": "\"Continue planning\"",
       "chinese": "\"继续规划\"",
       "context": "prop:children"
@@ -20461,7 +20498,9 @@
     {
       "original": "\"The sign-in did not start\"",
       "chinese": "\"登录未能启动\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"The setting was not saved\"",
@@ -20506,7 +20545,9 @@
     {
       "original": "\"The sign-in returned no state\"",
       "chinese": "\"登录未返回状态\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Failed to turn fast mode off:\"",
@@ -20531,7 +20572,9 @@
     {
       "original": "\"The sign-in returned no result\"",
       "chinese": "\"登录未返回结果\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"Failed to load session groups:\"",
@@ -20571,7 +20614,9 @@
     {
       "original": "\"No session is waiting for a code\"",
       "chinese": "\"没有会话在等待验证码\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "\"The sandbox setting was not saved\"",
@@ -21429,7 +21474,9 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "showNotification type/状态协议值（源码有 case\"error\" 等比较），翻译会破坏功能"
+      "remark": "showNotification type/状态协议值（源码有 case\"error\" 等比较），翻译会破坏功能",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "showNotification\\(([A-Za-z_$][\\w$]*)\\?`\\$\\{([A-Za-z_$][\\w$]*)\\}\\. \\$\\{([A-Za-z_$][\\w$]*)\\}`:([A-Za-z_$][\\w$]*),\"error\"",
@@ -21443,7 +21490,9 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "showNotification type/状态协议值（源码有 case\"error\" 等比较），翻译会破坏功能"
+      "remark": "showNotification type/状态协议值（源码有 case\"error\" 等比较），翻译会破坏功能",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "showNotification(\"Couldn't save your change to session groups. If the change is missing now or after a restart, make it again.\",\"error\"",
@@ -21586,7 +21635,9 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "showNotification type/状态协议值（源码有 case\"warning\" 等比较），翻译会破坏功能"
+      "remark": "showNotification type/状态协议值（源码有 case\"warning\" 等比较），翻译会破坏功能",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "original": "title:`Image blocked: \\$\\{([A-Za-z_$][\\w$]*)\\|\\|\"unknown\"",
@@ -21769,16 +21820,6 @@
       "context": "prop:seven_day"
     },
     {
-      "original": "\"for everyone\"",
-      "chinese": "\"适用于所有人\"",
-      "context": "prop:project"
-    },
-    {
-      "original": "\"just for you\"",
-      "chinese": "\"仅为你\"",
-      "context": "prop:local"
-    },
-    {
       "original": "\"don't ask mode\"",
       "chinese": "\"不询问模式\"",
       "context": "prop:dontAsk"
@@ -21819,11 +21860,6 @@
       "context": "prop:overage"
     },
     {
-      "original": "\"your user settings\"",
-      "chinese": "\"你的用户设置\"",
-      "context": "prop:user"
-    },
-    {
       "original": "\"weekly Sonnet limit\"",
       "chinese": "\"每周 Sonnet 限额\"",
       "context": "prop:seven_day_sonnet"
@@ -21842,11 +21878,6 @@
       "original": "\"this project (shared)\"",
       "chinese": "\"此项目（共享）\"",
       "context": "prop:projectSettings"
-    },
-    {
-      "original": "\"in your user settings\"",
-      "chinese": "\"在你的用户设置中\"",
-      "context": "prop:user"
     },
     {
       "original": "\"this project (just you)\"",
@@ -21927,19 +21958,9 @@
       "context": "prop:reason"
     },
     {
-      "original": "\".claude/settings.json, which your team shares\"",
-      "chinese": "\".claude/settings.json（你的团队共享）\"",
-      "context": "prop:project"
-    },
-    {
       "original": "\"share covers whole sessions, not only subagents\"",
       "chinese": "\"共享覆盖整个会话，而非仅限子代理\"",
       "context": "prop:subagent_heavy"
-    },
-    {
-      "original": "\".claude/settings.local.json, which is just yours\"",
-      "chinese": "\".claude/settings.local.json（仅属于你）\"",
-      "context": "prop:local"
     },
     {
       "original": "\"whole sessions with requests in 8 or more separate hours\"",
@@ -22497,17 +22518,6 @@
       "remark": "内部 Thought for 模板与 Thought/Thinking 标签已由既有规则先行翻译，本条失配为冗余"
     },
     {
-      "original": "([A-Za-z_$][\\w$]*)\\.trigger===\"manual\"\\?\"manual\"",
-      "chinese": "",
-      "context": "prop:children",
-      "regex": true,
-      "flags": "g",
-      "hits": 1,
-      "sample": "s.trigger===\"manual\"?\"manual\"",
-      "skip": 1,
-      "remark": "短前缀与完整形态（manual/auto）同站点，由完整形态覆盖"
-    },
-    {
       "original": "([A-Za-z_$][\\w$]*)\\.size===1\\?\"needs\"",
       "chinese": "",
       "context": "prop:text",
@@ -22568,6 +22578,493 @@
       "sample": "d(zfe,{className:ve.dayLine,children:OE(gp,H)},\"day\"",
       "skip": 1,
       "remark": "末参 \"day\" 为 React key（数据），非文案，无可译内容"
+    },
+    {
+      "original": "showNotification(\"Nothing was sent. Read the notice in the form before you send again.\",\"info\"",
+      "chinese": "showNotification(\"未发送任何内容。请先阅读表单中的提示，然后再试。\",\"info\"",
+      "context": "prop:showNotification"
+    },
+    {
+      "original": "children:\"View\"",
+      "chinese": "children:\"查看\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Host\"",
+      "chinese": "\"主机\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "showNotification(OAt,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "showNotification(IAt,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "showNotification(HEe,\"warning\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "\"to stop\"",
+      "chinese": "\"停止\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"twice to stop\"",
+      "chinese": "\"连按两次停止\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Replied in chat\"",
+      "chinese": "\"已在对话中回复\"",
+      "context": "prop:repliedInChat"
+    },
+    {
+      "original": "\"Describe the issue\"",
+      "chinese": "\"描述问题\"",
+      "context": "prop:placeholder"
+    },
+    {
+      "original": "\"Allow this request?\"",
+      "chinese": "\"允许此请求吗？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Installed elsewhere\"",
+      "chinese": "\"已在别处安装\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"No MCP servers loaded\"",
+      "chinese": "\"未加载任何 MCP 服务器\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Run this command outside the sandbox?\"",
+      "chinese": "\"在沙盒之外运行此命令？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Checking whether a report can be sent\\u2026\"",
+      "chinese": "\"正在检查是否可以发送报告…\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\". Local copies on your computers stay.\"",
+      "chinese": "\"。你计算机上的本地副本会保留。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Fix the config, then start a new session.\"",
+      "chinese": "\"修复配置，然后开启新会话。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"1 task still running \\u00b7 Claude will continue when it finishes\"",
+      "chinese": "\"1 个任务仍在运行 · Claude 会在其完成后继续\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" deleted from your Claude account, for every computer and cloud session that uses \"",
+      "chinese": "\" 已从你的 Claude 账户中删除，涉及所有使用\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Claude Code stopped unexpectedly and will try to continue. If it doesn\\u2019t, send a message.\"",
+      "chinese": "\"Claude Code 意外停止并会尝试继续。如果没有继续，请发送一条消息。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Permission for this tool use was denied. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). Try a different approach or report the limitation to complete your task.\"",
+      "chinese": "\"此工具调用的权限被拒绝。工具调用已被拒绝（例如：若是文件编辑，new_string 并未写入文件）。请换一种方式，或报告此限制以完成任务。\"",
+      "context": "prop:message"
+    },
+    {
+      "original": "\"Read memory\"",
+      "chinese": "\"读取记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Check memory\"",
+      "chinese": "\"检查记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Update memory\"",
+      "chinese": "\"更新记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Add to memory\"",
+      "chinese": "\"添加到记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Invalid Version\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "semver 库 TypeError 抛出消息，非界面文案"
+    },
+    {
+      "original": "\"Read chat memory\"",
+      "chinese": "\"读取对话记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Check chat memory\"",
+      "chinese": "\"检查对话记忆\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Check a preference\"",
+      "chinese": "\"检查偏好设置\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Invalid major version\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "semver 库 TypeError 抛出消息，非界面文案"
+    },
+    {
+      "original": "\"Invalid minor version\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "semver 库 TypeError 抛出消息，非界面文案"
+    },
+    {
+      "original": "\"Invalid patch version\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "semver 库 TypeError 抛出消息，非界面文案"
+    },
+    {
+      "original": "\"Continuing the interrupted step.\"",
+      "chinese": "\"继续被中断的步骤。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Invalid version. Must be a string.\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "semver 库 TypeError 抛出消息，非界面文案"
+    },
+    {
+      "original": "\"Claude Code restarted after a crash.\"",
+      "chinese": "\"Claude Code 在崩溃后已重启。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Permission for this action was not settled: auto mode flagged it, and a new message ended the turn. The action did not run, and the user did not decline it. In auto mode, a re-run is judged again.\"",
+      "chinese": "",
+      "context": "neutral",
+      "skip": 1,
+      "remark": "自动模式提示词数组拼接片段，非展示文案"
+    },
+    {
+      "original": "`Didn\\\\u2019t run (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`未运行 $1`",
+      "context": "prop:text",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Didn\\u2019t run ${n.join(\", \")}`"
+    },
+    {
+      "original": "\"Delete \",([\\s\\S]{1,600}?),\"\\?\"",
+      "chinese": "\"删除 \",$1,\"?\"",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "\"Delete \",ht(t,\"this memory\",\"these memories\"),\"?\""
+    },
+    {
+      "original": "`Esc (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`Esc $1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Esc ${r}`"
+    },
+    {
+      "original": "`Voice call reconnecting(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`语音通话重连中$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Voice call reconnecting${e.muted?\", microphone muted\":\"\"}`"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) tasks still running \\\\u00b7 Claude will continue when one finishes`",
+      "chinese": "`$1 个任务仍在运行 · Claude 会在任一任务完成后继续`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${o.length} tasks still running \\u00b7 Claude will continue when one finishes`"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\.request!==void 0\\?\"Request\"",
+      "chinese": "$1.request!==void 0?\"请求\"",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "t.request!==void 0?\"Request\""
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\.command!==void 0\\?\"Command\"",
+      "chinese": "$1.command!==void 0?\"命令\"",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "t.command!==void 0?\"Command\""
+    },
+    {
+      "original": "?\"No browser tabs found\":\"No files found\"",
+      "chinese": "?\"未找到浏览器标签页\":\"未找到文件\"",
+      "context": "人工"
+    },
+    {
+      "original": "children:\"Add rule\"",
+      "chinese": "children:\"添加规则\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "project:[\".claude/settings.json, which your team shares\",\"for everyone\"",
+      "chinese": "project:[\".claude/settings.json, which your team shares\",\"适用于所有人\"",
+      "context": "prop:project"
+    },
+    {
+      "original": "local:[\".claude/settings.local.json, which is just yours\",\"just for you\"",
+      "chinese": "local:[\".claude/settings.local.json, which is just yours\",\"仅为你\"",
+      "context": "prop:local"
+    },
+    {
+      "original": "label:\"Restart Claude\"",
+      "chinese": "label:\"重启 Claude\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "user:[\"your user settings\",\"in your user settings\"",
+      "chinese": "user:[\"your user settings\",\"在你的用户设置中\"",
+      "context": "prop:user"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\.test\\(([A-Za-z_$][\\w$]*)\\)\\?\"Partly delivered\":\"Not delivered\"",
+      "chinese": "$1.test($2)?\"部分送达\":\"未送达\"",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "RJt.test(i)?\"Partly delivered\":\"Not delivered\""
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\(([A-Za-z_$][\\w$]*)\\)\\.signIn\\?\"Needs sign-in\"",
+      "chinese": "$1($2).signIn?\"需要登录\"",
+      "context": "prop:component",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "Vt(e).signIn?\"Needs sign-in\""
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\?\"Removing\\\\u2026\":\"Remove rule\"",
+      "chinese": "$1?\"移除中…\":\"移除规则\"",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "t?\"Removing\\u2026\":\"Remove rule\""
+    },
+    {
+      "original": "\", microphone muted\":\"\"",
+      "chinese": "\", 麦克风已静音\":\"\"",
+      "context": "人工"
+    },
+    {
+      "original": "m?\"below\":\"above\"",
+      "chinese": "m?\"下方\":\"上方\"",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "\"Ctrl+\"",
+      "chinese": "",
+      "context": "prop:title",
+      "skip": 1,
+      "remark": "快捷键前缀保留英文，无可译内容"
+    },
+    {
+      "original": "c?\"needs\"",
+      "chinese": "",
+      "context": "prop:message",
+      "skip": 1,
+      "remark": "已由组形态 needs/need 正则先行覆盖"
+    },
+    {
+      "original": "\"Free. \"",
+      "chinese": "\"免费。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "o?\"wasn't\":\"weren't\"",
+      "chinese": "",
+      "context": "prop:message",
+      "skip": 1,
+      "remark": "所在句仅有此三元可译，尾部 changed. 无对应条目，单独翻译会中英混排"
+    },
+    {
+      "original": "Ht?\"Sessions\"",
+      "chinese": "Ht?\"会话\"",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "\"at the start\"",
+      "chinese": "\"起始处\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"a new session.\"",
+      "chinese": "\"新会话。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Working folder\"",
+      "chinese": "\"工作文件夹\"",
+      "context": "prop:cwd"
+    },
+    {
+      "original": "\" of the old text\"",
+      "chinese": "\" 的旧文本\"",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "\", for every match\"",
+      "chinese": "\"，替换所有匹配项\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\", or add one below\"",
+      "chinese": "\"，或在下方添加\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" Configure them in \"",
+      "chinese": "\"在其中配置\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" until auto-compact\"",
+      "chinese": "\"（自动压缩前）\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"A background task is\"",
+      "chinese": "\"一个后台任务\"",
+      "context": "prop:tooltip"
+    },
+    {
+      "original": "\"Background tasks are\"",
+      "chinese": "\"多个后台任务\"",
+      "context": "prop:tooltip"
+    },
+    {
+      "original": "\"Answer in message box\"",
+      "chinese": "\"在消息框中回答\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Its request is queued.\"",
+      "chinese": "\"其请求已排队。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"a fork of this session.\"",
+      "chinese": "\"本会话的复刻。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" (managed policy hooks still apply)\"",
+      "chinese": "\"（托管策略钩子仍生效）\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" The details below may be out of date.\"",
+      "chinese": "\"下方详情可能已过时。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Rules you add or remove here are written to the settings file you choose. \"",
+      "chinese": "\"你在此处添加或删除的规则会写入你选择的设置文件。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\" Your message wasn\\u2019t sent.\"",
+      "chinese": "\"你的消息未发送。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "`Couldn\\\\u2019t turn Ultracode (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}): (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`无法切换 Ultracode $1：$2`",
+      "context": "prop:showNotification",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Couldn\\u2019t turn Ultracode ${e?\"on\":\"off\"}: ${n instanceof Error?n.message:String(n)}`"
+    },
+    {
+      "original": "` \\\\u00b7 Your (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) resets (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "` · 你的 $1 将在 $2 重置`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "` \\u00b7 Your ${i} resets ${Up(e.resetsAt,n,e.rateLimitType!==\"five_hour\")}`"
+    },
+    {
+      "original": "` to run (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`以运行 $1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "` to run ${r}`"
+    },
+    {
+      "original": "`this session\\. (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`本会话。$1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`this session. ${xnt}`"
+    },
+    {
+      "original": "o?\"wasn't\"",
+      "chinese": "",
+      "context": "prop:message",
+      "skip": 1,
+      "remark": "短前缀与完整形态 wasn't/weren't 同站点，由完整形态覆盖"
     }
   ]
 }

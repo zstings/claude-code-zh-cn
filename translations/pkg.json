@@ -1,14 +1,14 @@
 {
-  "version": "2.1.348",
-  "updatedAt": "2026-12-16",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.348-win32-x64\\package.json",
+  "version": "2.1.349",
+  "updatedAt": "2026-12-17",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.349-win32-x64\\package.json.bak",
   "generator": "scripts/merge-pkg.js",
   "note": "配置翻译母版（contributes 展示字段，无正则条目）：识别不到的标 expireAt（发现日）与 removeAt（expireAt+40 天到期删除），重新识别自动清除；新条目追加末尾；skip:1 运行时跳过。",
   "counts": {
-    "total": 118,
+    "total": 120,
     "markdownDescription": 7,
-    "description": 27,
-    "enumDescriptions": 9,
+    "description": 28,
+    "enumDescriptions": 10,
     "texts": 75
   },
   "translations": [
@@ -637,7 +637,9 @@
       "field": "description",
       "original": "How wide messages and the message box can get. Applies to the new look only.",
       "chinese": "消息宽度：消息和输入框的最大宽度。仅适用于新界面。",
-      "key": "claudeCode.transcriptWidth"
+      "key": "claudeCode.transcriptWidth",
+      "expireAt": "2026-12-17",
+      "removeAt": "2027-01-26"
     },
     {
       "field": "enumDescriptions",
@@ -659,6 +661,19 @@
       "chinese": "最大 1280 像素，空间足够时差异并排显示。",
       "key": "claudeCode.transcriptWidth",
       "index": 2
+    },
+    {
+      "field": "description",
+      "original": "How wide messages, plans and the message box can get. Applies to the new look only.",
+      "chinese": "消息宽度：消息、计划和输入框的最大宽度。仅适用于新界面。",
+      "key": "claudeCode.transcriptWidth"
+    },
+    {
+      "field": "enumDescriptions",
+      "original": "As wide as the panel or tab, with diffs side by side when there is room. The message box gets up to 680 pixels.",
+      "chinese": "与面板或标签页同宽，空间足够时差异并排显示。输入框最大 680 像素。",
+      "key": "claudeCode.transcriptWidth",
+      "index": 3
     }
   ]
 }

@@ -1889,8 +1889,7 @@ class Extractor {
      *   D. UI 调用名起切：showNotification("Done")
      * 只做结构切片不做安全判断——校验在 validateShortAnchors（需要全量显示位分类）。
      */
-    buildShortAnchorCandidates(node) {
-        const stack = this.ancestorStack;
+    buildShortAnchorCandidates(node, stack = this.ancestorStack) {
         const raw = node.raw;
         const endChar = this.toChar(node.span).end;
         const out = [];
@@ -2128,6 +2127,76 @@ class Extractor {
             }
             if (drops > 15) this.log(`    …共 ${drops} 条`);
         }
+    }
+
+    /**
+     * 混合位强制锚定（全量分类后、叶子提升之后调用）：
+     * 字面量按「出现点」分类（显示位/代码位），但静态规则按原文全局替换——
+     * 同一字符串既有显示位又有比较位时（如 No files found 的 r[0]==="…"），
+     * 裸静态会连代码位一起翻掉，破坏 === 判断（比较左值常是 CLI 运行时英文数据）。
+     * 短词已有此保护（isShortWord → 锚定裁决），多词字符串此前没有——此处分级补齐：
+     *   同值存在代码位出现点 → 从显示位现场做结构锚定（最短优先；validateAnchor
+     *   要求锚点每个命中都在显示位）→ 改写为锚定原文（只命中显示位）；
+     *   锚不住（无法证明安全）→ 从候选中丢弃，进分诊清单人工处理。
+     * 无代码位出现点的裸静态维持原状（全局替换安全）。
+     */
+    enforceMixedAnchors(list, ast) {
+        // value → 出现点（path 含节点本身，兼容 buildShortAnchorCandidates 的栈约定）
+        const byValue = new Map();
+        for (const { node, ancestors } of collectStringLiteralNodesWithParent(ast)) {
+            if (!byValue.has(node.value)) byValue.set(node.value, []);
+            byValue.get(node.value).push({ node, path: [...ancestors, node] });
+        }
+        let anchored = 0;
+        const drops = [];
+        for (let i = list.length - 1; i >= 0; i--) {
+            const s = list[i];
+            if (s.regex || !s.span || !s.value) continue;
+            const group = byValue.get(s.value);
+            if (!group) continue;
+            const reg = group.find((g) => g.node.span.start === s.span[0]);
+            if (!reg || s.original !== reg.node.raw) continue; // 非裸形态（已锚定/模板）不动
+            if (!group.some((g) => this.codeNodes.has(g.node))) continue; // 无代码位 → 裸替换安全
+            // 锚点取显示位现场（注册点可能因先扫到而停在中性位）
+            const target = group.find((g) => this.displaySpans.has(g.node.span.start)) || reg;
+            const cands = this.buildShortAnchorCandidates(target.node, target.path);
+            const order = cands.map((_, idx) => idx).sort((a, b) => cands[a].length - cands[b].length);
+            let winner = null;
+            for (const idx of order) {
+                if (this.validateAnchor(cands[idx], target.node.raw)) {
+                    winner = cands[idx];
+                    break;
+                }
+            }
+            if (winner) {
+                s.original = winner;
+                anchored++;
+            } else {
+                list.splice(i, 1);
+                drops.push({ value: s.value, context: s.context, span: s.span });
+            }
+        }
+        // 改锚后可能与既有条目同原文 → 首见去重（保持"原文不重复"不变量）
+        const seen = new Set();
+        const deduped = [];
+        for (const e of list) {
+            if (seen.has(e.original)) continue;
+            seen.add(e.original);
+            deduped.push(e);
+        }
+        list.length = 0;
+        for (const e of deduped) list.push(e);
+
+        this.mixedDrops = drops;
+        if (anchored || drops.length) {
+            this.log(`混合位锚定: 改锚 ${anchored} | 分诊丢弃 ${drops.length} 条（多词混合位无安全锚点）`);
+            for (const d of drops.slice(0, 15)) {
+                const ex = this.excerpt({ start: d.span[0], end: d.span[1] }, 36);
+                this.log(`    "${d.value}" [${d.context}] …${ex.replace(/\s+/g, ' ')}…`);
+            }
+            if (drops.length > 15) this.log(`    …共 ${drops.length} 条`);
+        }
+        return { anchored, dropped: drops.length };
     }
 
     /** 字符串在给定上下文中的显示角色（null = 不是文案） */
@@ -2478,6 +2547,76 @@ function makeSpanCacher(srcText) {
 }
 
 /**
+ * 整译条目 E 是否真正覆盖条目 F（去重/追加拦截的覆盖判定）：
+ * 翻译只替换「静态段」——捕获组是 $N 原样回插（内容英文保留，如语音重连的
+ * $1 含 `, microphone muted`），F 自己的捕获组同理不被翻译。
+ * 因此判定 = F 的命中落在 E 的命中内、且 F 的静态段（命中减去 F 的组）
+ * 不与 E 的捕获组回插区重叠（重叠 = 那段会被 E 原样带回英文，F 仍需存在）。
+ * 先决条件：spanE ⊇ spanF（调用方已做廉价预检）。
+ */
+function entryCoveredByTranslated(src, E, spanE, F, spanF) {
+    // E 的首命中与组（绝对坐标）
+    let eS, eE;
+    const eGroups = [];
+    if (E.regex) {
+        let mE;
+        try { mE = new RegExp(E.original).exec(src); } catch { return false; }
+        if (!mE) return false;
+        eS = mE.index;
+        eE = mE.index + mE[0].length;
+        for (let g = 1; g < mE.length; g++) {
+            const cap = mE[g];
+            if (cap == null || cap === '') continue;
+            const rel = mE[0].indexOf(cap);
+            if (rel >= 0) eGroups.push([eS + rel, eS + rel + cap.length]);
+        }
+    } else {
+        eS = spanE.start;
+        eE = spanE.end;
+        // 静态 E 无组
+    }
+    // F 的命中与组（绝对坐标）
+    let fS = spanF.start;
+    let fE = spanF.end;
+    const fGroups = [];
+    if (F.regex) {
+        let mF;
+        try { mF = new RegExp(F.original).exec(src.slice(spanF.start)); } catch { return false; }
+        if (!mF || mF.index !== 0) return false; // 对不齐首命中 → 保守不判覆盖
+        fE = spanF.start + mF[0].length;
+        for (let g = 1; g < mF.length; g++) {
+            const cap = mF[g];
+            if (cap == null || cap === '') continue;
+            const rel = mF[0].indexOf(cap);
+            if (rel >= 0) fGroups.push([fS + rel, fS + rel + cap.length]);
+        }
+    }
+    if (!(fS >= eS && fE <= eE)) return false;
+    if (eGroups.length === 0) return true; // E 静态容器：整段被译文替换
+    // F 的静态段 = [fS,fE) 减去 F 组；逐字符成段（区间仅数百字符）
+    const inFGroup = (p) => fGroups.some(([s, e]) => p >= s && p < e);
+    let pieceStart = -1;
+    for (let p = fS; p <= fE; p++) {
+        const outside = p === fE || !inFGroup(p);
+        if (outside && pieceStart < 0) pieceStart = p;
+        if (!outside && pieceStart >= 0) {
+            // piece [pieceStart, p) — 检查是否撞上 E 组
+            for (const [gs, ge] of eGroups) {
+                if (pieceStart < ge && p > gs) return false;
+            }
+            pieceStart = -1;
+        }
+    }
+    // 尾段 piece（静态 F 无组时整段就是一个 piece，循环内不会触发检查）
+    if (pieceStart >= 0) {
+        for (const [gs, ge] of eGroups) {
+            if (pieceStart < ge && fE > gs) return false;
+        }
+    }
+    return true;
+}
+
+/**
  * 新候选同站点冗余判定（追加拦截，与 dedupSameSite 同源逻辑）：
  *  规则1：存在整译容器 E 满足 spanE ⊇ spanT → 冗余
  *  规则2：同尾词、双未译、嵌套，且已有更短（或等长——已占位）形态 → 冗余
@@ -2485,14 +2624,16 @@ function makeSpanCacher(srcText) {
  *   「追加 → 再删」永远抖动、日志永不幂等。
  * spanOf：makeSpanCacher 实例（跨调用复用）。
  */
-function isRedundantFresh(t, list, spanOf) {
+function isRedundantFresh(t, list, spanOf, src) {
     const ts = spanOf(t);
     if (!ts || ts.multi) return false; // 无命中交给过期生命周期；多命中保守保留
     const contains = (a, b) => a && b && a.start <= b.start && b.end <= a.end;
-    // 规则1：被整译容器覆盖
+    // 规则1：被整译容器覆盖（先跨度预检；再做静态段/回插区判定）
     for (const e of list) {
         if (e === t || !isTranslatedRule(e)) continue;
-        if (contains(spanOf(e), ts)) return true;
+        const es = spanOf(e);
+        if (!es || !contains(es, ts)) continue;
+        if (src && entryCoveredByTranslated(src, e, es, t, ts)) return true;
     }
     // 规则2：同尾词嵌套且已有更短/等长占位形态
     if (!isPendingRule(t)) return false;
@@ -2536,15 +2677,18 @@ function dedupSameSite(entries, src, externalSpanOf) {
     const drop = new Map(); // idx → keeper original（用于日志）
 
     // 规则1：被整译容器覆盖的单命中非 skip 条目
+    // （先做廉价跨度预检——重叠才付正则验证成本；正则容器须额外证明 F 不落在
+    //   捕获组回插区，$N 原样回插的内容仍是英文）
     for (let f = 0; f < n; f++) {
         const F = entries[f];
         if (F.skip || !spans[f] || spans[f].multi) continue;
         for (let e = 0; e < n; e++) {
             if (e === f || !translated(entries[e])) continue;
-            if (contains(spans[e], spans[f])) {
-                drop.set(f, entries[e].original);
-                break;
-            }
+            const E = entries[e];
+            if (!contains(spans[e], spans[f])) continue;
+            if (!entryCoveredByTranslated(src, E, spans[e], entries[f], spans[f])) continue;
+            drop.set(f, E.original);
+            break;
         }
     }
     // 规则2：双未译、单命中、同尾词、嵌套 → 留短
@@ -2648,7 +2792,7 @@ function mergeCleanIntoMaster(masterPath, fresh, bundlePath, version, srcText) {
         if (known.has(t.original)) continue;
         // 同站点冗余拦截：上轮去重删掉的候选会被扫描每轮重新提议——
         // 不在此拦截就会「追加 → 再删」永远抖动、日志永不幂等
-        if (isRedundantFresh(t, merged, spanOf)) {
+        if (isRedundantFresh(t, merged, spanOf, srcText)) {
             blocked++;
             continue;
         }
@@ -2821,6 +2965,13 @@ function extractFromSource(src, opts = {}) {
                 (leafDup > 0 ? ` | 已有同形态 ${leafDup}` : '') +
                 (leafNoForm > 0 ? ` | 短词叶子丢弃 ${leafNoForm} 条（无安全形态）` : ''));
         }
+    }
+
+    // ---------- 混合位强制锚定（显示位+代码位同值 → 锚到显示位 / 分诊） ----------
+    {
+        const mixed = ex.enforceMixedAnchors(staticList, ast);
+        stats.mixedAnchored = mixed.anchored;
+        stats.mixedDropped = mixed.dropped;
     }
 
     // ---------- 锚点正则化（前缀含压缩变量 → 捕获组，改名免疫） ----------
@@ -3022,7 +3173,9 @@ function computeCoverage(m) {
     const detected = m.kept + m.cleared;           // 本轮识别到的母版条目
     const blind = m.blind;                         // 未识别但源码仍在（提取盲区，不标过期）
     const newlyExpired = m.stamped;                // 本轮新标记过期（真缺失候选）
-    const accounted = detected + blind + newlyExpired + m.missingKept;
+    // 覆盖率只衡量"源码里有的条目，扫描器找到了多少"——
+    // 过期条目（上游已删）不在源码里，扫描器不可能找到，不进分母
+    const accounted = detected + blind;
     return {
         masterTotal: m.total,
         detected,
