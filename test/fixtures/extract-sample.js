@@ -57,3 +57,24 @@ function Dynamic(name, n) {
 
 // 长句（prose）
 d("p", {}, "This project works entirely on your local machine and never uploads your data.");
+
+// UI_PROPS 白名单全量覆盖：20 个属性各有独立候选。
+// 已有 title/label/placeholder，这里补齐其余 17 个——任一属性被误删，
+// 该候选消失 → 快照 diff 报警，避免安全网静默失明。
+d("div", { subtitle: "Please review the subtitle settings now" });
+d("div", { description: "Please review the description settings now" });
+d("div", { text: "Please review the text settings now" });
+d("div", { heading: "Please review the heading settings now" });
+d("div", { tooltip: "Please review the tooltip settings now" });
+d("div", { children: "Please review the children settings now" });
+d("div", { message: "Please review the message settings now" });
+d("div", { detail: "Please review the detail settings now" });
+d("div", { summary: "Please review the summary settings now" });
+d("div", { header: "Please review the header settings now" });
+d("div", { hint: "Please review the hint settings now" });
+d("div", { emptyText: "Please review the emptyText settings now" });
+d("div", { confirmation: "Please review the confirmation settings now" });
+d("div", { "aria-label": "Please review the aria-label settings now" });
+d("div", { alt: "Please review the alt settings now" });
+d("div", { "aria-description": "Please review the aria-description settings now" });
+d("div", { "aria-valuetext": "Please review the aria-valuetext settings now" });

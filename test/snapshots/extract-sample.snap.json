@@ -2,9 +2,9 @@
   "note": "extract-ast.js 合成 fixture 快照。由 node test/extract-ast.test.js --update 生成；规则改动导致候选变化会在此暴露。",
   "fixture": "test/fixtures/extract-sample.js",
   "stats": {
-    "elementCalls": 10,
+    "elementCalls": 27,
     "constantRefs": 3,
-    "literalNodes": 32,
+    "literalNodes": 69,
     "unaccountedProse": 0,
     "leafPromoted": 2,
     "anchorConverted": 0
@@ -59,6 +59,91 @@
       "original": "\"Are you sure you want to continue?\"",
       "value": "Are you sure you want to continue?",
       "context": "prop:children"
+    },
+    {
+      "original": "\"Please review the alt settings now\"",
+      "value": "Please review the alt settings now",
+      "context": "prop:alt"
+    },
+    {
+      "original": "\"Please review the text settings now\"",
+      "value": "Please review the text settings now",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"Please review the hint settings now\"",
+      "value": "Please review the hint settings now",
+      "context": "prop:hint"
+    },
+    {
+      "original": "\"Please review the detail settings now\"",
+      "value": "Please review the detail settings now",
+      "context": "prop:detail"
+    },
+    {
+      "original": "\"Please review the header settings now\"",
+      "value": "Please review the header settings now",
+      "context": "prop:header"
+    },
+    {
+      "original": "\"Please review the heading settings now\"",
+      "value": "Please review the heading settings now",
+      "context": "prop:heading"
+    },
+    {
+      "original": "\"Please review the tooltip settings now\"",
+      "value": "Please review the tooltip settings now",
+      "context": "prop:tooltip"
+    },
+    {
+      "original": "\"Please review the message settings now\"",
+      "value": "Please review the message settings now",
+      "context": "prop:message"
+    },
+    {
+      "original": "\"Please review the summary settings now\"",
+      "value": "Please review the summary settings now",
+      "context": "prop:summary"
+    },
+    {
+      "original": "\"Please review the subtitle settings now\"",
+      "value": "Please review the subtitle settings now",
+      "context": "prop:subtitle"
+    },
+    {
+      "original": "\"Please review the children settings now\"",
+      "value": "Please review the children settings now",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Please review the emptyText settings now\"",
+      "value": "Please review the emptyText settings now",
+      "context": "prop:emptyText"
+    },
+    {
+      "original": "\"Please review the aria-label settings now\"",
+      "value": "Please review the aria-label settings now",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "\"Please review the description settings now\"",
+      "value": "Please review the description settings now",
+      "context": "prop:description"
+    },
+    {
+      "original": "\"Please review the confirmation settings now\"",
+      "value": "Please review the confirmation settings now",
+      "context": "prop:confirmation"
+    },
+    {
+      "original": "\"Please review the aria-valuetext settings now\"",
+      "value": "Please review the aria-valuetext settings now",
+      "context": "prop:aria-valuetext"
+    },
+    {
+      "original": "\"Please review the aria-description settings now\"",
+      "value": "Please review the aria-description settings now",
+      "context": "prop:aria-description"
     },
     {
       "original": "\"This project works entirely on your local machine and never uploads your data.\"",
