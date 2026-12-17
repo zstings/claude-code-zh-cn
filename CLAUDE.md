@@ -28,8 +28,14 @@ pnpm run merge-pkg -- --ver 340
 # 套用目录后扫描残留英文（结果安全网）
 pnpm run check
 
-# 全部单元检查（IPC 保护 / 目录不变量）
+# 全部单元检查（IPC 保护 / 目录不变量 / 提取器回归快照+判定轨迹）
 pnpm run test
+
+# 解释某个字符串在提取管线里的判定（为何被翻/为何不翻），不写母版
+node scripts/extract-ast.js --explain "Save changes"
+
+# 刷新提取器快照（仅规则预期变更时；务必人工审阅 diff）
+node test/extract-ast.test.js --update
 
 # 代码检查（ESLint）
 pnpm run lint
@@ -48,7 +54,8 @@ pnpm run build
 - [lib/config.js](lib/config.js) - 配置管理器，读取用户自定义规则
 - [translations/built-in.json](translations/built-in.json) - 内置 webview 翻译规则母版（**运行时唯一规则源**；`--clean --merge` 维护，含 skip/expireAt/removeAt 生命周期字段）
 - [translations/pkg.json](translations/pkg.json) - 配置翻译母版（package.json 展示文案；`scripts/merge-pkg.js` 维护，含 expireAt/removeAt 生命周期，无正则条目）
-- [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护母版生命周期（识别不到且源码确无 → 标 expireAt，+40 天移除；源码仍在 = 提取盲区不标）
+- [scripts/extract-ast.js](scripts/extract-ast.js) - AST 提取器：SWC 解析上游 bundle，语义锚点提取文案、自动生成动态正则候选，并维护母版生命周期（识别不到且源码确无 → 标 expireAt，+40 天移除；源码仍在 = 提取盲区不标）。可观测性：`--explain <文本>` 输出判定轨迹；每次提取报告**提取覆盖率**。核心流水线 `extractFromSource()` 由生产与 `test/extract-ast.test.js` 共用
+- [test/extract-ast.test.js](test/extract-ast.test.js) - 提取器回归安全网：合成 fixture 快照（`--update` 刷新）、纯函数表驱动、历史 bug、判定轨迹与覆盖率断言
 
 **重要说明**：
 - Claude Code 的界面文本位于 `webview/index.js` 而非 `extension.js`

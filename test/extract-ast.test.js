@@ -26,6 +26,8 @@ const {
     inheritChineseByTail,
     longestLiteralRun,
     countRegexHits,
+    explainString,
+    computeCoverage,
 } = require('../scripts/extract-ast.js');
 
 const UPDATE = process.argv.includes('--update');
@@ -220,6 +222,52 @@ const displayValues = staticList.filter((s) => s.context.startsWith('prop:')).ma
 for (const codeValue of ['install_plugin', 'add_marketplace', 'remote', 'agent', 'mode']) {
     assert(!displayValues.includes(codeValue), `代码位排除：${codeValue} 不进显示位`);
 }
+
+// ============================================================
+// 4. 判定轨迹（--explain）与覆盖率指标
+// ============================================================
+
+console.log('\n=== 4. 判定轨迹与覆盖率 ===');
+
+function explain(query) {
+    return explainString(fixtureSrc, query, { quiet: true });
+}
+
+const exDisplay = explain('Save changes');
+eq(exDisplay.verdict, 'translatable', 'explain: 显示位文案 → translatable');
+eq(exDisplay.occurrences, 1, 'explain: 出现次数正确');
+assert(exDisplay.details[0].reason.includes('prop:title'), 'explain: 给出显示位属性依据',
+    exDisplay.details[0].reason);
+
+const exIpc = explain('add_marketplace');
+eq(exIpc.verdict, 'code-only', 'explain: IPC 协议值 → code-only');
+assert(exIpc.details[0].reason.includes('ipc-field'), 'explain: 跨层识别 IPC 字段依据',
+    exIpc.details[0].reason);
+
+const exCmp = explain('install_plugin');
+eq(exCmp.verdict, 'code-only', 'explain: 比较值 → code-only');
+assert(exCmp.details[0].reason.includes('comparison'), 'explain: 识别比较运算依据',
+    exCmp.details[0].reason);
+
+const exSvg = explain('M4 6L8 10L12 6');
+eq(exSvg.verdict, 'code-only', 'explain: SVG path → code-only');
+assert(exSvg.details[0].reason.includes('svg-path'), 'explain: 识别 SVG path 依据',
+    exSvg.details[0].reason);
+
+const exMissing = explain('nonexistent_xyz_123');
+eq(exMissing.verdict, 'not-found', 'explain: 不存在的串 → not-found');
+eq(exMissing.occurrences, 0, 'explain: 不存在时出现次数为 0');
+
+// 覆盖率：由合并统计推导，公式与边界
+const cov = computeCoverage({ kept: 3000, cleared: 5, blind: 50, stamped: 10, missingKept: 3, total: 3703 });
+eq(cov.detected, 3005, 'coverage: 识别数 = kept + cleared');
+eq(cov.blind, 50, 'coverage: 盲区豁免数透传');
+eq(cov.newlyExpired, 10, 'coverage: 本轮新过期数透传');
+assert(Math.abs(cov.recallRate - 3005 / 3068) < 1e-9, 'coverage: 召回率公式正确',
+    `实际 ${cov.recallRate}`);
+eq(computeCoverage(null), null, 'coverage: 无合并统计返回 null');
+const covFull = computeCoverage({ kept: 10, cleared: 0, blind: 0, stamped: 0, missingKept: 0, total: 10 });
+eq(covFull.recallRate, 1, 'coverage: 全识别时召回率 100%');
 
 // ============================================================
 

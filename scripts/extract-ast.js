@@ -64,6 +64,7 @@ function parseArgs(argv) {
         merge: false, // 配合 --clean：以既有 json 母版为基准精准合并（不整文件重写）
         ver: null, // --ver 340 / --ver 2.1.340：按版本解析扩展目录
         debug: false,
+        explain: null, // --explain <文本>：解释该字符串在提取管线里的判定轨迹
     };
     for (let i = 2; i < argv.length; i++) {
         const a = argv[i];
@@ -75,6 +76,7 @@ function parseArgs(argv) {
         else if (a === '--clean') args.clean = true;
         else if (a === '--merge') args.merge = true;
         else if (a === '--debug') args.debug = true;
+        else if (a === '--explain') args.explain = argv[++i];
         else if (a === '--help' || a === '-h') {
             console.log(fs.readFileSync(__filename, 'utf8').split('/**')[1].split('*/')[0]);
             process.exit(0);
@@ -878,8 +880,9 @@ class Scope {
 // ---------- 主提取逻辑 ----------
 
 class Extractor {
-    constructor(source) {
+    constructor(source, opts = {}) {
         this.src = source;
+        this.log = opts.log || console.log; // 可注入日志器：quiet 模式/测试用空函数静音
         this.byteStart = buildByteMap(source);
         this.codeNodes = new Set(); // 逻辑上下文中的节点（不翻译）
         this.captured = new Set(); // 已被某条候选收编的顶层节点（避免重复）
@@ -2004,14 +2007,14 @@ class Extractor {
             }
         }
         const drops = this.shortDrops.length;
-        console.log(`短词入库: 裸词 ${bare} | 上下文锚定 ${anchored}（换锚 ${retried}）| 无安全形态丢弃 ${drops} 条`);
+        this.log(`短词入库: 裸词 ${bare} | 上下文锚定 ${anchored}（换锚 ${retried}）| 无安全形态丢弃 ${drops} 条`);
         if (drops > 0) {
-            console.log('  分诊清单（显示位短词，需人工构造锚点或确认放弃）:');
+            this.log('  分诊清单（显示位短词，需人工构造锚点或确认放弃）:');
             for (const d of this.shortDrops.slice(0, 15)) {
                 const ex = this.excerpt({ start: d.span[0], end: d.span[1] }, 36);
-                console.log(`    "${d.value}" [${d.context}] …${ex.replace(/\s+/g, ' ')}…`);
+                this.log(`    "${d.value}" [${d.context}] …${ex.replace(/\s+/g, ' ')}…`);
             }
-            if (drops > 15) console.log(`    …共 ${drops} 条`);
+            if (drops > 15) this.log(`    …共 ${drops} 条`);
         }
     }
 
@@ -2442,7 +2445,7 @@ function extractFromSource(src, opts = {}) {
     }
     stats.parseMs = Date.now() - t0;
 
-    const ex = new Extractor(src);
+    const ex = new Extractor(src, { log });
     ex.buildScopes(ast);
     ex.walk(ast, null, {});
     ex.neutralPass(ast);
@@ -2586,6 +2589,177 @@ function extractFromSource(src, opts = {}) {
     return { staticList, dynList, ex, ast, stats };
 }
 
+// ---------- 判定轨迹解释（--explain） ----------
+
+/** 带祖先链收集所有 StringLiteral 节点（判定原因需要跨层上下文，如 IPC 字段） */
+function collectStringLiteralNodesWithParent(ast) {
+    const out = [];
+    (function walk(node, ancestors) {
+        if (!node || typeof node !== 'object') return;
+        if (!node.type) {
+            for (const k of Object.keys(node)) {
+                if (k === 'span' || k === 'loc') continue;
+                const v = node[k];
+                if (Array.isArray(v)) v.forEach((x) => walk(x, [...ancestors, node]));
+                else if (v && typeof v === 'object') walk(v, [...ancestors, node]);
+            }
+            return;
+        }
+        if (node.type === 'StringLiteral') out.push({ node, ancestors });
+        for (const k of Object.keys(node)) {
+            if (k === 'span' || k === 'loc') continue;
+            const v = node[k];
+            if (Array.isArray(v)) v.forEach((x) => walk(x, [...ancestors, node]));
+            else if (v && typeof v === 'object') walk(v, [...ancestors, node]);
+        }
+    })(ast, []);
+    return out;
+}
+
+/**
+ * 给一个代码位节点推断"为什么不是文案"的原因标签。
+ * 依据祖先链现场判定（Extractor 的 codeNodes 只存节点、不存原因）——
+ * 向上追溯以识别 IPC 字段等跨层结构：sendRequest({type:"..."}) 的 value
+ * 直接父是 KeyValueProperty，IPC 调用在更上层。
+ */
+function codeReasonFor(node, ancestors) {
+    const parent = ancestors[ancestors.length - 1];
+    if (!parent) return 'code-context';
+    const calleeName = (c) => {
+        if (!c) return '';
+        if (c.type === 'Identifier') return c.value || c.name || '';
+        if (c.type === 'MemberExpression' && c.property) return c.property.value || c.property.name || '';
+        return '';
+    };
+
+    // 跨层：祖先里出现 IPC 调用 → 协议值（最优先，最具体的判定）
+    for (let i = ancestors.length - 1; i >= 0; i--) {
+        const a = ancestors[i];
+        if (a.type !== 'CallExpression') continue;
+        const name = calleeName(a.callee);
+        if (IPC_CALLS.has(name)) return `ipc-field（${name} 协议字段）`;
+    }
+    // 跨层：祖先里出现比较运算 → 逻辑值
+    for (let i = ancestors.length - 1; i >= 0; i--) {
+        const a = ancestors[i];
+        if (a.type === 'BinaryExpression' && CMP_OPS.has(a.operator)) return `comparison（${a.operator} 比较值）`;
+    }
+    if (parent.type === 'KeyValueProperty' && parent.key === node) return 'object-key（对象键名）';
+    if (parent.type === 'MemberExpression') return 'member-property（成员属性名）';
+    if (parent.type === 'CallExpression') {
+        const name = calleeName(parent.callee);
+        if (ELEMENT_TAGS.has(node.value)) return 'element-tag（元素标签名）';
+        return `call-arg（${name || '匿名函数'} 的实参，代码位）`;
+    }
+    if (isPathData(node.value)) return 'svg-path（SVG 路径数据）';
+    if (staticDropReason(node.value)) return staticDropReason(node.value);
+    return 'marked-code（被判定为逻辑上下文）';
+}
+
+/**
+ * 形态过滤原因：字符串没进候选、也没被显式标代码时，说明是文本形态本身被过滤。
+ * 复用公开的判定函数，给出人能读懂的原因，而不是重新发明规则。
+ */
+function shapeReason(value) {
+    if (isSystemPromptText(value)) return 'system-prompt（系统提示词形态）';
+    if (isPathData(value)) return 'svg-path（SVG 路径数据）';
+    if (staticDropReason(value)) return `${staticDropReason(value)}（短词/快捷键/标记/连接词被丢弃）`;
+    if (!isTranslatableText(value)) return 'not-translatable（URL/颜色/标识符/纯符号等形态）';
+    if (isShortWord(value)) return 'neutral-short-word（中性位短词不裸入库）';
+    return 'neutral-position（中性位且非像人话文案）';
+}
+
+/**
+ * 解释一个字符串在提取管线里的判定轨迹。
+ *
+ * 不重新跑判定逻辑——复用 extractFromSource 的产物（staticList / dynList / ex 的判定集合），
+ * 对每个出现点给出结论与依据。
+ *
+ * @param {string} src 源码 bundle
+ * @param {string} query 要查询的字符串值（不含引号）
+ * @param {{quiet?:boolean}} opts
+ * @returns {{query:string, occurrences:number, verdict:string, details:Array}}
+ */
+function explainString(src, query, opts = {}) {
+    const { staticList, dynList, ex, ast } = extractFromSource(src, opts);
+
+    // 静态候选按 span.start 索引，精确判定某个出现点是否入库
+    const staticBySpan = new Map();
+    for (const s of staticList) {
+        if (s.span) staticBySpan.set(s.span[0], s);
+    }
+    // 短词丢弃清单按 value 计数（span 结构不稳定，按值聚合足够）
+    const dropCount = new Map();
+    for (const d of ex.shortDrops) dropCount.set(d.value, (dropCount.get(d.value) || 0) + 1);
+    // 动态候选：sample 是首次命中原文，用它判断 query 是否被某条正则覆盖
+    const dynamicCovering = dynList.filter((d) =>
+        d.sample && d.sample.includes(query)
+    ).map((d) => ({ regex: d.regex, hits: d.hits, sample: d.sample }));
+
+    const nodes = collectStringLiteralNodesWithParent(ast)
+        .filter(({ node }) => node.value === query);
+
+    const details = nodes.map(({ node, ancestors }) => {
+        const start = node.span && node.span.start;
+        const st = staticBySpan.get(start);
+        let kind, reason;
+        if (st) {
+            kind = 'display';
+            reason = `显示位候选 [${st.context}]${st.chinese ? `（译文：${st.chinese}）` : ''}`;
+        } else if (ex.codeNodes.has(node)) {
+            kind = 'code';
+            reason = codeReasonFor(node, ancestors);
+        } else if (dropCount.has(query)) {
+            kind = 'short-drop';
+            reason = 'display-short-word（短词无安全形态，进分诊清单）';
+        } else {
+            kind = 'filtered';
+            reason = shapeReason(node.value);
+        }
+        return { span: start, kind, reason, excerpt: ex.excerpt(node.span, 50) };
+    });
+
+    let verdict;
+    if (details.some((d) => d.kind === 'display')) verdict = 'translatable';
+    else if (dynamicCovering.length > 0) verdict = 'dynamic-covered';
+    else if (details.some((d) => d.kind === 'short-drop')) verdict = 'needs-triage';
+    else if (details.some((d) => d.kind === 'code')) verdict = 'code-only';
+    else if (details.length > 0) verdict = 'filtered-out';
+    else verdict = 'not-found';
+
+    return {
+        query,
+        occurrences: nodes.length,
+        verdict,
+        dynamicMatches: dynamicCovering,
+        details,
+    };
+}
+
+// ---------- 覆盖率指标 ----------
+
+/**
+ * 由母版合并统计计算"提取覆盖率"——衡量本轮提取器对母版条目的召回情况。
+ * 趋势化后可提前发现"上游改版导致提取器大面积失明"，而不是等发版后漏翻几百条。
+ *
+ * @param {object} m mergeCleanIntoMaster 返回的统计
+ * @returns {{masterTotal:number, detected:number, blind:number, newlyExpired:number, recallRate:number}}
+ */
+function computeCoverage(m) {
+    if (!m) return null;
+    const detected = m.kept + m.cleared;           // 本轮识别到的母版条目
+    const blind = m.blind;                         // 未识别但源码仍在（提取盲区，不标过期）
+    const newlyExpired = m.stamped;                // 本轮新标记过期（真缺失候选）
+    const accounted = detected + blind + newlyExpired + m.missingKept;
+    return {
+        masterTotal: m.total,
+        detected,
+        blind,
+        newlyExpired,
+        recallRate: accounted > 0 ? detected / accounted : 1,
+    };
+}
+
 // ---------- 主流程 ----------
 
 function main() {
@@ -2645,6 +2819,29 @@ function main() {
     }
     console.log(`目标: ${bundlePath} (${(src.length / 1024 / 1024).toFixed(1)} MB)`);
 
+    // --explain：只解释判定轨迹，不写母版、不做合并
+    if (args.explain !== null) {
+        const result = explainString(src, args.explain, { quiet: true });
+        console.log('\n========== 判定轨迹 ==========');
+        console.log(`查询:     ${JSON.stringify(result.query)}`);
+        console.log(`出现次数: ${result.occurrences}`);
+        console.log(`结论:     ${result.verdict}`);
+        if (result.dynamicMatches.length) {
+            console.log(`动态正则覆盖（${result.dynamicMatches.length}）:`);
+            for (const m of result.dynamicMatches) {
+                console.log(`  ${m.regex}  hits=${m.hits}`);
+            }
+        }
+        if (result.details.length) {
+            console.log('出现点:');
+            for (const d of result.details) {
+                console.log(`  [${d.kind}] ${d.reason}`);
+                if (d.excerpt) console.log(`      …${d.excerpt}…`);
+            }
+        }
+        return;
+    }
+
     // 提取流水线（与回归测试共用同一实现，见 extractFromSource）
     const { staticList, dynList } = extractFromSource(src);
 
@@ -2703,6 +2900,8 @@ function main() {
         console.log(`正则候选: ${filteredDyn.length} 条（丢弃弱锚点 ${weakDropped} / 零命中 ${zeroDropped}；全部含 sample）`);
         if (mergeStats) {
             console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（母版合并：识别保留 ${mergeStats.kept} / 盲区豁免 ${mergeStats.blind} / 清除过期 ${mergeStats.cleared} / 标过期 ${mergeStats.stamped} / 已标过期 ${mergeStats.missingKept} / 到期删除 ${mergeStats.removed} / 追加新增 ${mergeStats.appended} / 译文继承 ${mergeStats.inherited} → 总计 ${mergeStats.total}）`);
+            const cov = computeCoverage(mergeStats);
+            console.log(`提取覆盖率: ${(cov.recallRate * 100).toFixed(1)}%（识别 ${cov.detected} / 盲区豁免 ${cov.blind} / 本轮新过期 ${cov.newlyExpired} / 母版 ${cov.masterTotal} 条）`);
         } else {
             console.log(`输出: ${path.relative(process.cwd(), jsonPath)}（chinese 全空）`);
         }
@@ -2717,6 +2916,8 @@ if (require.main === module) {
 module.exports = {
     Extractor,
     extractFromSource,
+    explainString,
+    computeCoverage,
     isTranslatableText,
     isProseLike,
     isShortWord,
