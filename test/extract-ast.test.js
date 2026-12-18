@@ -338,6 +338,20 @@ console.log('\n=== 5. 同站点去重 ===');
     eq(rMic.removed.length, 0, 'dedup: 捕获组回插区的字面量不被正则容器误删');
     assert(isRedundantFresh(micF, [micE], makeSpanCacher(micSrc), micSrc) === false,
         'isRedundantFresh: 同上（回插区不拦截）');
+
+    // 译文重发原文不算覆盖：两阶段设计里正则重发英文交给后置静态翻译（状态页 B1n 规则案例）
+    const b1nSrc = 'B1n={cwd:"Working folder","Session kind":"Session type"};function W1n(e){return e===void 0?"":B1n[e]??e}';
+    const b1nE = {
+        original: '([A-Za-z_$][\\w$]*)=\\{cwd:"Working folder","Session kind":"Session type"\\};function ([A-Za-z_$][\\w$]*)\\(([A-Za-z_$][\\w$]*)\\)\\{return \\3===void 0\\?"":\\1\\[\\3\\]\\?\\?\\3\\}',
+        // 两阶段设计的典型译文：地图值重发英文（交给后置静态翻译），字典部分含中文
+        chinese: '$1={cwd:"Working folder","Session kind":"Session type"};function $2($3){return $3===void 0?"":({"版本":"版本"}[$3]??$3)}',
+        regex: true,
+    };
+    const b1nF = { original: '"Session type"', chinese: '"会话类型"' };
+    const rB1n = dedupSameSite([b1nE, b1nF], b1nSrc);
+    eq(rB1n.removed.length, 0, 'dedup: 译文重发原文的容器不吞静态条目（B1n 案例）');
+    assert(isRedundantFresh(b1nF, [b1nE], makeSpanCacher(b1nSrc), b1nSrc) === false,
+        'isRedundantFresh: 同上（译文含原文不拦截）');
 }
 
 // ============================================================

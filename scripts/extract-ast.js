@@ -2592,6 +2592,9 @@ function entryCoveredByTranslated(src, E, spanE, F, spanF) {
         }
     }
     if (!(fS >= eS && fE <= eE)) return false;
+    // E 的译文若仍含 F 的原文 → E 没翻译它（两阶段设计里正则常重发英文、
+    // 交给后置静态规则翻译）→ F 仍需要，不算覆盖
+    if (E.chinese && E.chinese.includes(F.original)) return false;
     if (eGroups.length === 0) return true; // E 静态容器：整段被译文替换
     // F 的静态段 = [fS,fE) 减去 F 组；逐字符成段（区间仅数百字符）
     const inFGroup = (p) => fGroups.some(([s, e]) => p >= s && p < e);

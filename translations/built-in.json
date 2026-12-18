@@ -1,12 +1,12 @@
 {
   "version": "2.1.349",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.349-win32-x64\\webview\\index.js.bak",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3746,
-    "static": 2936,
+    "total": 3752,
+    "static": 2942,
     "dynamic": 810,
     "dynamicWithSample": 720
   },
@@ -22852,12 +22852,12 @@
     },
     {
       "original": "project:[\".claude/settings.json, which your team shares\",\"for everyone\"",
-      "chinese": "project:[\".claude/settings.json, which your team shares\",\"适用于所有人\"",
+      "chinese": "project:[\".claude/settings.json（你的团队共享）\",\"适用于所有人\"",
       "context": "prop:project"
     },
     {
       "original": "local:[\".claude/settings.local.json, which is just yours\",\"just for you\"",
-      "chinese": "local:[\".claude/settings.local.json, which is just yours\",\"仅为你\"",
+      "chinese": "local:[\".claude/settings.local.json（仅属于你）\",\"仅为你\"",
       "context": "prop:local"
     },
     {
@@ -22867,7 +22867,7 @@
     },
     {
       "original": "user:[\"your user settings\",\"in your user settings\"",
-      "chinese": "user:[\"your user settings\",\"在你的用户设置中\"",
+      "chinese": "user:[\"你的用户设置\",\"在你的用户设置中\"",
       "context": "prop:user"
     },
     {
@@ -23065,6 +23065,36 @@
       "context": "prop:message",
       "skip": 1,
       "remark": "短前缀与完整形态 wasn't/weren't 同站点，由完整形态覆盖"
+    },
+    {
+      "original": "\"Session type\"",
+      "chinese": "\"会话类型\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Messaging address\"",
+      "chinese": "\"消息地址\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Keep planning\"",
+      "chinese": "\"继续规划\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Empties\"",
+      "chinese": "\"已清空\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Approve\"",
+      "chinese": "\"批准\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Replaces\"",
+      "chinese": "\"已替换\"",
+      "context": "prop:children"
     }
   ]
 }
