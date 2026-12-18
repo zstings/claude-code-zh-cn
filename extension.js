@@ -153,15 +153,21 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
     }
 
     // 通知用户（进度已结束）
-    if (result && config.get('showNotifications') && !silent) {
-        const choice = await vscode.window.showInformationMessage(
-            '汉化应用成功！需要重新打开新的聊天窗口、重载页面或者重新加载窗口以生效。',
-            '重载页面', '立即重新加载', '稍后'
-        );
-        if (choice === '重载页面') {
+    if (result) {
+        if (silent) {
+            // 静默自动应用成功（首次安装 / 上游更新后）→ 自动重载页面让新翻译生效，
+            // 不弹通知（每次启动都弹会很烦）；已汉化跳过时 result 为 undefined，不会误触发
             vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
-        } else if (choice === '立即重新加载') {
-            vscode.commands.executeCommand('workbench.action.reloadWindow');
+        } else if (config.get('showNotifications')) {
+            const choice = await vscode.window.showInformationMessage(
+                '汉化应用成功！需要重新打开新的聊天窗口、重载页面或者重新加载窗口以生效。',
+                '重载页面', '立即重新加载', '稍后'
+            );
+            if (choice === '重载页面') {
+                vscode.commands.executeCommand('workbench.action.webview.reloadWebviewAction');
+            } else if (choice === '立即重新加载') {
+                vscode.commands.executeCommand('workbench.action.reloadWindow');
+            }
         }
     }
 }
