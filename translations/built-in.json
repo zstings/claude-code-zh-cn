@@ -1,14 +1,14 @@
 {
-  "version": "2.1.352",
-  "updatedAt": "2026-12-18",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.352-win32-x64\\webview\\index.js.bak",
+  "version": "2.1.353",
+  "updatedAt": "2026-12-19",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.353-win32-x64\\webview\\index.js",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3770,
-    "static": 2952,
-    "dynamic": 818,
-    "dynamicWithSample": 727
+    "total": 3811,
+    "static": 2984,
+    "dynamic": 827,
+    "dynamicWithSample": 737
   },
   "translations": [
     {
@@ -9234,7 +9234,9 @@
     {
       "original": "\"Blocked by the sandbox:\"",
       "chinese": "\"被沙盒阻止：\"",
-      "context": "neutral"
+      "context": "neutral",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "\"The file doesn’t exist.\"",
@@ -18378,7 +18380,9 @@
     {
       "original": "\"Pay for API usage. Creates an API key in your organization\\u2019s Claude Code workspace.\"",
       "chinese": "\"按 API 用量付费。会在你组织的 Claude Code 工作区中创建 API key。\"",
-      "context": "prop:children"
+      "context": "prop:children",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "\" To try again, choose Continue, then click Switch on the \\u201cBranch switch skipped\\u201d line.\"",
@@ -19433,7 +19437,9 @@
     {
       "original": "\"Nothing was sent: This session can\\u2019t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session\\u2019s earlier messages with your current sign-in, and its organization\\u2019s admins may be able to read them.\"",
       "chinese": "\"未发送任何内容：此会话无法在你当前的登录下继续。你可以用会话开始时的账户或 API key 重新登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息，你组织的管理员可能可以读取它们。\"",
-      "context": "prop:sentence"
+      "context": "prop:sentence",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "\"Attachments didn\\u2019t come back.\"",
@@ -19687,14 +19693,18 @@
       "chinese": "",
       "context": "neutral",
       "skip": 1,
-      "remark": "Krn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断"
+      "remark": "Krn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "`Entered plan mode. You should now focus on exploring the codebase and designing an implementation approach.\n\n`",
       "chinese": "",
       "context": "neutral",
       "skip": 1,
-      "remark": "$rn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断"
+      "remark": "$rn 仅用于 startsWith/endsWith 点击守卫，内容来自后端英文，替换不可见且破坏判断",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "\"IMPORTANT: If another way does not do what was denied, take it. But do not get the denied action itself done with a different tool, in smaller steps or with a script. You can still ask the user to approve it, and still stop work that they asked you to stop. \"",
@@ -21382,13 +21392,6 @@
       "original": "message:`\\$\\{([A-Za-z_$][\\w$]*)\\(([A-Za-z_$][\\w$]*)\\.map\\(([A-Za-z_$][\\w$]*)\\.plugin\\)\\)\\} \\$\\{([A-Za-z_$][\\w$]*)\\?\"needs\":\"need\"\\} this plugin\\. Turn \\$\\{([A-Za-z_$][\\w$]*)\\?([A-Za-z_$][\\w$]*)\\(([A-Za-z_$][\\w$]*)\\.map\\(([A-Za-z_$][\\w$]*)\\.plugin\\)\\):\"them\"",
       "chinese": "message:`${$1($2.map($3.plugin))} 需要此插件。也把 ${$5?$6($7.map($8.plugin)):\"它\"",
       "context": "prop:message",
-      "regex": true,
-      "flags": "g"
-    },
-    {
-      "original": "showNotification\\(`Claude reads \\$\\{([A-Za-z_$][\\w$]*)\\} when a session starts\\. \\$\\{([A-Za-z_$][\\w$]*)\\} to apply changes to the current session\\.`,\"info\"",
-      "chinese": "showNotification(`Claude 会在会话启动时读取 ${$1}。${$2} 以将更改应用到当前会话。`,\"info\"",
-      "context": "prop:showNotification",
       "regex": true,
       "flags": "g"
     },
@@ -23129,14 +23132,18 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "showNotification(p5t,\"error\"",
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "label:\"Effort\"",
@@ -23148,7 +23155,9 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-19",
+      "removeAt": "2027-01-28"
     },
     {
       "original": "\"timed out \"",
@@ -23249,6 +23258,272 @@
       "regex": true,
       "flags": "g",
       "context": "人工"
+    },
+    {
+      "original": "\"Once\"",
+      "chinese": "\"一次\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "showNotification(PNt,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "showNotification(MNt,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "\"Socket\"",
+      "chinese": "\"套接字\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Always\"",
+      "chinese": "\"始终\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "showNotification(z_e,\"warning\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "\"Legacy.\"",
+      "chinese": "\"旧版。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"the prompt\"",
+      "chinese": "\"此提示\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Long output\"",
+      "chinese": "\"长输出\"",
+      "context": "prop:words"
+    },
+    {
+      "original": "\"this request\"",
+      "chinese": "\"此请求\"",
+      "context": "prop:question"
+    },
+    {
+      "original": "\"Pay for API usage\"",
+      "chinese": "\"按 API 用量付费\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Pay for API usage.\"",
+      "chinese": "\"按 API 用量付费。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"a background message\"",
+      "chinese": "\"一条后台消息\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Run outside the sandbox?\"",
+      "chinese": "\"在沙盒外运行？\"",
+      "context": "prop:question"
+    },
+    {
+      "original": "\"Talk with Claude out loud\"",
+      "chinese": "\"用语音与 Claude 交谈\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Anthropic Console (API key)\"",
+      "chinese": "\"Anthropic Console（API key）\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"This marketplace isn't added.\"",
+      "chinese": "\"此市场源未添加。\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"Shift+Tab goes to the request.\"",
+      "chinese": "\"按 Shift+Tab 转到请求。\"",
+      "context": "prop:aria-description"
+    },
+    {
+      "original": "\"Save this artifact to claude.ai?\"",
+      "chinese": "\"将此制品保存到 claude.ai？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Allow Claude to use this socket?\"",
+      "chinese": "\"允许 Claude 使用此套接字？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"The end of your dictation may be missing.\"",
+      "chinese": "\"你的语音听写结尾可能缺失。\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Allow Docker? Its containers skip the sandbox\"",
+      "chinese": "\"允许 Docker？其容器会跳过沙盒\"",
+      "context": "prop:question"
+    },
+    {
+      "original": "\"Add it on the Marketplaces tab, then install the plugin.\"",
+      "chinese": "\"在市场源标签页添加它，然后安装插件。\"",
+      "context": "prop:message"
+    },
+    {
+      "original": "\" Creates an API key in your organization\\u2019s Claude Code workspace.\"",
+      "chinese": "\" 会在你组织的 Claude Code 工作区中创建 API key。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Say what you need. Claude does the work and tells you the result.\"",
+      "chinese": "\"说出你的需求。Claude 完成工作并告诉你结果。\"",
+      "context": "prop:text"
+    },
+    {
+      "original": "\"Nothing was sent: This session can\\u2019t continue on your current sign-in. You can sign in with the account or API key it belongs to, or start a new session. A copy sends this session\\u2019s earlier messages with your current sign-in, and its organization\\u2019s admins may be able to read them.\"",
+      "chinese": "\"未发送任何内容：此会话无法在你当前的登录下继续。你可以用此会话所属的账户或 API key 登录，或开启新会话。副本会以你当前的登录发送此会话的早期消息，你组织的管理员可能可以读取它们。\"",
+      "context": "prop:sentence"
+    },
+    {
+      "original": "\"Always allowed\"",
+      "chinese": "\"始终允许\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Read this artifact?\"",
+      "chinese": "\"读取此制品？\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Delete this artifact?\"",
+      "chinese": "\"删除此制品？\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Edit this artifact\\u2019s data?\"",
+      "chinese": "\"编辑此制品的数据？\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Set what this artifact can use?\"",
+      "chinese": "\"设置此制品可使用的内容？\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"This was written by another person or one of their threads, or passes on what they wrote.\"",
+      "chinese": "\"这段内容由其他人或其会话中的某条线程撰写，或转述了他们所写的内容。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"PreToolUse\",([\\s\\S]{1,600}?),([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
+      "chinese": "",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 3,
+      "sample": "\"PreToolUse\",a&&\" \\u00b7 \",a&&d(\"span\"",
+      "skip": 1,
+      "remark": "命中含 hook 事件名白名单数组与 event 默认值（代码位），且 PreToolUse 为事件名标识符，按既有 Stop/UserPromptSubmit 保留英文惯例，翻译会破坏事件名匹配"
+    },
+    {
+      "original": "\"Blocked \",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
+      "chinese": "\"已阻止 \",$1",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 2,
+      "sample": "\"Blocked \",lr(h.join(\""
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})Blocked by the sandbox:`",
+      "chinese": "`$1被沙盒阻止：`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${i}Blocked by the sandbox:`"
+    },
+    {
+      "original": "`\\^\\(PreToolUse:\\\\\\\\S\\+ hook error: \\)(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`^(PreToolUse:\\\\S+ hook error: )${Mie.source.slice(1)}`",
+      "skip": 1,
+      "remark": "错误输出匹配正则模板（new RegExp 检测 hook 错误，检测用），翻译会破坏匹配"
+    },
+    {
+      "original": "`(\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}), command and output`",
+      "chinese": "`$1，命令及输出`",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`${e}, command and output`"
+    },
+    {
+      "original": "\"Blocked \",([\\s\\S]{1,600}?),\" \",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
+      "chinese": "",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "\"Blocked \",lr(sy(o),\"\\u00ab\\u00bb\",!0),\" \",d(\"button\"",
+      "skip": 1,
+      "remark": "与 \"Blocked \",$1 单捕获正则同站点，后者命中更广且先行应用，本条失配为冗余"
+    },
+    {
+      "original": "`The sandbox blocked (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`沙盒阻止了 $1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`The sandbox blocked ${Eh(sy(t))}`"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\?`\\$\\{([A-Za-z_$][\\w$]*)\\}, command and output`:\"Command\"",
+      "chinese": "",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "e?`${e}, command and output`:\"Command\"",
+      "skip": 1,
+      "remark": "模板片段已由 `(\\$\\{...\\}), command and output` 规则先行翻译，本条失配为冗余"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\?\\.busy\\?c_n\\[([A-Za-z_$][\\w$]*)\\.busy\\]:\"Queued\"",
+      "chinese": "",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "a?.busy?c_n[a.busy]:\"Queued\"",
+      "skip": 1,
+      "remark": "既有 children:X?.busy?Y[Z.busy]:\"Queued\" 规则已先行译为\"已排队\"，本条失配为冗余"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\?\"This session\":\"Allow\"",
+      "chinese": "$1?\"此会话\":\"允许\"",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "f?\"This session\":\"Allow\""
     }
   ]
 }
