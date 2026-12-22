@@ -43,12 +43,12 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           awk -v ver="[$VERSION]" '
-            index($0, "## [" ver "]") { flag = 1; next }
+            index($0, "## " ver) { flag = 1; next }
             /^## \[/ && flag { exit }
             flag { print }
           ' CHANGELOG.md > release-notes.md
           if [ ! -s release-notes.md ]; then
-            echo "（见 CHANGELOG.md）" > release-notes.md
+            echo "（详见 [CHANGELOG.md](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md)）" > release-notes.md
           fi
           cat release-notes.md
 
