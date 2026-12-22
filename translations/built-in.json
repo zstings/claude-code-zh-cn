@@ -1,14 +1,14 @@
 {
-  "version": "2.1.353",
-  "updatedAt": "2026-12-19",
-  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.353-win32-x64\\webview\\index.js",
+  "version": "2.1.354",
+  "updatedAt": "2026-12-22",
+  "source": "C:\\Users\\ztings\\.vscode\\extensions\\anthropic.claude-code-2.1.354-win32-x64\\webview\\index.js.bak",
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3811,
-    "static": 2984,
-    "dynamic": 827,
-    "dynamicWithSample": 737
+    "total": 3877,
+    "static": 3038,
+    "dynamic": 839,
+    "dynamicWithSample": 749
   },
   "translations": [
     {
@@ -22967,7 +22967,9 @@
     {
       "original": "Ht?\"Sessions\"",
       "chinese": "Ht?\"会话\"",
-      "context": "prop:aria-label"
+      "context": "prop:aria-label",
+      "expireAt": "2026-12-22",
+      "removeAt": "2027-01-31"
     },
     {
       "original": "\"at the start\"",
@@ -23269,14 +23271,18 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-22",
+      "removeAt": "2027-01-31"
     },
     {
       "original": "showNotification(MNt,\"error\"",
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-22",
+      "removeAt": "2027-01-31"
     },
     {
       "original": "\"Socket\"",
@@ -23293,7 +23299,9 @@
       "chinese": "",
       "context": "prop:showNotification",
       "skip": 1,
-      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译"
+      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译",
+      "expireAt": "2026-12-22",
+      "removeAt": "2027-01-31"
     },
     {
       "original": "\"Legacy.\"",
@@ -23524,6 +23532,404 @@
       "flags": "g",
       "hits": 1,
       "sample": "f?\"This session\":\"Allow\""
+    },
+    {
+      "original": "showNotification(l4t,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "showNotification(s4t,\"error\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 error（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "showNotification(\"Switched the model for this session only. Couldn\\u2019t save it as your default, because Claude Code\\u2019s settings.json can\\u2019t be written.\",\"warning\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "showNotification 包装形态，与裸字符串 \"Switched the model...\" 条目同文案；裸字符串更通用，由该条目统一翻译"
+    },
+    {
+      "original": "showNotification(xRe,\"warning\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 warning（分支判断），消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "ariaLabel:\"Dismiss\"",
+      "chinese": "ariaLabel:\"忽略\"",
+      "context": "prop:ariaLabel"
+    },
+    {
+      "original": "Tt?\"Sessions\"",
+      "chinese": "Tt?\"会话\"",
+      "context": "prop:aria-label"
+    },
+    {
+      "original": "word:\"No output\"",
+      "chinese": "word:\"暂无输出\"",
+      "context": "prop:word"
+    },
+    {
+      "original": "\"type a reply\"",
+      "chinese": "\"输入回复\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Open session\"",
+      "chinese": "\"打开会话\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Fork and stay\"",
+      "chinese": "\"复刻并停留\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Fork and move\"",
+      "chinese": "\"复刻并移动\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Use your reset\"",
+      "chinese": "\"使用你的重置额度\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"How to keep them longer\"",
+      "chinese": "\"如何延长保留时间\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Switch to original account\"",
+      "chinese": "\"切换到原账户\"",
+      "context": "prop:signInLabel"
+    },
+    {
+      "original": "\"Voice requests while locked\"",
+      "chinese": "\"锁定时语音请求\"",
+      "context": "prop:label"
+    },
+    {
+      "original": "\"Allow Claude to use this path?\"",
+      "chinese": "\"允许 Claude 使用此路径？\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Where do you want to continue?\"",
+      "chinese": "\"你想在哪里继续？\"",
+      "context": "prop:title"
+    },
+    {
+      "original": "\"No older messages to rewind to\"",
+      "chinese": "\"没有更早的消息可回滚到\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Could not read the older prompts:\"",
+      "chinese": "\"无法读取更早的提示：\"",
+      "context": "prop:component"
+    },
+    {
+      "original": "\"Copy this session and choose where to continue\"",
+      "chinese": "\"复制此会话并选择继续位置\"",
+      "context": "prop:description"
+    },
+    {
+      "original": "\"Claude Code: Voice call ended. Start a new call to continue.\"",
+      "chinese": "\"Claude Code：语音通话已结束。请发起新通话以继续。\"",
+      "context": "prop:showNotification"
+    },
+    {
+      "original": "\"Let Claude work on spoken requests while this computer is locked\"",
+      "chinese": "\"让 Claude 在此电脑锁定时处理语音请求\"",
+      "context": "prop:description"
+    },
+    {
+      "original": "\"Your message won\\u2019t be sent. You\\u2019ll send it from the forked session.\"",
+      "chinese": "\"你的消息不会被发送。你将从复刻的会话中发送它。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Switched the model for this session only. Couldn\\u2019t save it as your default, because Claude Code\\u2019s settings.json can\\u2019t be written.\"",
+      "chinese": "\"已仅为此会话切换模型。无法将其保存为默认模型，因为无法写入 Claude Code 的 settings.json。\"",
+      "context": "prop:showNotification"
+    },
+    {
+      "original": "\"If you stay, the forked session works on your message in the background and can change files in this workspace. If you move, you\\u2019ll send it from there.\"",
+      "chinese": "\"如果你选择停留，复刻的会话会在后台处理你的消息，并可能更改此工作区中的文件。如果你选择移动，你会从那里发送它。\"",
+      "context": "prop:children"
+    },
+    {
+      "original": "\"Permission for this tool use was denied. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). The user declined it.\"",
+      "chinese": "\"此工具调用的权限被拒绝。工具调用已被拒绝（例如：若是文件编辑，new_string 并未写入文件）。用户拒绝了它。\"",
+      "context": "prop:message"
+    },
+    {
+      "original": "\"Claude needs your answer.\"",
+      "chinese": "\"Claude 需要你的回答。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Your forked session is ready.\"",
+      "chinese": "\"你的复刻会话已就绪。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"The forked session wasn\\u2019t found.\"",
+      "chinese": "\"找不到复刻的会话。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Claude Code stopped unexpectedly.\"",
+      "chinese": "\"Claude Code 意外停止。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Claude is ready for your next message.\"",
+      "chinese": "\"Claude 已准备好接收你的下一条消息。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Your message goes to your forked session.\"",
+      "chinese": "\"你的消息会发送到复刻的会话。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Your forked session is ready. Open it here to send your message.\"",
+      "chinese": "\"你的复刻会话已就绪。在此打开它即可发送消息。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Your message wasn\\u2019t sent. Open the forked session here to send it.\"",
+      "chinese": "\"你的消息未发送。在此打开复刻的会话即可发送。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Claude stopped because you rewound this session. Send a message to continue here.\"",
+      "chinese": "\"因为你回滚了此会话，Claude 已停止。发送消息即可在此继续。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Your message goes to your forked session. It runs in this window\\u2019s folder, not in this session\\u2019s worktree.\"",
+      "chinese": "\"你的消息会发送到复刻的会话。它运行在此窗口的文件夹中，而不是此会话的工作树中。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"The search stopped before it finished, because a new message interrupted it. These results are incomplete: more matches may exist.\"",
+      "chinese": "\"搜索在完成前停止，因为一条新消息打断了它。这些结果不完整：可能还有更多匹配。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "\"Permission for this tool use was denied. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). The user declined it. Carry on with the rest of your task, and say in your report that the user declined this.\"",
+      "chinese": "\"此工具调用的权限被拒绝。工具调用已被拒绝（例如：若是文件编辑，new_string 并未写入文件）。用户拒绝了它。请继续执行任务的其余部分，并在报告中说明用户拒绝了此操作。\"",
+      "context": "neutral"
+    },
+    {
+      "original": "` \\\\u00b7 resets (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "` · 重置于 $1`",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 3,
+      "sample": "` \\u00b7 resets ${au(e.resetsAt,n,e.rateLimitType!==\"five_hour\")}`"
+    },
+    {
+      "original": "` The usage limit that stopped it applied to your requests too, so by the time you read this, requests are accepted again\\. Unless the user only says goodbye or thanks, or puts the work off, send the agent a message \\((\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})\\) to let it continue from where it stopped, instead of starting a new agent or doing its work yourself\\.`",
+      "chinese": "` 让此停止的用量上限也作用于了你的请求，因此当你读到这条消息时，请求已被接受。除非用户只是道别或致谢，或推迟了工作，否则请给智能体发送消息（$1），让它从停止处继续，而不是启动新的智能体或自己完成它的工作。`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "` The usage limit that stopped it applied to your requests too, so by the time you read this, requests are accepted again. Unless the user only says goodbye or thanks, or puts the work off, send the agent a message (${al}) to let it continue from where it stopped, instead of starting a new agent or …"
+    },
+    {
+      "original": "`Most sessions are deleted from this computer after (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\}) without activity\\.`",
+      "chinese": "`大多数会话在 $1 无活动后会从此电脑删除。`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Most sessions are deleted from this computer after ${e===1?\"1 day\":`${e} days`} without activity.`"
+    },
+    {
+      "original": "`Couldn\\\\u2019t open the session: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`无法打开会话：$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Couldn\\u2019t open the session: ${k instanceof Error?k.message:String(k)}`"
+    },
+    {
+      "original": "`Still marked: (\\$\\{(?:[^{}]|\\{[^{}]*\\})*\\})`",
+      "chinese": "`仍标记为：$1`",
+      "context": "neutral",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "`Still marked: ${ce(Wn,_e).current?.textContent}`"
+    },
+    {
+      "original": "\"resets \",([\\s\\S]{1,600}?)(?=[,;\\]\\)]|$)",
+      "chinese": "\"重置 \",$1",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "\"resets \",a"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)===\"untick\"\\?\"untick\":\"confirm\"",
+      "chinese": "$1===\"untick\"?\"取消勾选\":\"确认\"",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "jd===\"untick\"?\"untick\":\"confirm\""
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)===\"untick\"\\?\"untick\"",
+      "chinese": "",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "jd===\"untick\"?\"untick\"",
+      "skip": 1,
+      "remark": "与 X===\"untick\"?\"untick\":\"confirm\" 完整形态同站点，后者先行应用后本条失配为冗余"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\(\\)\\?\"info\":\"status\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "dc()?\"info\":\"status\"",
+      "skip": 1,
+      "remark": "仅含 showNotification 级别参数 info/status（分支判断），无可译内容；消息在变量定义处由独立条目翻译"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\.file!==void 0\\?\"Path\"",
+      "chinese": "$1.file!==void 0?\"路径\"",
+      "context": "prop:label",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "t.file!==void 0?\"Path\""
+    },
+    {
+      "original": "showNotification\\(([A-Za-z_$][\\w$]*)\\.text,\"info\"",
+      "chinese": "",
+      "context": "prop:showNotification",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "showNotification(e.text,\"info\"",
+      "skip": 1,
+      "remark": "showNotification 首参为变量 e.text（来自后端通知），无可译内容；级别参数 info 亦不翻"
+    },
+    {
+      "original": "([A-Za-z_$][\\w$]*)\\(([A-Za-z_$][\\w$]*),\\{className:([A-Za-z_$][\\w$]*)\\.dayLine,children:u_\\(([A-Za-z_$][\\w$]*),([A-Za-z_$][\\w$]*)\\)\\},\"day\"",
+      "chinese": "",
+      "context": "prop:children",
+      "regex": true,
+      "flags": "g",
+      "hits": 1,
+      "sample": "d(Qhe,{className:xe.dayLine,children:u_(Gf,z)},\"day\"",
+      "skip": 1,
+      "remark": "末参 \"day\" 为 React key（数据），非文案，无可译内容"
+    },
+    {
+      "original": "\"1 day\"",
+      "chinese": "\"1 天\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"file was\"",
+      "chinese": "",
+      "context": "prop:template-branch",
+      "skip": 1,
+      "remark": "所在整句动态正则译文已省略该语法分支（$2 未回插），无显示位，翻译不生效"
+    },
+    {
+      "original": "\"this file\"",
+      "chinese": "\"此文件\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"files were\"",
+      "chinese": "",
+      "context": "prop:template-branch",
+      "skip": 1,
+      "remark": "所在整句动态正则译文已省略该语法分支（$2 未回插），无显示位，翻译不生效"
+    },
+    {
+      "original": "\"these files\"",
+      "chinese": "\"这些文件\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"usage credits\"",
+      "chinese": "\"用量额度\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"standard seats\"",
+      "chinese": "\"标准席位\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"exit plan mode\"",
+      "chinese": "\"退出计划模式\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"external plugin\"",
+      "chinese": "\"外部插件\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"accept the plan\"",
+      "chinese": "\"接受计划\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"external channel\"",
+      "chinese": "\"外部渠道\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"for a limited time\"",
+      "chinese": "\"限时\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"its installed plugin\"",
+      "chinese": "\"其已安装的插件\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"any of its installed plugins\"",
+      "chinese": "\"其任何已安装的插件\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\", or press Shift+Tab to switch\"",
+      "chinese": "\"，或按 Shift+Tab 切换\"",
+      "context": "prop:template-branch"
+    },
+    {
+      "original": "\"Model\"",
+      "chinese": "\"模型\"",
+      "context": "prop:children"
     }
   ]
 }

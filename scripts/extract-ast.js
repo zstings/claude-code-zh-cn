@@ -2293,6 +2293,25 @@ class Extractor {
         }
         pattern += '`';
         this.addDynamic(pattern, segs, ctx, node.span);
+        // 已采纳为显示模板后，补登 ${...} 三元分支里的多词接续短语：
+        // 动态正则把 ${...} 整体作 $1 原样保留，其中的自然短语
+        //（如 ", or press Shift+Tab to switch"）不会被整链翻译，
+        // 需作为独立静态候选登记，否则静默漏译。
+        // 只收「含空白的多词自然短语」，单 token 代码值/级别参数一律不动，避免误伤既有规则。
+        for (const e of exprs) {
+            const branches = e.type === 'ConditionalExpression' ? [e.consequent, e.alternate] : [];
+            for (const br of branches) {
+                if (!br || br.type !== 'StringLiteral') continue;
+                if (this.captured.has(br) || this.codeNodes.has(br)) continue;
+                const v = br.value;
+                if (!/\s/.test(v) || !isTranslatableText(v) || isSystemPromptText(v)) continue;
+                this.captured.add(br);
+                this.static.push({
+                    original: br.raw, value: v, chinese: '',
+                    context: 'prop:template-branch', span: [br.span.start, br.span.end],
+                });
+            }
+        }
     }
 
     // ---- '+' 拼接链 → 正则候选 ----

@@ -227,6 +227,18 @@ for (const codeValue of ['install_plugin', 'add_marketplace', 'remote', 'agent',
     assert(!displayValues.includes(codeValue), `代码位排除：${codeValue} 不进显示位`);
 }
 
+// 历史 bug 回归（354）：显示模板插值 ${...} 的三元分支里，以小写连接词开头的多词接续短语
+//（", or press Shift+Tab to switch"）曾因 isProseLike 首字母大写门 + 动态正则把 ${...} 整体作 $1
+// 原样保留而静默漏译。修复：采纳显示模板后补登三元分支的多词自然短语为独立静态候选。
+{
+    const sample = 'let U=`. Click to change${x?"":", or press Shift+Tab to switch"}.`;';
+    const r = extractFromSource(sample, { quiet: true });
+    assert(r.staticList.some((s) => s.value === ', or press Shift+Tab to switch'),
+        '模板插值三元分支：小写开头多词接续短语被补登为静态候选');
+    assert(!r.staticList.some((s) => s.value === '' || s.value === 'on' || s.value === 'off'),
+        '模板插值补登：单 token 代码值/空串不被误收');
+}
+
 // ============================================================
 // 4. 判定轨迹（--explain）与覆盖率指标
 // ============================================================
