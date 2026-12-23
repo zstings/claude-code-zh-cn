@@ -176,6 +176,15 @@ const UI_CALLS = new Set([
 const IPC_CALLS = new Set(['sendRequest', 'postMessage']);
 
 /**
+ * 命令分组注册调用：第 2 参数（index 1）是 section 分组标题。
+ * 分组标题同时用于显示与分组键（数组列表 / 相等比较 / 注册参数），
+ * 属于「同源副本」——必须与显示文案同步替换，否则 UI 与分组键失配。
+ */
+const SECTION_CALLS = new Set([
+    'registerAction', 'registerActions', 'unregisterAction', 'unregisterActions',
+]);
+
+/**
  * 字符串/数组处理方法：参数是代码值（"Line |" 这类解析标记、颜色值、格式化片段）。
  * 这些方法的返回值不渲染，调用点上下文不作为文案依据。
  */
@@ -2072,12 +2081,138 @@ class Extractor {
     }
 
     /**
+     * 构建「同源分组标题」索引（一次遍历 AST，供所有短词复用）：
+     *  - byValue：所有 StringLiteral 按 value 分组，附祖先链；
+     *  - sectionTitles：SECTION_CALLS 第 2 参数槽里的字符串值（命令分组标题集合）；
+     *  - sectionKeyVars：与 >=2 个不同 sectionTitles 做过 ===/!== 的标识符（分组键变量）。
+     */
+    buildSameSourceIndex(ast) {
+        const byValue = new Map();
+        const sectionTitles = new Set();
+        for (const { node, ancestors } of collectStringLiteralNodesWithParent(ast)) {
+            const v = node.value;
+            if (!byValue.has(v)) byValue.set(v, []);
+            byValue.get(v).push({ node, ancestors });
+            for (let i = ancestors.length - 1; i >= 0; i--) {
+                const a = ancestors[i];
+                if (!a || a.type !== 'CallExpression') continue;
+                const args = a.arguments || [];
+                const child = ancestors[i + 1];
+                const argIdx = args.findIndex((w) => w === child || (w && w.expression === child));
+                const callee = a.callee;
+                const name = callee && (callee.value || callee.name ||
+                    (callee.property && (callee.property.value || callee.property.name)));
+                if (argIdx === 1 && SECTION_CALLS.has(name)) sectionTitles.add(v);
+                break; // 只看最近的 CallExpression
+            }
+        }
+        const cmpCount = new Map();
+        for (const [val, list] of byValue) {
+            if (!sectionTitles.has(val)) continue;
+            for (const { node: lit, ancestors } of list) {
+                const par = ancestors[ancestors.length - 1];
+                if (!par || par.type !== 'BinaryExpression' ||
+                    (par.operator !== '===' && par.operator !== '!==')) continue;
+                const other = par.left === lit ? par.right : (par.right === lit ? par.left : null);
+                if (!other || other.type !== 'Identifier') continue;
+                const name = other.value || other.name;
+                if (!cmpCount.has(name)) cmpCount.set(name, new Set());
+                cmpCount.get(name).add(val);
+            }
+        }
+        const sectionKeyVars = new Set();
+        for (const [name, vals] of cmpCount) if (vals.size >= 2) sectionKeyVars.add(name);
+        return { byValue, sectionTitles, sectionKeyVars };
+    }
+
+    /**
+     * 同源分组标题的裸词准入判定（两条信号）：
+     * 一个 display 短词 w 若在源码里的【全部】出现点都能归入「UI 分组标题槽」，
+     * 则允许裸词全量替换（同源副本必须同步翻，否则 UI 与分组键失配）。
+     * 出现点允许的条件（display 位天然允许，其余靠两条信号）：
+     *   信号1 同位并列：
+     *     - 分组标题数组的元素（数组内 StringLiteral 全是 sectionTitles 成员或标题形态词）；
+     *     - SECTION_CALLS 的第 2 参数槽（section 名）；
+     *     - 显示三元分支（另一分支是标题形态 UI 文案，如 "Select a model" / "Other model"）。
+     *   信号2 相等配对：
+     *     - === / !== 的一侧，另一侧是 section-key 变量（该变量与多个 sectionTitles 做过相等比较）。
+     * 任一出现点无法证明同源（如工具名 "Read" 落在代码常量/协议位）→ 否决，
+     * 保持原有锚定裁决，杜绝异源同形误伤。
+     */
+    sameSourceBare(w, node, index) {
+        if (node.shortEscape) return false;
+        const occs = index.byValue.get(w);
+        if (!occs || occs.length === 0) return false;
+        const titles = index.sectionTitles;
+        if (!titles.has(w)) return false; // 不是分组标题，不走同源放宽
+
+        // 标题形态：首字母大写的英文词/短语，或已是分组标题（排除小写 id/协议串）
+        const isTitleLike = (v) => typeof v === 'string' &&
+            (titles.has(v) || (/^[A-Z]/.test(v.trim()) && /^[A-Za-z0-9 &()\-]+$/.test(v.trim())));
+
+        for (const { node: lit, ancestors } of occs) {
+            if (this.displaySpans.has(lit.span.start)) continue; // display 位天然放行
+
+            // 信号 1（同位并列）
+            let ok = false;
+            // a) 分组标题数组元素
+            for (let i = ancestors.length - 1; i >= 0; i--) {
+                const a = ancestors[i];
+                if (!a || a.type !== 'ArrayExpression') continue;
+                const elems = (a.elements || []).map((e) => e && (e.expression || e)).filter(Boolean);
+                if (elems.length >= 2 && elems.every((e) =>
+                    e.type === 'StringLiteral' && isTitleLike(e.value))) ok = true;
+                break;
+            }
+            // b) SECTION_CALLS 第 2 参数槽
+            if (!ok) {
+                for (let i = ancestors.length - 1; i >= 0; i--) {
+                    const a = ancestors[i];
+                    if (!a || a.type !== 'CallExpression') continue;
+                    const args = a.arguments || [];
+                    const child = ancestors[i + 1];
+                    const argIdx = args.findIndex((x) => x === child || (x && x.expression === child));
+                    const callee = a.callee;
+                    const name = callee && (callee.value || callee.name ||
+                        (callee.property && (callee.property.value || callee.property.name)));
+                    if (argIdx === 1 && SECTION_CALLS.has(name)) ok = true;
+                    break;
+                }
+            }
+            // c) 显示三元分支（另一分支是标题形态 UI 文案）
+            if (!ok) {
+                for (let i = ancestors.length - 1; i >= 0; i--) {
+                    const a = ancestors[i];
+                    if (!a || a.type !== 'ConditionalExpression') continue;
+                    const other = a.consequent === lit ? a.alternate :
+                        (a.alternate === lit ? a.consequent : null);
+                    if (other && other.type === 'StringLiteral' && isTitleLike(other.value)) ok = true;
+                    break;
+                }
+            }
+            if (ok) continue;
+
+            // 信号 2（相等配对）：与 section-key 变量比较
+            const par = ancestors[ancestors.length - 1];
+            if (par && par.type === 'BinaryExpression' &&
+                (par.operator === '===' || par.operator === '!==')) {
+                const other = par.left === lit ? par.right : (par.right === lit ? par.left : null);
+                if (other && other.type === 'Identifier' &&
+                    index.sectionKeyVars.has(other.value || other.name)) ok = true;
+            }
+            if (!ok) return false; // 出现异源出现点 → 否决裸词
+        }
+        return occs.length > 0;
+    }
+
+    /**
      * 全量分类完成后统一校验静态条目里的短词锚点：
      * 通过 → original 换成锚点串；全部候选失败 → 从候选清单移除并进分诊。
      * 必须在 walk/neutralPass 之后、去重之前调用（同词不同上下文靠锚点区分）。
      */
     validateShortAnchors(ast) {
         this.buildLitIndex(ast);
+        const sameSource = this.buildSameSourceIndex(ast);
         let bare = 0, anchored = 0, retried = 0;
         const list = this.static;
         for (let i = list.length - 1; i >= 0; i--) {
@@ -2085,9 +2220,13 @@ class Extractor {
             if (s.shortRaw === undefined) continue;
             let winner = null, winnerIdx = -1;
             const wasBare = !s.shortEscape && this.validateAnchor(s.shortRaw, s.shortRaw);
-            if (wasBare) {
+            // 同源分组标题：全部出现点都在 UI 分组标题槽（含 section-key 比较位）
+            // → 允许裸词全量替换，并标记跳过 enforceMixedAnchors 的代码位回退
+            const sameBare = !wasBare && this.sameSourceBare(s.value, s, sameSource);
+            if (wasBare || sameBare) {
                 // 裸词第0候选：值不逃逸且裸词全部出现都在显示位 → 收敛为一条裸规则
                 winner = s.shortRaw;
+                if (sameBare) s.sameSourceBare = true;
             } else {
                 // 最短优先：所有候选安全性等价（validateAnchor 要求每个命中都是显示位），
                 // 选最短的即可——防止"先到先得"偏向 A/B 的巨型锚（整段 KV 表达式）。
@@ -2156,6 +2295,7 @@ class Extractor {
             if (!group) continue;
             const reg = group.find((g) => g.node.span.start === s.span[0]);
             if (!reg || s.original !== reg.node.raw) continue; // 非裸形态（已锚定/模板）不动
+            if (s.sameSourceBare) continue; // 同源分组标题裸词：代码位是与显示同源的 section-key 比较，已校验
             if (!group.some((g) => this.codeNodes.has(g.node))) continue; // 无代码位 → 裸替换安全
             // 锚点取显示位现场（注册点可能因先扫到而停在中性位）
             const target = group.find((g) => this.displaySpans.has(g.node.span.start)) || reg;

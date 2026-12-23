@@ -399,6 +399,36 @@ console.log('\n=== 6. 混合位强制锚定 ===');
 }
 
 // ============================================================
+// 7. 同源分组标题短词裸词准入（同位并列 + 相等配对两条信号）
+// ============================================================
+
+console.log('\n=== 7. 同源分组标题裸词 ===');
+{
+    // Model 型：分组标题数组 + registerAction section 槽 + section-key 相等比较 + 显示位
+    // 全部出现点同源 → 裸词全量替换（UI 与分组键同步，不失配）
+    const sameSrc =
+        'var A=["Context","Model","Customize","Settings"];' +
+        'function registerAction(e,t,n){if(t==="Context")return 1;if(t==="Settings")return 2;if(t==="Model")return 3;}' +
+        'registerAction(c1,"Model",()=>{});registerAction(c2,"Model",()=>{});registerAction(c3,"Model",()=>{});' +
+        'registerAction(c4,"Context",()=>{});registerAction(c5,"Settings",()=>{});' +
+        'function show(e){return d("div",{children:e??"Model"});}';
+    const same = extractFromSource(sameSrc, { quiet: true });
+    assert(same.staticList.some((s) => s.original === '"Model"'),
+        '同源裸词: 分组标题全部出现点同源 → 收敛为裸词 "Model"');
+
+    // 异源反例：工具名 "Read" 既在显示位又作代码常量/比较，但非分组标题
+    // → 不得裸词放行，保持锚定，杜绝误伤代码位
+    const foreignSrc =
+        'var TOOL="Read";function run(x){return x==="Read"?1:0;}' +
+        'function show(){return d("div",{children:"Read"});}';
+    const foreign = extractFromSource(foreignSrc, { quiet: true });
+    assert(!foreign.staticList.some((s) => s.original === '"Read"'),
+        '同源裸词: 异源同形 "Read" 不收敛为裸词（代码位受保护）');
+    assert(foreign.staticList.some((s) => s.original === 'children:"Read"'),
+        '同源裸词: 异源同形 "Read" 保持上下文锚定');
+}
+
+// ============================================================
 
 console.log(`\n结果: ${passed} 通过 / ${failed} 失败`);
 if (failed > 0) process.exit(1);
