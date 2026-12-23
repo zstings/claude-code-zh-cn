@@ -117,6 +117,7 @@ pnpm run check        # 套用全部规则到原版并扫描残留英文（结�
 pnpm run test         # 单元检查（IPC 保护 / 母版不变量）
 pnpm run lint         # ESLint
 pnpm run build        # 打包 VS Code 扩展（vsce package）
+pnpm run extract -- --ver 356; pnpm run merge-pkg -- --ver 356
 ```
 
 ### 项目结构
