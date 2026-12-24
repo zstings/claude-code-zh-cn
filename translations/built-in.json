@@ -5,8 +5,8 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3880,
-    "static": 3041,
+    "total": 3890,
+    "static": 3051,
     "dynamic": 839,
     "dynamicWithSample": 749
   },
@@ -23948,6 +23948,66 @@
       "chinese": "/^(?:Run command .*|Remove|Uninstall (?:for everyone|and delete data)|移除|对所有人卸载|卸载并删除数据)$/",
       "context": "人工",
       "remark": "dSn data-caution 危险按钮分类：保留英文分支并追加中文精确译文"
+    },
+    {
+      "original": "Context:[\"attach-file\",\"mention-file\"]",
+      "chinese": "\"上下文\":[\"attach-file\",\"mention-file\"]",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键不是字符串字面量，提取器不收录，手工改键名"
+    },
+    {
+      "original": "Session:[\"rewind\",\"bookmarks\",\"export-conversation\"",
+      "chinese": "\"会话\":[\"rewind\",\"bookmarks\",\"export-conversation\"",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "Model:[\"model\",...[],\"effort-level\"",
+      "chinese": "\"模型\":[\"model\",...[],\"effort-level\"",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "Customize:[\"mcp-config\",\"plugins\"",
+      "chinese": "\"自定义\":[\"mcp-config\",\"plugins\"",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "],Settings:[",
+      "chinese": "],\"设置\":[",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "],Account:[",
+      "chinese": "],\"账户\":[",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "],Support:[",
+      "chinese": "],\"支持\":[",
+      "context": "人工",
+      "remark": "newLook 命令菜单分组标题：$st 对象键手工改键名"
+    },
+    {
+      "original": "[\"plugins\",\"Plugins\"]",
+      "chinese": "[\"plugins\",\"插件\"]",
+      "context": "人工",
+      "remark": "newLook 命令菜单 Plugins 条目：P1n 映射覆盖了已翻译的 action label，手工补译"
+    },
+    {
+      "original": "closeLabel:o=\"Cancel\"",
+      "chinese": "closeLabel:o=\"取消\"",
+      "context": "人工",
+      "remark": "通用对话框 sb 的默认关闭按钮文案：默认参数里的裸 \"Cancel\" 未被提取，手工补译"
+    },
+    {
+      "original": "return\"today\";if(n===1)return\"yesterday\";if(n<14)return`${n} days ago`;if(n<60)return`${Math.floor(n/7)} weeks ago`;if(n<365)return`${Math.floor(n/30)} months ago`;let o=Math.floor(n/365);return o===1?\"1 year ago\":`${o} years ago`",
+      "chinese": "return\"今天\";if(n===1)return\"昨天\";if(n<14)return`${n} 天前`;if(n<60)return`${Math.floor(n/7)} 周前`;if(n<365)return`${Math.floor(n/30)} 个月前`;let o=Math.floor(n/365);return o===1?\"1 年前\":`${o} 年前`",
+      "context": "人工",
+      "remark": "newLook 记忆列表相对时间函数 vfe：短词 today/yesterday 被中性位短词过滤，手工整段补译"
     }
   ]
 }
