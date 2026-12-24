@@ -5,8 +5,8 @@
   "generator": "scripts/extract-ast.js (@swc/core)",
   "note": "母版目录：以最近一次 --clean 识别为基准精准合并（译文/skip 保留；识别不到且原文在源码中也不存在才标 expireAt，removeAt=expireAt+40 天到期删除；原文仍在源码属提取盲区不标过期；新候选追加末尾；同站点多锚形态按命中重叠去重只留最优）。regex.original 为正则模式，sample 为该模式首次命中的原文。",
   "counts": {
-    "total": 3877,
-    "static": 3038,
+    "total": 3880,
+    "static": 3041,
     "dynamic": 839,
     "dynamicWithSample": 749
   },
@@ -23930,6 +23930,24 @@
       "original": "\"Model\"",
       "chinese": "\"模型\"",
       "context": "prop:children"
+    },
+    {
+      "original": "/^(Delete|Remove|Uninstall)\\b/.test(q.label)",
+      "chinese": "/^(?:Delete|Remove|Uninstall)\\b|(?:删除|移除|卸载)/.test(q.label)",
+      "context": "人工",
+      "remark": "通用对话框按钮 data-removes 红色样式判定：保留英文分支并追加中文危险词（中文不在 \\w，不能与 \\b 连用）"
+    },
+    {
+      "original": "q0e=/^(Clear|Confirm|Delete|Remove|Uninstall)\\b/",
+      "chinese": "q0e=/^(?:Clear|Confirm|Delete|Remove|Uninstall)\\b|(?:清除|清空|确认|删除|移除|卸载)/",
+      "context": "人工",
+      "remark": "q0e 焦点保护危险按钮判定：保留英文分支并追加中文危险词"
+    },
+    {
+      "original": "/^(Run command .*|Remove|Uninstall (for everyone|and delete data))$/",
+      "chinese": "/^(?:Run command .*|Remove|Uninstall (?:for everyone|and delete data)|移除|对所有人卸载|卸载并删除数据)$/",
+      "context": "人工",
+      "remark": "dSn data-caution 危险按钮分类：保留英文分支并追加中文精确译文"
     }
   ]
 }
